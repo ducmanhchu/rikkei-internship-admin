@@ -1,0 +1,42 @@
+.sidebar {
+    background-color: #efefef;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: 0.2s cubic-bezier(0, 0.66, 0.24, 0.95) width;
+
+    .sidebar-item {
+        >.content {
+            transition: 0.2s cubic-bezier(0, 0.66, 0.24, 0.95) height, 0.1s linear background-color;
+        }
+
+        >.children {
+            transition: 0.1s linear opacity;
+        }
+    }
+
+    &.collapsed {
+        width: 36px;
+
+        .sidebar-item {
+            >.content {
+                height: 0;
+            }
+
+            >.children {
+                opacity: 0;
+            }
+        }
+
+        >.sidebar-item {
+            >.content {
+                height: 36px;
+            }
+
+            &:has(.selected) {
+                >.content {
+                    background-color: white;
+                }
+            }
+        }
+    }
+}

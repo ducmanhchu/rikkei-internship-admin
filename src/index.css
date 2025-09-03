@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
+
+* {
+    font-family: Inter;
+}
+
+body {
+    margin: 0;
+    width: 100dvw;
+    height: 100dvh;
+    font-size: 12px;
+
+    #root {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+input,
+button {
+    font-size: 1em;
+}
+
+button {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    height: 28px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    background-color: #0000000f;
+    border-radius: 4px;
+    transition: 0.1s linear background-color;
+
+    &:hover {
+        background-color: #00000017;
+        transition: 0.02s linear background-color;
+    }
+
+    &:active {
+        background-color: #0000001f;
+    }
+
+    &.icon {
+        padding: 0;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+.icon {
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+}
