@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import { dashboardRoute } from "./dashboard";
+import { dashboardRoute } from "./dashboard/index";
 
 /**
  * @type {import("react-router-dom").RouteObject[]}

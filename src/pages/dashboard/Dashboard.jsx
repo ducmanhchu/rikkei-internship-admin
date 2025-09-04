@@ -1,9 +1,9 @@
 import "./Dashboard.css";
 import { Outlet } from "react-router-dom";
-import { Sidebar } from "../components/sidebar/Sidebar";
+import { Sidebar } from "../../components/sidebar/Sidebar";
 import { useState } from "react";
-import { Breadcrumb } from "../components/breadcrumb/Breadcrumb";
-import { useWindowSize } from "../hooks/useWindowSize";
+import { Breadcrumb } from "../../components/breadcrumb/Breadcrumb";
+import { useWindowSize } from "../../hooks/useWindowSize";
 
 export function Dashboard() {
   const compactSidebar = useWindowSize()[0] < 600;

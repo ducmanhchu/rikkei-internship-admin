@@ -9,12 +9,12 @@
     color: #7f7f7f;
 
     &:hover {
-        background-color: #00000017;
+        background-color: var(--control-background);
         transition: 0.02s linear background-color;
     }
 
     &:active {
-        background-color: #0000001f;
+        background-color: var(--control-background-active);
     }
 
     &::marker {
