@@ -38,7 +38,9 @@ export function EditGenre() {
     setCurrentInfo={setCurrentInfo}
     leading={
       <>
-        <button type="button" className="multipart" onClick={() => navigate(-1)}>
+        <button type="button" className="multipart" onClick={() => {
+          if (isSameAsInitial || confirm("You have unsaved changes. Do you want to continue?")) navigate(-1)
+        }}>
           <span className="icon">arrow_back</span>
           <span className="label">Back</span>
         </button>
