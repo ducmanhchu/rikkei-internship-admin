@@ -1,0 +1,6 @@
+.card-tags {
+    display: flex;
+    flex-direction: row;
+    padding: 12px;
+    gap: 8px;
+}

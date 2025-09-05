@@ -1,8 +1,8 @@
 import { useContext, useEffect, useState } from "react";
-import { ManageLayout } from "../../../layouts/ManageLayout.js";
-import { Card } from "../../../components/card/Card.js";
+import { ManageLayout } from "../../../../layouts/ManageLayout.js";
+import { Card } from "../../../../components/card/Card.js";
 import { useNavigate } from "react-router-dom";
-import { GenreQueryOptions, GenreQueryResult, ServiceProvider, SortBy } from "../../../services/service.js";
+import { GenreQueryOptions, GenreQueryResult, ServiceProvider, SortBy } from "../../../../services/service.js";
 
 export function Genres() {
   const navigate = useNavigate();

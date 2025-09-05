@@ -1,11 +1,36 @@
 import { createContext } from "react";
 
 export interface Service {
+  queryBanners(options?: Partial<BannerQueryOptions>): Promise<BannerQueryResult>;
+
   queryGenres(options?: Partial<GenreQueryOptions>): Promise<GenreQueryResult>;
   getGenreById(id: number): Promise<Genre>;
   addGenre(info: GenreInfo): Promise<Genre>;
   updateGenre(entry: Genre): Promise<void>;
   deleteGenre(id: number): Promise<void>;
+}
+
+export interface Banner extends BannerInfo {
+  readonly id: number;
+}
+
+export interface BannerInfo {
+  readonly title: string;
+  readonly description: string;
+  readonly imageUrl: string;
+  readonly destination: string;
+}
+
+export interface BannerQueryOptions {
+  readonly keyword: string;
+  readonly sort: SortBy;
+  readonly page: number;
+  readonly entriesPerPage: number;
+}
+
+export interface BannerQueryResult {
+  readonly content: readonly Banner[];
+  readonly pageCount: number;
 }
 
 export interface Genre extends GenreInfo {

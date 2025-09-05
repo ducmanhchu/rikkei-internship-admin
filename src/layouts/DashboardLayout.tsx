@@ -2,7 +2,7 @@ import "./DashboardLayout.css";
 import { useState } from "react";
 import { Breadcrumb } from "../components/breadcrumb/Breadcrumb.js";
 import { useWindowSize } from "../hooks/useWindowSize.js";
-import { Sidebar } from "../components/sidebar/Sidebar.js";
+import { AppSidebar } from "../components/sidebar/AppSidebar.js";
 
 export function DashboardLayout({ children }: React.PropsWithChildren & {}) {
   const compactSidebar = useWindowSize()[0] < 600;
@@ -19,7 +19,7 @@ export function DashboardLayout({ children }: React.PropsWithChildren & {}) {
       </div>
     </header>
     <div className="body">
-      <Sidebar expanded={sidebar} />
+      <AppSidebar expanded={sidebar} />
       <div
         className="content"
         onPointerDown={compactSidebar

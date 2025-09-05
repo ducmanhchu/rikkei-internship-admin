@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
 import { EditGenreScaffold } from "./EditGenreScaffold.js";
-import { GenreInfo, ServiceProvider } from "../../../services/service.js";
+import { GenreInfo, ServiceProvider } from "../../../../services/service.js";
 
 export function EditGenre() {
   const navigate = useNavigate();

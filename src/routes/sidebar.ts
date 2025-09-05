@@ -18,6 +18,12 @@ export const sidebarItems: SidebarItemInfo[] = [
     icon: "database",
     children: [
       {
+        pathname: "/manage/banners",
+        name: "Banners",
+        icon: "ad",
+        children: [],
+      },
+      {
         pathname: "/manage/genres",
         name: "Genres",
         icon: "genres",

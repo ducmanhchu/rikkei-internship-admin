@@ -65,8 +65,17 @@
                 overflow: auto;
             }
 
-            &:has(.sidebar.expanded)>.content {
+            &:has(>.sidebar.expanded)>.content {
                 filter: brightness(80%);
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                }
             }
         }
 

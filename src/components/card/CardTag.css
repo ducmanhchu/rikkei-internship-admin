@@ -1,0 +1,9 @@
+.card-tag {
+    background-color: #0007;
+    color: white;
+    display: inline-block;
+    padding: 0 12px;
+    height: 28px;
+    align-content: center;
+    border-radius: 4px;
+}

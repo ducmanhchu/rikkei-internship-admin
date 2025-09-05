@@ -7,9 +7,7 @@ import App from './App.jsx'
 import { Provider } from 'react-redux'
 import { store } from './redux/store.js'
 import { ServiceProvider } from './services/service.js'
-import { ServiceImpl } from './services/service.impl.js'
-
-const service = new ServiceImpl();
+import { service } from './services/index.js'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

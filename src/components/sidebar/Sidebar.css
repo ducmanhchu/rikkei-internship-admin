@@ -1,8 +1,13 @@
 .sidebar {
-    background-color: #efefef;
     overflow-y: auto;
     overflow-x: hidden;
     transition: 0.2s cubic-bezier(0, 0.66, 0.24, 0.95) width;
+    width: 100%;
+    height: 100%;
+
+    &.level-0 { background-color: #f7f7f7; }
+    &.level-1 { background-color: #efefef; }
+    &.level-2 { background-color: #e7e7e7; }
 
     .sidebar-item {
         >.content {
