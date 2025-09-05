@@ -36,7 +36,7 @@ export function Genres() {
           value={currentQuery.keyword ?? ""}
           onInput={e => setCurrentQuery({ ...currentQuery, keyword: e.currentTarget.value })} />
         <button type="button" className="icon" onClick={() => search(dispatch)} disabled={loading}>search</button>
-        <button type="button" className={`multipart ${currentQuery.sort ? "scheme-inverted" : "scheme-normal"}`} popoverTarget="sort-popover">
+        <button type="button" className={`multipart ${currentQuery.sort ? "scheme-inverted" : "scheme-normal"}`} popovertarget="sort-popover">
           <span className="icon">sort</span>
           <span className="label">Sort</span>
         </button>
