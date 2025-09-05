@@ -1,7 +1,7 @@
 import "./Sidebar.css";
 import { useLocation } from "react-router-dom";
 import { SidebarItem } from "./SidebarItem";
-import { dashboardRoute } from "../../routes/dashboard";
+import { dashboardRoute } from "../../routes/dashboard/index";
 
 /**
 * @param {{
@@ -23,7 +23,10 @@ export function Sidebar({ expanded }) {
     const selected = location.pathname == path;
 
     return <SidebarItem key={key} label={label} icon={icon} to={path} selected={selected}>
-      {(route.children ?? []).map((child, i) => makeSidebarItem(child, child.id ?? i, path))}
+      {(route.children ?? []).map((child, i) => {
+        if (child.index || child.hidden) return;
+        return makeSidebarItem(child, child.id ?? i, path);
+      })}
     </SidebarItem>;
   }
 

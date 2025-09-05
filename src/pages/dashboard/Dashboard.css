@@ -7,7 +7,7 @@
 
     >header {
         display: flex;
-        height: 48px;
+        height: 44px;
         align-items: center;
         gap: 8px;
         padding: 8px;
@@ -24,15 +24,9 @@
 
         >#account-popover {
             position-anchor: --account-button;
-            margin: 0;
             top: calc(anchor(bottom) + 4px);
             left: calc(anchor(right) - 300px);
             width: 300px;
-            box-sizing: border-box;
-            border: 0;
-            padding: 12px;
-            box-shadow: 0 2px 4px #0000001f;
-            border-radius: 10px;
         }
     }
 

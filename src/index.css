@@ -11,10 +11,31 @@ body {
     height: 100dvh;
     font-size: 12px;
 
+    --control-foreground: #000000;
+    --control-foreground-disabled: #0000007f;
+    --control-background: #0000000f;
+    --control-background-hover: #00000017;
+    --control-background-active: #0000001f;
+
     #root {
         width: 100%;
         height: 100%;
     }
+}
+
+.scheme-red {
+    --control-foreground: #321111;
+    --control-foreground-disabled: #3211117f;
+    --control-background: #ff00000f;
+    --control-background-hover: #ff00001f;
+    --control-background-active: #ff00003f;
+}
+
+.scheme-inverted {
+    --control-foreground: #ffffff;
+    --control-background: #3f3f3f;
+    --control-background-hover: #4f4f4f;
+    --control-background-active: #5f5f5f;
 }
 
 input,
@@ -29,22 +50,85 @@ button {
     height: 28px;
     box-sizing: border-box;
     padding: 0 12px;
-    background-color: #0000000f;
+    color: var(--control-foreground);
+    background-color: var(--control-background);
     border-radius: 4px;
     transition: 0.1s linear background-color;
 
     &:hover {
-        background-color: #00000017;
+        background-color: var(--control-background-hover);
         transition: 0.02s linear background-color;
     }
 
     &:active {
-        background-color: #0000001f;
+        background-color: var(--control-background-active);
     }
 
     &.icon {
         padding: 0;
         aspect-ratio: 1 / 1;
+    }
+
+    &.multipart {
+        padding: 0;
+        align-items: center;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        >.icon,
+        .label {
+            display: inline-block;
+        }
+
+        >.icon {
+            height: 100%;
+            aspect-ratio: 1 / 1;
+        }
+
+        >.label {
+            padding: 0 12px 0 6px;
+            flex-grow: 1;
+        }
+
+        @media screen and (max-width: 600px) {
+            &:not(.no-collapse)>.label {
+                display: none;
+            }
+        }
+    }
+
+    &:disabled {
+        color: var(--control-foreground-disabled);
+        background-color: var(--control-background);
+    }
+}
+
+input {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    height: 28px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    color: var(--control-foreground);
+    border-radius: 4px;
+    transition: 0.1s linear background-color, 0.1s linear border-color;
+    background-color: transparent;
+    border: 1px solid #0000003f;
+
+    &:hover {
+        background-color: var(--control-background);
+        transition: 0.02s linear background-color, 0.02s linear border-color;
+        border: 1px solid transparent;
+    }
+
+    &:focus {
+        background-color: var(--control-background-hover);
+    }
+
+    &:active {
+        background-color: var(--control-background-active);
     }
 }
 
@@ -53,4 +137,77 @@ button {
     font-style: normal;
     font-weight: 400;
     font-size: 24px;
+}
+
+table {
+    width: 100%;
+    border-spacing: 1px;
+    border-collapse: collapse;
+    padding: 0;
+
+    tr {
+        height: 32px;
+        transition: 0.2s linear background-color;
+
+        &:hover {
+            background-color: #00000007;
+            transition: 0.05s linear background-color;
+        }
+    }
+
+    th {
+        transition: 0.2s linear background-color;
+
+        &:hover {
+            background-color: #00000007;
+            transition: 0.05s linear background-color;
+        }
+    }
+
+    td {
+        padding: 0;
+        box-sizing: border-box;
+
+        >span {
+            padding: 0 12px;
+        }
+
+        >button,
+        input {
+            width: 100%;
+        }
+
+        &:has(button) {
+            padding: 0 4px;
+
+            &:first-child {
+                padding-left: 8px;
+            }
+
+            &:last-child {
+                padding-right: 8px;
+            }
+        }
+    }
+}
+
+[popover] {
+    margin: 0;
+    box-sizing: border-box;
+    border: 0;
+    padding: 12px;
+    box-shadow: 0 2px 4px #0000001f;
+    border-radius: 10px;
+    opacity: 0;
+    transition: 0.1s linear opacity, 0.1s allow-discrete display;
+
+    &:popover-open {
+        opacity: 1;
+
+        @starting-style {
+            & {
+                opacity: 0;
+            }
+        }
+    }
 }

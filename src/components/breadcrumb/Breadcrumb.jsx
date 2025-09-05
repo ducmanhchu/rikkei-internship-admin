@@ -1,28 +1,36 @@
 import "./Breadcrumb.css";
 import { BreadcrumbItem } from "./BreadcrumbItem";
-import { dashboardRoute } from "../../routes/dashboard";
-import { useNavigate } from "react-router-dom";
+import { dashboardRoute } from "../../routes/dashboard/index";
+import { matchRoutes, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 export function Breadcrumb() {
-  const path = location.pathname.substring(1).split("/");
+  const location = useLocation();
   const navigate = useNavigate();
 
   /**
-   * @param {string[]} path
-   * @param {import("react-router-dom").RouteObject} route 
-   * @returns {import("react-router-dom").RouteObject}
+   * @typedef {{ label: string, path: string }} RouteInfo
+   * @type {[RouteInfo[], (value: RouteInfo[]) => void]}
    */
-  function traverse(path = [], route = dashboardRoute) {
-    const child = route.children.find(r => path[0] == "" ? r.index : r.path == path[0]);
-    return path.length <= 1 ? child : traverse(path.slice(1), child);
-  }
+  const [routes, setRoutes] = useState([]);
+
+  useEffect(() => {
+    const matches = matchRoutes(dashboardRoute.children, location);
+    const routes = [];
+
+    for (const part of (matches ?? [])) {
+      if (part.pathnameBase == routes.at(-1)?.path) continue;
+      const path = part.pathnameBase;
+      const label = typeof part.route.label == "function"
+        ? part.route.label(part.params)
+        : (part.route.label ?? part.route.id ?? part.route.path ?? "n/a");
+      routes.push({ path, label });
+    }
+
+    setRoutes(routes);
+  }, [location]);
 
   return <ol className="breadcrumb">
-    {path.map((e, i) => {
-      const route = traverse(path.slice(0, i + 1));
-      const name = route.label ?? route.id ?? route.path ?? "n/a";
-      const to = "/" + path.slice(0, i + 1).join("/");
-      return <BreadcrumbItem key={i} onClick={() => navigate(to)}>{name}</BreadcrumbItem>;
-    })}
+    {(routes ?? []).map((e, i) => <BreadcrumbItem key={i} onClick={() => navigate(e.path)}>{e.label}</BreadcrumbItem>)}
   </ol>;
 }
