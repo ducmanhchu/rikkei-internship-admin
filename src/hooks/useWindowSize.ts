@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
 
-/**
- * @returns {[number, number]}
- */
 export function useWindowSize() {
     const [size, setSize] = useState([window.innerWidth, window.innerHeight]);
 

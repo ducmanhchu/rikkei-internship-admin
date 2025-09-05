@@ -1,20 +1,18 @@
-import { useState } from "react";
-import { EditGenreScaffold } from "./EditGenreScaffold";
+import { useContext, useState } from "react";
+import { EditGenreScaffold } from "./EditGenreScaffold.js";
 import { useNavigate } from "react-router-dom";
-import { mockService } from "../../../services/admin";
+import { GenreInfo, ServiceProvider } from "../../../services/service.js";
 
 export function AddGenre() {
   const navigate = useNavigate();
+  const service = useContext(ServiceProvider);
   const [loading, setLoading] = useState(false);
-
-  /** @type {[import("../../../services/admin").Genre, (value: import("../../../services/admin").Genre) => void]} */
-  const [currentInfo, setCurrentInfo] = useState({ id: 0, name: "" });
-
-  const valid = currentInfo.name.length > 0;
+  const [info, setInfo] = useState<GenreInfo>({ name: "", imageUrl: "" });
+  const valid = info.name.length > 0;
 
   return <EditGenreScaffold
-    currentInfo={currentInfo}
-    setCurrentInfo={setCurrentInfo}
+    info={info}
+    setInfo={setInfo}
     leading={
       <>
         <button type="button" className="multipart" onClick={() => navigate(-1)}>
@@ -27,7 +25,7 @@ export function AddGenre() {
     actions={<>
       <button type="button" className="multipart" disabled={loading || !valid} onClick={async () => {
         setLoading(true); // once the genre is added, we open straight to edit screen
-        const result = await mockService.add(currentInfo);
+        const result = await service.addGenre(info);
         navigate("../" + result.id, { replace: true });
       }}>
         <span className="icon">check</span>
