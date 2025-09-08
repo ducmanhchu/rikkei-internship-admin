@@ -1,0 +1,28 @@
+export interface SidebarItemInfo {
+  pathname: string;
+  name: string;
+  icon: string;
+  children: SidebarItemInfo[];
+}
+
+export const sidebarItems: SidebarItemInfo[] = [
+  {
+    pathname: "/",
+    name: "Home",
+    icon: "home",
+    children: [],
+  },
+  {
+    pathname: "/manage",
+    name: "Manage",
+    icon: "database",
+    children: [
+      {
+        pathname: "/manage/genres",
+        name: "Genres",
+        icon: "genres",
+        children: [],
+      },
+    ],
+  },
+];
