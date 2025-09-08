@@ -1,35 +1,24 @@
-import { useNavigate, useParams } from "react-router-dom";
-import { useContext, useEffect, useState } from "react";
+import { useLoaderData, useNavigate, useSubmit } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { EditGenreScaffold } from "./EditGenreScaffold.js";
-import { GenreInfo, ServiceProvider } from "../../../../services/service.js";
+import { Genre, GenreInfo } from "../../../../services/service.js";
 
 export function EditGenre() {
   const navigate = useNavigate();
-  const service = useContext(ServiceProvider);
-  const { id } = useParams();
+  const submit = useSubmit();
+  const data = useLoaderData() as Genre;
+  const [currentInfo, setCurrentInfo] = useState(data as GenreInfo);
   const [loading, setLoading] = useState(false);
-  const [currentInfo, setCurrentInfo] = useState<GenreInfo>({ name: "", imageUrl: "" });
-  const [newInfo, setNewInfo] = useState(currentInfo);
-  const changed = currentInfo.name != newInfo.name || currentInfo.imageUrl != newInfo.imageUrl;
+  const changed = data.name != currentInfo.name || data.imageUrl != currentInfo.imageUrl;
 
   useEffect(() => {
-    async function refresh(id: number) {
-      try {
-        setLoading(true);
-        const genre = await service.getGenreById(id);
-        setCurrentInfo(genre);
-        setNewInfo(genre);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    refresh(+id!);
-  }, [id]);
+    setLoading(false);
+    setCurrentInfo(data);
+  }, [data]);
 
   return <EditGenreScaffold
-    info={newInfo}
-    setInfo={setNewInfo}
+    info={currentInfo}
+    setInfo={setCurrentInfo}
     leading={
       <>
         <button type="button" className="multipart" onClick={() => { if (!changed || confirm("You have unsaved changes. Do you want to continue?")) navigate(-1) }}>
@@ -44,7 +33,7 @@ export function EditGenre() {
         <button type="button" className="multipart scheme-red" disabled={loading} onClick={async () => {
           if (!confirm(`Are you sure you want to delete "${currentInfo.name}"? This action cannot be undone.`)) return;
           setLoading(true);
-          service.deleteGenre(+id!);
+          submit(new FormData(), { method: "DELETE" });
           navigate(-1);
         }}>
           <span className="icon">delete</span>
@@ -55,13 +44,11 @@ export function EditGenre() {
           <span className="label">Reset</span>
         </button>
         <button type="button" className="multipart" disabled={loading || !changed} onClick={async () => {
-          try {
-            setLoading(true);
-            await service.updateGenre({ ...newInfo, id: +id! });
-            setCurrentInfo(newInfo);
-          } finally {
-            setLoading(false);
-          }
+          const data = new FormData();
+          data.append("name", currentInfo.name);
+          data.append("imageUrl", currentInfo.imageUrl); // TODO: this should be blob
+          setLoading(true);
+          submit(data, { method: "POST" });
         }}>
           <span className="icon">save</span>
           <span className="label">Save</span>

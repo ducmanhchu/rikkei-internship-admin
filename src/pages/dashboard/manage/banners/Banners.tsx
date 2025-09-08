@@ -1,4 +1,3 @@
-import "./Banners.css";
 import { useLoaderData, useNavigate, useSearchParams } from "react-router-dom";
 import { BannerQueryResult, SortBy } from "../../../../services/service.js";
 import { ManageLayout } from "../../../../layouts/ManageLayout.js";
@@ -13,13 +12,10 @@ export function Banners() {
   const data = useLoaderData() as BannerQueryResult;
   const [searchParam, setSearchParam] = useSearchParams();
   const [loading, setLoading] = useState(false);
-  const [keyword, setKeyword] = useState(searchParam.get("q") ?? "");
+  const keyword = searchParam.get("q") ?? "";
   const sort = searchParam.get("sort") as SortBy ?? SortBy.None;
 
-  useEffect(() => {
-    setLoading(false);
-    setKeyword(searchParam.get("q") ?? "");
-  }, [searchParam, data]);
+  useEffect(() => { setLoading(false) }, [data]);
 
   return <ManageLayout
     leading={
