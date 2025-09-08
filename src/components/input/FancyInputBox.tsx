@@ -3,6 +3,7 @@ import { FancyInputScaffold } from "./FancyInputScaffold.js";
 
 export function FancyInputBox({
   type = "text",
+  disabled = false,
   name,
   support,
   id,
@@ -12,6 +13,7 @@ export function FancyInputBox({
   onInput
 }: {
   className?: string,
+  disabled?: boolean,
   type?: HTMLInputTypeAttribute,
   name?: string,
   support?: string,
@@ -21,6 +23,6 @@ export function FancyInputBox({
   onInput?: FormEventHandler<HTMLInputElement>,
 }) {
   return <FancyInputScaffold className={className} name={name} support={support}>
-    <input type={type} name={name} id={id} placeholder={placeholder} value={value} onInput={onInput} />
+    <input type={type} name={name} id={id} placeholder={placeholder} value={value} onInput={onInput} disabled={disabled} />
   </FancyInputScaffold>;
 }
