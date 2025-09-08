@@ -34,7 +34,6 @@ export function EditGenre() {
           if (!confirm(`Are you sure you want to delete "${currentInfo.name}"? This action cannot be undone.`)) return;
           setLoading(true);
           submit(new FormData(), { method: "DELETE" });
-          navigate(-1);
         }}>
           <span className="icon">delete</span>
           <span className="label">Delete</span>

@@ -1,0 +1,35 @@
+.fancy-input.image {
+    >.image {
+        background-color: #7f7f7f;
+        aspect-ratio: 21 / 10;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+
+        >img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        >.upload-button {
+            position: absolute;
+            left: 8px;
+            bottom: 8px;
+            color: white;
+            background-color: #0000007f;
+
+            &:hover {
+                background-color: #0000009f;
+            }
+
+            &:active {
+                background-color: #000000;
+            }
+        }
+    }
+}

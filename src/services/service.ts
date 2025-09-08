@@ -2,6 +2,10 @@ import { createContext } from "react";
 
 export interface Service {
   queryBanners(options?: Partial<BannerQueryOptions>): Promise<BannerQueryResult>;
+  getBannerById(id: number): Promise<Banner>;
+  addBanner(info: BannerInfo): Promise<Banner>;
+  updateBanner(entry: Banner): Promise<void>;
+  deleteBanner(id: number): Promise<void>;
 
   queryGenres(options?: Partial<GenreQueryOptions>): Promise<GenreQueryResult>;
   getGenreById(id: number): Promise<Genre>;

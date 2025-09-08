@@ -2,7 +2,7 @@ import { ActionFunctionArgs, LoaderFunctionArgs, redirect, RouteObject } from "r
 import { AddGenre } from "../../pages/dashboard/manage/genres/AddGenre.js";
 import { EditGenre } from "../../pages/dashboard/manage/genres/EditGenre.js";
 import { Genres } from "../../pages/dashboard/manage/genres/Genres.js";
-import { Genre, GenreQueryResult, SortBy } from "../../services/service.js";
+import { Genre, GenreInfo, GenreQueryResult, SortBy } from "../../services/service.js";
 import { service } from "../../services/index.js";
 
 export const genresRoute: RouteObject = {
@@ -39,13 +39,16 @@ async function genreEditLoader({ params: { id } }: LoaderFunctionArgs): Promise<
   return await service.getGenreById(+id!!);
 }
 
+function formToInfo(data: FormData): GenreInfo {
+  const name = data.get("name") as string ?? "";
+  const imageUrl = data.get("imageUrl") as string ?? "";
+  return { name, imageUrl };
+}
+
 async function genreEditAction({ params: { id }, request }: ActionFunctionArgs): Promise<null> {
   switch (request.method) {
     case "POST":
-      const data = await request.formData();
-      const name = data.get("name") as string ?? "";
-      const imageUrl = data.get("imageUrl") as string ?? "";
-      await service.updateGenre({ id: +id!!, name, imageUrl });
+      await service.updateGenre({ ...formToInfo(await request.formData()), id: +id!! });
       return null;
     case "DELETE":
       await service.deleteGenre(+id!!);
@@ -54,13 +57,10 @@ async function genreEditAction({ params: { id }, request }: ActionFunctionArgs):
   }
 }
 
-async function genreAddAction({ request }: ActionFunctionArgs): Promise<Genre> {
+async function genreAddAction({ request }: ActionFunctionArgs): Promise<null> {
   switch (request.method) {
     case "POST":
-      const data = await request.formData();
-      const name = data.get("name") as string ?? "";
-      const imageUrl = data.get("imageUrl") as string ?? "";
-      const { id } = await service.addGenre({ name, imageUrl });
+      const { id } = await service.addGenre(formToInfo(await request.formData()));
       throw redirect(`../${id}`);
     default: throw new Error(`Unsupported method: ${request.method}`);
   }

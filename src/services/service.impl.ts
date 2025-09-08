@@ -1,5 +1,6 @@
 import {
   Banner,
+  BannerInfo,
   BannerQueryOptions,
   BannerQueryResult,
   Genre,
@@ -47,6 +48,35 @@ export class ServiceImpl implements Service {
     return { content: [...this.#banners], pageCount: 1 };
   }
 
+  async getBannerById(id: number): Promise<Banner> {
+    await wait();
+    const banner = this.#banners.find(e => e.id == id);
+    if (banner == null) throw new Error(`No such banner with ID ${id}`);
+    return banner;
+  }
+
+  async updateBanner(entry: Banner): Promise<void> {
+    await wait();
+    const index = this.#banners.findIndex(e => e.id == entry.id);
+    if (index == null) throw new Error(`No such banner with ID ${entry.id}`);
+    this.#banners[index] = { ...entry };
+  }
+
+  async deleteBanner(id: number): Promise<void> {
+    await wait();
+    const index = this.#banners.findIndex(e => e.id == id);
+    if (index == null) throw new Error(`No such banner with ID ${id}`);
+    this.#banners.splice(index, 1);
+  }
+
+  async addBanner(info: BannerInfo): Promise<Banner> {
+    await wait();
+    const id = this.#idCounter++;
+    const result: Banner = { ...info, id };
+    this.#banners.push(result);
+    return result;
+  }
+
   async queryGenres(
     options: Partial<GenreQueryOptions> = {},
   ): Promise<GenreQueryResult> {
@@ -87,7 +117,7 @@ export class ServiceImpl implements Service {
     await wait();
     const index = this.#genres.findIndex(e => e.id == entry.id);
     if (index == -1) throw new Error(`No such genre with ID ${entry.id}`);
-    this.#genres[index] = { ...entry, id: entry.id };
+    this.#genres[index] = { ...entry };
   }
 
   async deleteGenre(id: number): Promise<void> {

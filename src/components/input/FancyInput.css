@@ -1,0 +1,13 @@
+.fancy-input {
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
+    color: var(--control-foreground);
+    background-color: var(--control-background);
+
+    >.label,
+    >.supporting-text {
+        padding: 04px 12px;
+    }
+}
