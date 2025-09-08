@@ -1,6 +1,6 @@
 import "./EditGenre.css";
-import { ManageLayout } from "../../../layouts/ManageLayout.jsx";
-import { Genre, GenreInfo } from "../../../services/service.js";
+import { ManageLayout } from "../../../../layouts/ManageLayout.js";
+import { Genre, GenreInfo } from "../../../../services/service.js";
 
 export function EditGenreScaffold({ leading, actions, info, setInfo, disabled }: {
   leading: React.ReactNode,
