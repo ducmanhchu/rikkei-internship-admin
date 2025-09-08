@@ -1,23 +1,32 @@
 import "./Banners.css";
-import { useLoaderData, useNavigate } from "react-router-dom";
-import { BannerQueryResult } from "../../../../services/service.js";
+import { useLoaderData, useNavigate, useSearchParams } from "react-router-dom";
+import { BannerQueryResult, SortBy } from "../../../../services/service.js";
 import { ManageLayout } from "../../../../layouts/ManageLayout.js";
 import { Card } from "../../../../components/card/Card.js";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardTag } from "../../../../components/card/CardTag.js";
 import { CardTags } from "../../../../components/card/CardTags.js";
+import { QueryGroup } from "../../../../components/manage/QueryGroup.js";
 
 export function Banners() {
   const navigate = useNavigate();
   const data = useLoaderData() as BannerQueryResult;
+  const [searchParam, setSearchParam] = useSearchParams();
   const [loading, setLoading] = useState(false);
+  const [keyword, setKeyword] = useState(searchParam.get("q") ?? "");
+  const sort = searchParam.get("sort") as SortBy ?? SortBy.None;
+
+  useEffect(() => {
+    setLoading(false);
+    setKeyword(searchParam.get("q") ?? "");
+  }, [searchParam, data]);
 
   return <ManageLayout
     leading={
-      <>
-        <input type="search" name="Search" placeholder="Search banners..." />
-        <button type="button" className="icon">search</button>
-      </>
+      <QueryGroup keyword={keyword} sort={sort} disabled={loading} onQueryChange={(newKeyword, newSort) => {
+        setLoading(true);
+        setSearchParam({ q: newKeyword, sort: newSort });
+      }} />
     }
     actions={
       <>
