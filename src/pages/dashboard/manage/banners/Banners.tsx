@@ -26,7 +26,7 @@ export function Banners() {
     }
     actions={
       <>
-        <button type="button" className="multipart">
+        <button type="button" className="multipart" onClick={() => navigate("add")}>
           <span className="icon">add</span>
           <span className="label">Add</span>
         </button>
