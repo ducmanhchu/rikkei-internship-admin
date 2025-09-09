@@ -1,24 +1,25 @@
 import { useLoaderData, useNavigate, useSubmit } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { EditGenreScaffold } from "./EditGenreScaffold.js";
-import { Genre, GenreInfo } from "../../../../services/service.js";
+import { GenreCreateData, GenreInfo } from "../../../../services/admin.js";
 
 export function EditGenre() {
   const navigate = useNavigate();
   const submit = useSubmit();
-  const data = useLoaderData() as Genre;
-  const [currentInfo, setCurrentInfo] = useState(data as GenreInfo);
+  const initialData = useLoaderData() as GenreInfo;
+  const [currentData, setCurrentData] = useState(initialData as GenreCreateData);
   const [loading, setLoading] = useState(false);
-  const changed = data.name != currentInfo.name || data.imageUrl != currentInfo.imageUrl;
+  const changed = initialData.genreName != currentData.genreName;
+  const valid = changed && currentData.genreName.length > 0;
 
   useEffect(() => {
     setLoading(false);
-    setCurrentInfo(data);
-  }, [data]);
+    setCurrentData(initialData);
+  }, [initialData]);
 
   return <EditGenreScaffold
-    info={currentInfo}
-    setInfo={setCurrentInfo}
+    data={currentData}
+    setData={setCurrentData}
     leading={
       <>
         <button type="button" className="multipart" onClick={() => { if (!changed || confirm("You have unsaved changes. Do you want to continue?")) navigate(-1) }}>
@@ -31,21 +32,20 @@ export function EditGenre() {
     actions={
       <>
         <button type="button" className="multipart scheme-red" disabled={loading} onClick={async () => {
-          if (!confirm(`Are you sure you want to delete "${currentInfo.name}"? This action cannot be undone.`)) return;
+          if (!confirm(`Are you sure you want to delete "${currentData.genreName}"? This action cannot be undone.`)) return;
           setLoading(true);
           submit(new FormData(), { method: "DELETE" });
         }}>
           <span className="icon">delete</span>
           <span className="label">Delete</span>
         </button>
-        <button type="button" className="multipart" disabled={loading || !changed} onClick={() => setCurrentInfo(currentInfo)}>
+        <button type="button" className="multipart" disabled={loading || !valid} onClick={() => setCurrentData(initialData)}>
           <span className="icon">undo</span>
           <span className="label">Reset</span>
         </button>
-        <button type="button" className="multipart" disabled={loading || !changed} onClick={async () => {
+        <button type="button" className="multipart" disabled={loading || !valid} onClick={async () => {
           const data = new FormData();
-          data.append("name", currentInfo.name);
-          data.append("imageUrl", currentInfo.imageUrl); // TODO: this should be blob
+          data.append("genreName", currentData.genreName);
           setLoading(true);
           submit(data, { method: "POST" });
         }}>

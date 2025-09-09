@@ -30,7 +30,7 @@ export enum Role {
 export function getAuthTokenOrRedirect(): string {
   const token = localStorage.getItem(tokenKey);
   if (token == null) throw redirect("/login");
-  return token;
+  return `Bearer ${token}`;
 }
 
 export async function login(email: string, password: string) {

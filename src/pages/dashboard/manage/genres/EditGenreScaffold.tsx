@@ -1,12 +1,14 @@
 import "./EditGenre.css";
 import { ManageLayout } from "../../../../layouts/ManageLayout.js";
-import { Genre, GenreInfo } from "../../../../services/service.js";
+import { FancyInputBox } from "../../../../components/input/FancyInputBox.js";
+import { GenreCreateData } from "../../../../services/admin.js";
+import { FancyImageInput } from "../../../../components/input/FancyImageInput.js";
 
-export function EditGenreScaffold({ leading, actions, info, setInfo, disabled }: {
+export function EditGenreScaffold({ leading, actions, data, setData, disabled }: {
   leading: React.ReactNode,
   actions: React.ReactNode,
-  info: GenreInfo,
-  setInfo: (value: GenreInfo) => void,
+  data: GenreCreateData,
+  setData: (value: GenreCreateData) => void,
   disabled: boolean
 }) {
   return <ManageLayout
@@ -15,18 +17,17 @@ export function EditGenreScaffold({ leading, actions, info, setInfo, disabled }:
   >
     <div className="edit-genre">
       <div className="first-panel">
-        <span>Genre name</span>
-        <input
+        <FancyInputBox
           type="text"
           name="Genre name"
-          placeholder="Enter genre name..."
+          placeholder="Electronic, Pop, Rock, etc..."
+          support="The display name of the genre"
           disabled={disabled}
-          value={info.name}
-          onInput={e => setInfo({ ...info, name: e.currentTarget.value })} />
+          value={data.genreName}
+          onInput={e => setData({ ...data, genreName: e.currentTarget.value })} />
       </div>
       <div className="second-panel">
-        <span>Image</span>
-        <div className="image"></div>
+        <FancyImageInput name="Display image" />
       </div>
     </div>
   </ManageLayout>;

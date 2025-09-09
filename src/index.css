@@ -200,6 +200,7 @@ table {
     border-radius: 10px;
     opacity: 0;
     transition: 0.1s linear opacity, 0.1s allow-discrete display;
+    z-index: 1;
 
     &:popover-open {
         opacity: 1;

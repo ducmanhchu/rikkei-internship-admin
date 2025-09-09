@@ -1,0 +1,22 @@
+#sort-popover,
+#page-popover {
+    position-area: block-end center;
+    left: anchor(left);
+    top: anchor(bottom);
+}
+
+button.sort-button {
+    anchor-name: --sort-anchor;
+}
+
+#sort-popover {
+    position-anchor: --sort-anchor;
+}
+
+button.page-button {
+    anchor-name: --page-anchor;
+}
+
+#page-popover {
+    position-anchor: --page-anchor;
+}

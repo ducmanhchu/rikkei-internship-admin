@@ -2,25 +2,37 @@ import { useEffect, useState } from "react";
 import { ManageLayout } from "../../../../layouts/ManageLayout.js";
 import { Card } from "../../../../components/card/Card.js";
 import { useLoaderData, useNavigate, useSearchParams } from "react-router-dom";
-import { GenreQueryResult, SortBy } from "../../../../services/service.js";
 import { QueryGroup } from "../../../../components/manage/QueryGroup.js";
+import { GenreQueryData } from "../../../../services/admin.js";
+import { SortOrder } from "../../../../services/types.js";
 
 export function Genres() {
   const navigate = useNavigate();
-  const data = useLoaderData() as GenreQueryResult;
+  const data = useLoaderData() as GenreQueryData;
   const [searchParam, setSearchParam] = useSearchParams();
   const [loading, setLoading] = useState(false);
-  const keyword = searchParam.get("q") ?? "";
-  const sort = searchParam.get("sort") as SortBy ?? SortBy.None;
+  const keyword = searchParam.get("keyword") ?? "";
+  const sort = searchParam.get("sort")?.split(",", 2);
+  const page = +(searchParam.get("page") ?? "0");
 
   useEffect(() => { setLoading(false) }, [data]);
 
   return <ManageLayout
     leading={
-      <QueryGroup keyword={keyword} sort={sort} disabled={loading} onQueryChange={(newKeyword, newSort) => {
-        setLoading(true);
-        setSearchParam({ q: newKeyword, sort: newSort });
-      }} />
+      <QueryGroup
+        keyword={keyword}
+        sort={[sort?.[0] ?? "id", sort?.[1] as SortOrder ?? SortOrder.Ascending]}
+        page={page}
+        pageCount={data.totalPages}
+        fields={[
+          { column: "id", name: "Create order" },
+          { column: "genreName", name: "Name" }
+        ]}
+        disabled={loading}
+        onQueryChange={(keyword, sort, page) => {
+          setLoading(true);
+          setSearchParam({ keyword, sort: sort.join(","), page: page.toString() });
+        }} />
     }
     actions={
       <>
@@ -43,7 +55,7 @@ export function Genres() {
           image={<></>}
           onClick={() => navigate(`${genre.id}`)}
           disabled={loading}>
-          <h1>{genre.name}</h1>
+          <h1>{genre.genreName}</h1>
         </Card>
       ))}
     </div>
