@@ -2,7 +2,7 @@ import { redirect } from "react-router-dom";
 import { getAuthTokenOrRedirect } from "./auth.js";
 import { Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Wrapped } from "./types.js";
 
-const base = new URL("http://localhost:8080/api/v1/admin/");
+const base = new URL("http://localhost:8080/api/v1/");
 
 async function apiFetch<T>({
   path,
@@ -59,13 +59,13 @@ type ApiFetchResponse<T> =
   | { response: Response; ok: false; code: number; status?: string; error?: string; };
 
 export async function getGenres(params: URLSearchParams): Promise<Paged<Id<Genre>>> {
-  const response = await apiFetch<Wrapped<Paged<Id<Genre>>>>({ path: "genre", method: "GET", params });
+  const response = await apiFetch<Wrapped<Paged<Id<Genre>>>>({ path: "admin/genre", method: "GET", params });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
   return response.data.data;
 }
 
 export async function addGenre(data: Genre) {
-  const response = await apiFetch({ path: "genre", method: "POST", body: data });
+  const response = await apiFetch({ path: "admin/genre", method: "POST", body: data });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
 }
 
@@ -76,39 +76,39 @@ export async function getGenreById(id: number): Promise<Id<Genre>> {
 }
 
 export async function updateGenre(id: number, data: Genre) {
-  const response = await apiFetch({ path: `genre/${id}`, method: "PUT", body: data });
+  const response = await apiFetch({ path: `admin/genre/${id}`, method: "PUT", body: data });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
 }
 
 export async function deleteGenre(id: number) {
-  const response = await apiFetch({ path: `genre/${id}`, method: "DELETE" });
+  const response = await apiFetch({ path: `admin/genre/${id}`, method: "DELETE" });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
 }
 
 export async function getBanners(params: URLSearchParams) {
-  const response = await apiFetch<Paged<Banner>>({ path: "banner", baseUrl: new URL("http://localhost:8080/"), method: "GET", params });
+  const response = await apiFetch<Paged<Banner>>({ path: "banner", method: "GET", params });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
   return response.data;
 }
 
 export async function addBanner(info: BannerCreateOrUpdateInfo) {
-  const response = await apiFetch({ path: `banner/create`, baseUrl: new URL("http://localhost:8080/"), method: "POST", body: info });
+  const response = await apiFetch({ path: `banner/create`, method: "POST", body: info });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
 }
 
 export async function updateBanner(id: number, info: BannerCreateOrUpdateInfo) {
-  const response = await apiFetch({ path: `banner/update/${id}`, baseUrl: new URL("http://localhost:8080"), method: "PUT", body: info });
+  const response = await apiFetch({ path: `banner/update/${id}`, method: "PUT", body: info });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
 }
 
 export async function uploadBannerImage(id: number, data: File) {
   const form = new FormData();
   form.set("file", data);
-  const response = await apiFetch({ path: `banner/image/${id}`, baseUrl: new URL("http://localhost:8080"), method: "POST", rawBody: form });
+  const response = await apiFetch({ path: `banner/image/${id}`, method: "POST", rawBody: form });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
 }
 
 export async function deleteBanner(id: number) {
-  const response = await apiFetch({ path: `banner/delete/${id}`, baseUrl: new URL("http://localhost:8080"), method: "DELETE" });
+  const response = await apiFetch({ path: `banner/delete/${id}`, method: "DELETE" });
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
 }
