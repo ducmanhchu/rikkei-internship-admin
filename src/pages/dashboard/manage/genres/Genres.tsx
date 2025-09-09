@@ -1,38 +1,26 @@
 import { useEffect, useState } from "react";
 import { ManageLayout } from "../../../../layouts/ManageLayout.js";
 import { Card } from "../../../../components/card/Card.js";
-import { useLoaderData, useNavigate, useSearchParams } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 import { QueryGroup } from "../../../../components/manage/QueryGroup.js";
-import { GenreQueryData } from "../../../../services/admin.js";
-import { SortOrder } from "../../../../services/types.js";
+import { Genre, Id, Paged } from "../../../../services/types.js";
 
 export function Genres() {
   const navigate = useNavigate();
-  const data = useLoaderData() as GenreQueryData;
-  const [searchParam, setSearchParam] = useSearchParams();
+  const data = useLoaderData() as Paged<Id<Genre>>;
   const [loading, setLoading] = useState(false);
-  const keyword = searchParam.get("keyword") ?? "";
-  const sort = searchParam.get("sort")?.split(",", 2);
-  const page = +(searchParam.get("page") ?? "0");
 
   useEffect(() => { setLoading(false) }, [data]);
 
   return <ManageLayout
     leading={
       <QueryGroup
-        keyword={keyword}
-        sort={[sort?.[0] ?? "id", sort?.[1] as SortOrder ?? SortOrder.Ascending]}
-        page={page}
         pageCount={data.totalPages}
         fields={[
           { column: "id", name: "Create order" },
           { column: "genreName", name: "Name" }
         ]}
-        disabled={loading}
-        onQueryChange={(keyword, sort, page) => {
-          setLoading(true);
-          setSearchParam({ keyword, sort: sort.join(","), page: page.toString() });
-        }} />
+        disabled={loading} />
     }
     actions={
       <>
