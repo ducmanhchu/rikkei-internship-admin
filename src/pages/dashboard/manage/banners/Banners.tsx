@@ -1,4 +1,4 @@
-import "./Banners.css";
+import "../AddPopover.css";
 import { useFetcher, useLoaderData } from "react-router-dom";
 import { ManageLayout } from "../../../../layouts/ManageLayout.js";
 import { useEffect, useState } from "react";
@@ -35,20 +35,18 @@ export function Banners() {
       : <QueryGroup keyword={keyword} page={page} pageCount={data.totalPages} disabled={loading} setQuery={setQuery} />
     }
     actions={selectedIds.length > 0
-      ? <>
-        <button type="button" className="multipart scheme-red" onClick={() => {
-          if (selectedIds.length == 1) {
-            fetcher.submit({}, { action: `${selectedIds[0]}`, method: "DELETE" });
-            setLoading(true);
-          } else {
-            fetcher.submit(selectedIds, { action: `bulk-delete`, method: "DELETE", encType: "application/json" });
-            setLoading(true);
-          }
-        }}>
-          <span className="icon">delete</span>
-          <span className="label">Delete</span>
-        </button>
-      </>
+      ? <button type="button" className="multipart scheme-red" onClick={() => {
+        if (selectedIds.length == 1) {
+          fetcher.submit({}, { action: `${selectedIds[0]}`, method: "DELETE" });
+          setLoading(true);
+        } else {
+          fetcher.submit(selectedIds, { action: `bulk-delete`, method: "DELETE", encType: "application/json" });
+          setLoading(true);
+        }
+      }}>
+        <span className="icon">delete</span>
+        <span className="label">Delete</span>
+      </button>
       : <>
         <button type="button" className="multipart add-button" popoverTarget="add-popover">
           <span className="icon">add</span>
