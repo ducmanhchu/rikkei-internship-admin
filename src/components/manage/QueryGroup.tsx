@@ -1,36 +1,41 @@
-import { useState } from "react";
-import { SortBy } from "../../services/service.js";
+import "./QueryGroup.css";
+import { useEffect, useState } from "react";
+import { FancyInputBox } from "../input/FancyInputBox.js";
 
-export function QueryGroup({ keyword, sort, disabled, onQueryChange }: {
-    keyword: string,
-    sort: SortBy,
-    disabled: boolean,
-    onQueryChange: (keyword: string, sort: SortBy) => unknown
+export function QueryGroup({ keyword, page, pageCount, disabled, setQuery }: {
+  keyword: string,
+  page: number,
+  pageCount: number,
+  disabled: boolean,
+  setQuery: (options: Partial<{ keyword: string, page: number }>) => unknown
 }) {
-    const [currentKeyword, setCurrentKeyword] = useState(keyword);
+  const [currentKeyword, setCurrentKeyword] = useState(keyword);
+  const [specificPage, setSpecificPage] = useState(page);
 
-    return <>
-        <input type="search" name="Search" placeholder="Search banners..." disabled={disabled} value={currentKeyword} onInput={e => setCurrentKeyword(e.currentTarget.value)} />
-        <button type="button" className="icon" disabled={disabled} onClick={() => onQueryChange(currentKeyword, sort)}>search</button>
-        <button type="button" className={`multipart ${sort != SortBy.None ? "scheme-inverted" : "scheme-normal"}`} popoverTarget="sort-popover">
-            <span className="icon">sort</span>
-            <span className="label">Sort</span>
+  useEffect(() => { setSpecificPage(page) }, [page]);
+
+  return <>
+    <input type="search" name="Search" placeholder="Search..." disabled={disabled} value={currentKeyword} onInput={e => setCurrentKeyword(e.currentTarget.value)} />
+    <button type="button" className="icon" disabled={disabled} onClick={() => setQuery({ keyword: currentKeyword })}>search</button>
+    <button type="button" className="icon" disabled={disabled || page <= 0} onClick={() => setQuery({ page: page - 1 })}>arrow_left</button>
+    <button type="button" className="page-button" popoverTarget="page-popover">Page {page + 1} of {pageCount}</button>
+    <div id="page-popover" popover="auto">
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <FancyInputBox
+          type="number"
+          name="Page number"
+          value={specificPage + 1}
+          onInput={e => {
+            const value = e.currentTarget.valueAsNumber;
+            if (Number.isNaN(value)) return;
+            setSpecificPage(Math.max(Math.min(value - 1, pageCount - 1), 0));
+          }} />
+        <button type="button" className="multipart" disabled={disabled} onClick={() => setQuery({ page: specificPage })}>
+          <span className="icon">jump_to_element</span>
+          <span className="label">Jump to page</span>
         </button>
-        <div id="sort-popover" popover="auto" style={{ left: "anchor(left)", top: "anchor(bottom)", display: "flex", flexDirection: "column", gap: 4 }}>
-            {[
-                [SortBy.None, "block", "No sorting"],
-                [SortBy.Name, "sort", "Sort by name"],
-            ].map(([type, icon, label], i) => (
-                <button
-                    key={i}
-                    type="button"
-                    className={`multipart no-collapse ${sort == type ? "scheme-inverted" : "scheme-normal"}`}
-                    onClick={() => onQueryChange(keyword, type as SortBy)}
-                    disabled={disabled}>
-                    <span className="icon">{icon}</span>
-                    <span className="label">{label}</span>
-                </button>
-            ))}
-        </div>
-    </>;
+      </div>
+    </div>
+    <button type="button" className="icon" disabled={disabled || page >= pageCount - 1} onClick={() => setQuery({ page: page + 1 })}>arrow_right</button>
+  </>;
 }

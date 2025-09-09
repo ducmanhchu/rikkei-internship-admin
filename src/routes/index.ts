@@ -8,11 +8,19 @@ import { Statistics } from "../pages/dashboard/Statistics.jsx";
 import { Manage } from "../pages/dashboard/manage/Manage.js";
 import { bannerRoute } from "./manage/banner.js";
 import { genresRoute } from "./manage/genres.js";
+import { getAuthTokenOrRedirect } from "../services/auth.js";
+import { loginRoute } from "./auth/login.js";
+import { logoutRoute } from "./auth/logout.js";
 
 export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Dashboard,
+    async loader() {
+      getAuthTokenOrRedirect();
+      // TODO: Check token validity?
+      return null;
+    },
     children: [
       { index: true, Component: Home },
       {
@@ -34,6 +42,8 @@ export const routes: RouteObject[] = [
       { path: "settings", Component: Settings },
     ],
   },
+  loginRoute,
+  logoutRoute,
 ];
 
 export const router = createBrowserRouter(routes);

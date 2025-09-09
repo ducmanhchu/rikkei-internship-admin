@@ -1,9 +1,12 @@
-import { ActionFunctionArgs, LoaderFunctionArgs, redirect, RouteObject } from "react-router-dom";
-import { AddGenre } from "../../pages/dashboard/manage/genres/AddGenre.js";
-import { EditGenre } from "../../pages/dashboard/manage/genres/EditGenre.js";
-import { Genres } from "../../pages/dashboard/manage/genres/Genres.js";
-import { Genre, GenreInfo, GenreQueryResult, SortBy } from "../../services/service.js";
-import { service } from "../../services/index.js";
+import { redirect, RouteObject } from "react-router-dom";
+import { Genres } from "../../pages/dashboard/manage/Genres.js";
+import {
+  addGenre,
+  deleteGenre,
+  getGenreById,
+  getGenres,
+  updateGenre,
+} from "../../services/admin.js";
 
 export const genresRoute: RouteObject = {
   path: "genres",
@@ -11,57 +14,48 @@ export const genresRoute: RouteObject = {
     {
       index: true,
       Component: Genres,
-      loader: genresLoader,
+      loader: ({ request }) => getGenres(new URL(request.url).searchParams),
     },
     {
       path: "add",
-      Component: AddGenre,
-      action: genreAddAction
+      action: async ({ request }) => {
+        switch (request.method) {
+          case "POST": {
+            const form = await request.formData();
+            const genreName = form.get("genreName") as string ?? "";
+            await addGenre({ genreName });
+            throw redirect("..");
+          }
+          default:
+            throw new Error(`Unsupported method: ${request.method}`);
+        }
+      },
+    },
+    {
+      path: "bulk-delete",
+      action: async ({ request }) => {
+        for (const id of await request.json() as number[]) await deleteGenre(id);
+        return null;
+      },
     },
     {
       path: ":id",
-      Component: EditGenre,
-      loader: genreEditLoader,
-      action: genreEditAction
+      loader: ({ params: { id } }) => getGenreById(+id!!),
+      action: async ({ params: { id }, request }) => {
+        switch (request.method) {
+          case "POST": {
+            const form = await request.formData();
+            const genreName = form.get("genreName") as string ?? "";
+            await updateGenre(+id!!, { genreName });
+            throw redirect("..");
+          }
+          case "DELETE":
+            await deleteGenre(+id!!);
+            throw redirect("..");
+          default:
+            throw new Error(`Unsupported method: ${request.method}`);
+        }
+      },
     },
   ],
 };
-
-async function genresLoader({ request }: LoaderFunctionArgs): Promise<GenreQueryResult> {
-  const search = new URL(request.url).searchParams;
-  const keyword = search.get("q") ?? "";
-  const sort: SortBy = search.get("sort") as (SortBy | undefined) ?? SortBy.None;
-  const banners = await service.queryGenres({ keyword, sort });
-  return banners;
-}
-
-async function genreEditLoader({ params: { id } }: LoaderFunctionArgs): Promise<Genre> {
-  return await service.getGenreById(+id!!);
-}
-
-function formToInfo(data: FormData): GenreInfo {
-  const name = data.get("name") as string ?? "";
-  const imageUrl = data.get("imageUrl") as string ?? "";
-  return { name, imageUrl };
-}
-
-async function genreEditAction({ params: { id }, request }: ActionFunctionArgs): Promise<null> {
-  switch (request.method) {
-    case "POST":
-      await service.updateGenre({ ...formToInfo(await request.formData()), id: +id!! });
-      return null;
-    case "DELETE":
-      await service.deleteGenre(+id!!);
-      return null;
-    default: throw new Error(`Unsupported method: ${request.method}`);
-  }
-}
-
-async function genreAddAction({ request }: ActionFunctionArgs): Promise<null> {
-  switch (request.method) {
-    case "POST":
-      const { id } = await service.addGenre(formToInfo(await request.formData()));
-      throw redirect(`../${id}`);
-    default: throw new Error(`Unsupported method: ${request.method}`);
-  }
-}
