@@ -1,5 +1,5 @@
 import { redirect, RouteObject } from "react-router-dom";
-import { Genres } from "../../pages/dashboard/manage/genres/Genres.js";
+import { Genres } from "../../pages/dashboard/manage/Genres.js";
 import {
   addGenre,
   deleteGenre,

@@ -1,25 +1,25 @@
-import "../AddPopover.css";
-import { useFetcher, useLoaderData } from "react-router-dom";
-import { ManageLayout } from "../../../../layouts/ManageLayout.js";
+import "./AddPopover.css";
 import { useEffect, useState } from "react";
-import { QueryGroup } from "../../../../components/manage/QueryGroup.js";
-import { Banner, Id, Paged } from "../../../../services/types.js";
-import { BannerEditor } from "../../../../components/manage/BannerEditor.js";
-import { FilterColumnHeader } from "../../../../components/manage/FilterColumnHeader.js";
-import { useQuery } from "../../../../hooks/useQuery.js";
-import { FancyInputBox } from "../../../../components/input/FancyInputBox.js";
+import { ManageLayout } from "../../../layouts/ManageLayout.js";
+import { useFetcher, useLoaderData } from "react-router-dom";
+import { QueryGroup } from "../../../components/manage/QueryGroup.js";
+import { Genre, Id, Paged } from "../../../services/types.js";
+import { useQuery } from "../../../hooks/useQuery.js";
+import { FilterColumnHeader } from "../../../components/manage/FilterColumnHeader.js";
+import { GenreEditor } from "../../../components/manage/GenreEditor.js";
+import { FancyInputBox } from "../../../components/input/FancyInputBox.js";
 
-export function Banners() {
+export function Genres() {
   const fetcher = useFetcher();
-  const data = useLoaderData() as Paged<Id<Banner>>;
+  const data = useLoaderData() as Paged<Id<Genre>>;
   const [loading, setLoading] = useState(false);
-  const [newBannerTitle, setNewBannerTitle] = useState("");
+  const [newGenreName, setNewGenreName] = useState("");
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
-  const { keyword, page, sortColumn, sortOrder, set: setQuery } = useQuery({ keywordKey: "title" });
+  const { keyword, page, sortColumn, sortOrder, set: setQuery } = useQuery();
 
   useEffect(() => {
     setLoading(false);
-    setNewBannerTitle("");
+    setNewGenreName("");
     setSelectedIds([]);
   }, [data]);
 
@@ -32,7 +32,7 @@ export function Banners() {
         </button>
         <span>{selectedIds.length} banners selected</span>
       </>
-      : <QueryGroup keyword={keyword} page={page} pageCount={data.totalPages} disabled={loading} setQuery={setQuery} />
+      : <QueryGroup pageCount={data.totalPages} keyword={keyword} page={page} setQuery={setQuery} disabled={loading} />
     }
     actions={selectedIds.length > 0
       ? <button type="button" className="multipart scheme-red" onClick={() => {
@@ -55,13 +55,13 @@ export function Banners() {
         <div id="add-popover" popover="auto">
           <div style={{ display: "flex", gap: 8, flexDirection: "column" }}>
             <FancyInputBox
-              name="Banner title"
+              name="Genre name"
               disabled={loading}
-              value={newBannerTitle}
-              onInput={e => setNewBannerTitle(e.currentTarget.value)} />
-            <button type="button" className="multipart no-collapse" disabled={loading || newBannerTitle.length <= 0} onClick={() => {
+              value={newGenreName}
+              onInput={e => setNewGenreName(e.currentTarget.value)} />
+            <button type="button" className="multipart no-collapse" disabled={loading || newGenreName.length <= 0} onClick={() => {
               const form = new FormData();
-              form.set("title", newBannerTitle);
+              form.set("genreName", newGenreName);
               fetcher.submit(form, { action: "add", method: "POST" });
               setLoading(true);
             }}>
@@ -90,37 +90,27 @@ export function Banners() {
           </th>
           <th>
             <FilterColumnHeader
-              filter={sortColumn == "title" ? sortOrder : null}
-              onChangeFilter={(sortOrder) => setQuery({ sortColumn: "title", sortOrder })}>Banner title</FilterColumnHeader>
+              filter={sortColumn == "genreName" ? sortOrder : null}
+              onChangeFilter={(sortOrder) => setQuery({ sortColumn: "genreName", sortOrder })}>Genre name</FilterColumnHeader>
           </th>
         </tr>
       </thead>
       <tbody>
-        {data.content.map((banner) => <tr key={banner.id}>
-          <td className="center">
-            <input type="checkbox" name="Select" checked={selectedIds.includes(banner.id)} onChange={() => {
-              const index = selectedIds.indexOf(banner.id);
-              if (index == -1) setSelectedIds([...selectedIds, banner.id]);
-              else setSelectedIds([...selectedIds.slice(0, index), ...selectedIds.slice(index + 1)]);
-            }} />
-          </td>
-          <td className="center">
-            <span>{banner.id}</span>
-          </td>
+        {data.content.map((genre) => <tr key={genre.id}>
+          <td className="center"><input type="checkbox" name="Select" checked={selectedIds.includes(genre.id)} onChange={() => {
+            const index = selectedIds.indexOf(genre.id);
+            if (index == -1) setSelectedIds([...selectedIds, genre.id]);
+            else setSelectedIds([...selectedIds.slice(0, index), ...selectedIds.slice(index + 1)]);
+          }} /></td>
+          <td className="center">{genre.id}</td>
           <td>
-            <BannerEditor
-              currentBanner={banner}
+            <GenreEditor
+              currentGenre={genre}
               disabled={loading}
-              onBannerUpdate={info => {
+              onGenreUpdate={info => {
                 const form = new FormData();
-                form.set("title", info.title);
-                fetcher.submit(form, { action: `${banner.id}`, method: "POST" });
-                setLoading(true);
-              }}
-              onImageUpload={file => {
-                const form = new FormData();
-                form.set("file", file);
-                fetcher.submit(form, { action: `${banner.id}/image`, method: "POST", encType: "multipart/form-data" });
+                form.set("genreName", info.genreName);
+                fetcher.submit(form, { action: `${genre.id}`, method: "POST" });
                 setLoading(true);
               }} />
           </td>

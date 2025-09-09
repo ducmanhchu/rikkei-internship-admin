@@ -1,6 +1,6 @@
 import { redirect, RouteObject } from "react-router-dom";
-import { Banners } from "../../pages/dashboard/manage/banners/Banners.js";
 import { addBanner, deleteBanner, getBanners, updateBanner, uploadBannerImage } from "../../services/admin.js";
+import { Banners } from "../../pages/dashboard/manage/Banners.js";
 
 export const bannerRoute: RouteObject = {
   path: "banners",
