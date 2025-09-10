@@ -1,6 +1,6 @@
 import { redirect } from "react-router-dom";
 import { getAuthTokenOrRedirect } from "./auth.js";
-import { Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Wrapped } from "./types.js";
+import { Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, SubscriptionPlan, SubscriptionPlanCreateInfo, Wrapped } from "./types.js";
 
 const base = new URL("http://localhost:8080/api/v1/");
 
@@ -58,57 +58,57 @@ type ApiFetchResponse<T> =
   | { response: Response; ok: true; data: T; }
   | { response: Response; ok: false; code: number; status?: string; error?: string; };
 
-export async function getGenres(params: URLSearchParams): Promise<Paged<Id<Genre>>> {
-  const response = await apiFetch<Wrapped<Paged<Id<Genre>>>>({ path: "admin/genre", method: "GET", params });
-  if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
-  return response.data.data;
-}
-
-export async function addGenre(data: Genre) {
-  const response = await apiFetch({ path: "admin/genre", method: "POST", body: data });
-  if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
-}
-
-export async function getGenreById(id: number): Promise<Id<Genre>> {
-  // TODO: this one is quite important for editing
-  // throw new Error("Not yet implemented");
-  return { id, genreName: `TODO (${id})` };
-}
-
-export async function updateGenre(id: number, data: Genre) {
-  const response = await apiFetch({ path: `admin/genre/${id}`, method: "PUT", body: data });
-  if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
-}
-
-export async function deleteGenre(id: number) {
-  const response = await apiFetch({ path: `admin/genre/${id}`, method: "DELETE" });
-  if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
-}
-
-export async function getBanners(params: URLSearchParams) {
-  const response = await apiFetch<Paged<Banner>>({ path: "banner", method: "GET", params });
+function unwrapOk<T>(response: ApiFetchResponse<T>): T {
   if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
   return response.data;
 }
 
+export async function getGenres(params: URLSearchParams): Promise<Paged<Id<Genre>>> {
+  return unwrapOk(await apiFetch<Wrapped<Paged<Id<Genre>>>>({ path: "admin/genre", method: "GET", params })).data;
+}
+
+export async function addGenre(data: Genre) {
+  unwrapOk(await apiFetch({ path: "admin/genre", method: "POST", body: data }));
+}
+
+export async function updateGenre(id: number, data: Genre) {
+  unwrapOk(await apiFetch({ path: `admin/genre/${id}`, method: "PUT", body: data }));
+}
+
+export async function deleteGenre(id: number) {
+  unwrapOk(await apiFetch({ path: `admin/genre/${id}`, method: "DELETE" }));
+}
+
+export async function getBanners(params: URLSearchParams) {
+  return unwrapOk(await apiFetch<Paged<Banner>>({ path: "banner", method: "GET", params }));
+}
+
 export async function addBanner(info: BannerCreateOrUpdateInfo) {
-  const response = await apiFetch({ path: `banner/create`, method: "POST", body: info });
-  if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
+  unwrapOk(await apiFetch({ path: `banner/create`, method: "POST", body: info }));
 }
 
 export async function updateBanner(id: number, info: BannerCreateOrUpdateInfo) {
-  const response = await apiFetch({ path: `banner/update/${id}`, method: "PUT", body: info });
-  if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
+  unwrapOk(await apiFetch({ path: `banner/update/${id}`, method: "PUT", body: info }));
 }
 
 export async function uploadBannerImage(id: number, data: File) {
   const form = new FormData();
   form.set("file", data);
-  const response = await apiFetch({ path: `banner/image/${id}`, method: "POST", rawBody: form });
-  if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
+  unwrapOk(await apiFetch({ path: `banner/image/${id}`, method: "POST", rawBody: form }));
 }
 
 export async function deleteBanner(id: number) {
-  const response = await apiFetch({ path: `banner/delete/${id}`, method: "DELETE" });
-  if (!response.ok) throw new Error(response.error ?? response.status ?? `Error code ${response.code}`);
+  unwrapOk(await apiFetch({ path: `banner/delete/${id}`, method: "DELETE" }));
+}
+
+export async function getSubscriptionPlans() {
+  return unwrapOk(await apiFetch<Wrapped<Id<SubscriptionPlan>[]>>({ path: "admin/subscription-plans", method: "GET" })).data;
+}
+
+export async function addSubscriptionPlan(info: SubscriptionPlanCreateInfo) {
+  unwrapOk(await apiFetch({ path: "admin/subscription-plans", method: "POST", body: info }));
+}
+
+export async function deleteSubscriptionPlan(id: number) {
+  unwrapOk(await apiFetch({ path: `admin/subscription-plans/${id}`, method: "DELETE" }));
 }

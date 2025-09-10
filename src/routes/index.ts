@@ -11,6 +11,7 @@ import { genresRoute } from "./manage/genres.js";
 import { getAuthTokenOrRedirect } from "../services/auth.js";
 import { loginRoute } from "./auth/login.js";
 import { logoutRoute } from "./auth/logout.js";
+import { subscriptionsRoute } from "./manage/subscriptionPlans.js";
 
 export const routes: RouteObject[] = [
   {
@@ -37,6 +38,7 @@ export const routes: RouteObject[] = [
           { index: true, Component: Manage },
           bannerRoute,
           genresRoute,
+          subscriptionsRoute,
         ],
       },
       { path: "settings", Component: Settings },

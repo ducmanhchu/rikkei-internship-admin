@@ -169,13 +169,11 @@ table {
     padding: 0;
 
     >colgroup {
-        >col.select {
-            width: 50px;
-        }
-
-        >col.id {
-            width: 80px;
-        }
+        >col.select { width: 50px; }
+        >col.id { width: 80px; }
+        >col.price { width: 150px; }
+        >col.duration { width: 160px; }
+        >col.datetime { width: 180px; }
     }
 
     tr {
@@ -229,6 +227,10 @@ table {
 
         &.center {
             text-align: center;
+        }
+
+        &.right {
+            text-align: right;
         }
     }
 

@@ -1,66 +1,55 @@
-import { redirect, RouteObject } from "react-router-dom";
+import { RouteObject } from "react-router-dom";
 import { addBanner, deleteBanner, getBanners, updateBanner, uploadBannerImage } from "../../services/admin.js";
 import { Banners } from "../../pages/dashboard/manage/Banners.js";
+import { handleRequest } from "../../utils/handleRequest.js";
 
 export const bannerRoute: RouteObject = {
   path: "banners",
+  Component: Banners,
+  loader: ({ request }) => getBanners(new URL(request.url).searchParams),
+  action: handleRequest({
+    POST: async ({ request }) => {
+      const form = await request.formData();
+      const title = String(form.get("title") ?? "");
+      await addBanner({ title });
+      return null;
+    }
+  }),
   children: [
     {
-      index: true,
-      Component: Banners,
-      loader: ({ request }) => getBanners(new URL(request.url).searchParams),
-    },
-    {
-      path: "add",
-      action: async ({ request }) => {
-        switch (request.method) {
-          case "POST": {
-            const form = await request.formData();
-            const title = String(form.get("title") ?? "");
-            await addBanner({ title });
-            throw redirect("..");
-          }
-          default: throw new Error(`Unsupported method: ${request.method}`);
-        }
-      }
-    },
-    {
       path: ":id",
-      action: async ({ params: { id }, request }) => {
-        switch (request.method) {
-          case "POST": {
-            const form = await request.formData();
-            const title = form.get("title") as string ?? "";
-            await updateBanner(+id!!, { title });
-            return null;
-          }
-          case "DELETE":
-            await deleteBanner(+id!!);
-            return null;
-          default: throw new Error(`Unsupported method: ${request.method}`);
+      action: handleRequest({
+        POST: async ({ params: { id }, request }) => {
+          const form = await request.formData();
+          const title = form.get("title") as string ?? "";
+          await updateBanner(+id!!, { title });
+          return null;
+        },
+        DELETE: async ({ params: { id } }) => {
+          await deleteBanner(+id!!);
+          return null;
         }
-      }
+      }),
     },
     {
       path: "bulk-delete",
-      action: async ({ request }) => {
-        for (const id of await request.json() as number[]) await deleteBanner(id);
-        return null;
-      }
+      action: handleRequest({
+        DELETE: async ({ request }) => {
+          for (const id of await request.json() as number[]) await deleteBanner(id);
+          return null;
+        }
+      }),
     },
     {
       path: ":id/image",
-      action: async ({ params: { id }, request }) => {
-        switch (request.method) {
-          case "POST": {
-            const form = await request.formData();
-            const file = form.get("file") as (File | null);
-            if (file != null) await uploadBannerImage(+id!!, file);
-            return null;
-          }
-          default: throw new Error(`Unsupported method: ${request.method}`);
+      action: handleRequest({
+        POST: async ({ params: { id }, request }) => {
+          const form = await request.formData();
+          const file = form.get("file") as (File | null);
+          if (file != null) await uploadBannerImage(+id!!, file);
+          return null;
         }
-      }
+      })
     }
   ],
 };

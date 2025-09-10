@@ -29,6 +29,12 @@ export const sidebarItems: SidebarItemInfo[] = [
         icon: "genres",
         children: [],
       },
+      {
+        pathname: "/manage/subscriptionPlans",
+        name: "Subscriptions",
+        icon: "paid",
+        children: [],
+      },
     ],
   },
 ];
