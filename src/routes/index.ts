@@ -12,8 +12,9 @@ import { getAuthTokenOrRedirect } from "../services/auth.js";
 import { loginRoute } from "./auth/login.js";
 import { logoutRoute } from "./auth/logout.js";
 import { subscriptionsRoute } from "./manage/subscriptionPlans.js";
+import { usersRoute } from "./manage/users.js";
 
-export const routes: RouteObject[] = [
+export const routes = [
   {
     path: "/",
     Component: Dashboard,
@@ -36,6 +37,7 @@ export const routes: RouteObject[] = [
         path: "manage",
         children: [
           { index: true, Component: Manage },
+          usersRoute,
           bannerRoute,
           genresRoute,
           subscriptionsRoute,
@@ -46,6 +48,6 @@ export const routes: RouteObject[] = [
   },
   loginRoute,
   logoutRoute,
-];
+] satisfies RouteObject[];
 
 export const router = createBrowserRouter(routes);

@@ -1,11 +1,12 @@
 import "./FancyImageInput.css";
 import { FancyInputScaffold } from "./FancyInputScaffold.js";
 
-export function FancyImageInput({ className = "", src, name, support, onUpload }: {
+export function FancyImageInput({ className = "", src, name, support, disabled = false, onUpload }: {
   className?: string,
   src?: string,
   name?: string,
   support?: string,
+  disabled?: boolean,
   onUpload?: (file: File) => unknown
 }) {
   return <FancyInputScaffold name={name} support={support} className={`image ${className}`}>
@@ -13,7 +14,7 @@ export function FancyImageInput({ className = "", src, name, support, onUpload }
       <img src={src ?? "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk"} />
       {
         onUpload != null
-          ? <button type="button" className="multipart no-collapse upload-button" onClick={() => {
+          ? <button type="button" className="multipart no-collapse upload-button" disabled={disabled} onClick={() => {
             const temp = document.createElement("input");
             temp.type = "file";
             temp.click();

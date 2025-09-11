@@ -1,6 +1,6 @@
 import { redirect } from "react-router-dom";
 import { getAuthTokenOrRedirect } from "./auth.js";
-import { Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, SubscriptionPlan, SubscriptionPlanCreateInfo, Wrapped } from "./types.js";
+import { Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, Wrapped } from "./types.js";
 
 const base = new URL("http://localhost:8080/api/v1/");
 
@@ -111,4 +111,23 @@ export async function addSubscriptionPlan(info: SubscriptionPlanCreateInfo) {
 
 export async function deleteSubscriptionPlan(id: number) {
   unwrapOk(await apiFetch({ path: `admin/subscription-plans/${id}`, method: "DELETE" }));
+}
+
+export async function getUsers() {
+  return unwrapOk(await apiFetch<Wrapped<Id<User>[]>>({ path: "users", method: "GET" })).data;
+}
+
+export async function getUserById(id: number) {
+  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: `users/${id}`, method: "GET" })).data;
+}
+
+export async function uploadProfileImage(id: number, data: File) {
+  const form = new FormData();
+  form.set("file", data);
+  // TODO: API route is weird
+  unwrapOk(await apiFetch({ path: `users/upload-image/${id}`, method: "POST", rawBody: form }));
+}
+
+export async function setUserStatus(id: number, status: UserStatus) {
+  unwrapOk(await apiFetch({ path: `users/status/${id}`, method: "PUT", params: { userStatus: status } }));
 }

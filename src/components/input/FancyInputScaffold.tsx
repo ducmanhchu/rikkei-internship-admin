@@ -1,7 +1,7 @@
 import "./FancyInput.css";
 import React from "react";
 
-export function FancyInputScaffold({ className, name, support, children }: React.PropsWithChildren<{
+export function FancyInputScaffold({ className = "", name, support, children }: React.PropsWithChildren<{
   className?: string,
   name?: string,
   support?: string,

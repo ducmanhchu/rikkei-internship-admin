@@ -3,30 +3,6 @@ import { redirect } from "react-router-dom";
 const tokenKey = "service-access-token";
 const base = "http://localhost:8080/";
 
-export interface User {
-  readonly id: number;
-  readonly firstName: string;
-  readonly lastName: string;
-  readonly email: string;
-  readonly profileImage: string | null;
-  readonly bio: string | null;
-  readonly status: UserStatus;
-  readonly createdAt: string;
-  readonly updatedAt: string;
-}
-
-export enum UserStatus {
-  Verify = "VERIFY",
-  Active = "ACTIVE",
-  Blocked = "BLOCKED",
-}
-
-export enum Role {
-  User = "ROLE_USER",
-  Artist = "ROLE_ARTIST",
-  Admin = "ROLE_ADMIN",
-}
-
 export function getAuthTokenOrRedirect(): string {
   const token = localStorage.getItem(tokenKey);
   if (token == null) throw redirect("/login");

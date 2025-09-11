@@ -20,7 +20,7 @@ export function BannerEditor({ currentBanner, disabled = false, onBannerUpdate, 
   useEffect(() => { revertChanges() }, [currentBanner]);
 
   return <div className={`banner-editor ${changed ? "modified" : "normal"}`}>
-    <img src={currentBanner.imageUrl} />
+    <img src={currentBanner.imageUrl ?? undefined} />
     <div className="gradient"></div>
     {changed ? <div className="left scheme-inverted">
       <button type="button" className="multipart" disabled={disabled || !valid} onClick={() => onBannerUpdate({

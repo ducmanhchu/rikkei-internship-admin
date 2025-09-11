@@ -7,7 +7,7 @@ import {
 } from "../../services/admin.js";
 import { handleRequest } from "../../utils/handleRequest.js";
 
-export const subscriptionsRoute: RouteObject = {
+export const subscriptionsRoute = {
   path: "subscriptionPlans",
   Component: SubscriptionPlans,
   loader: () => getSubscriptionPlans(),
@@ -42,4 +42,4 @@ export const subscriptionsRoute: RouteObject = {
       }),
     },
   ],
-};
+} satisfies RouteObject;

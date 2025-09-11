@@ -1,0 +1,45 @@
+table.users {
+    >colgroup {
+        >.profileImage { min-width: 48px; max-width: 48px; width: 48px; }
+        >.id { width: 80px; }
+        >.email { width: 250px; }
+        >.name { width: 250px; }
+        >.status { width: 150px; }
+        >.roles { width: 250px; }
+    }
+
+    button.profileImage {
+        padding: 0;
+        width: 48px;
+        height: 48px;
+        aspect-ratio: 1 / 1;
+        object-position: center;
+        background-color: #7f7f7f;
+        
+        >img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    td:has(button.profileImage) {
+        padding: 0;
+    }
+
+    .status-button {
+        anchor-name: --status-button;
+    }
+
+    #status-popover {
+        position-anchor: --status-button;
+        top: anchor(bottom);
+        left: anchor(left);
+
+        >.status-items {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+}

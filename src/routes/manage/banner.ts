@@ -3,7 +3,7 @@ import { addBanner, deleteBanner, getBanners, updateBanner, uploadBannerImage } 
 import { Banners } from "../../pages/dashboard/manage/Banners.js";
 import { handleRequest } from "../../utils/handleRequest.js";
 
-export const bannerRoute: RouteObject = {
+export const bannerRoute = {
   path: "banners",
   Component: Banners,
   loader: ({ request }) => getBanners(new URL(request.url).searchParams),
@@ -52,4 +52,4 @@ export const bannerRoute: RouteObject = {
       })
     }
   ],
-};
+} satisfies RouteObject;
