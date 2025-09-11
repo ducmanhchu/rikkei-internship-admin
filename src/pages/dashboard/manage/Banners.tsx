@@ -62,7 +62,7 @@ export function Banners() {
             <button type="button" className="multipart no-collapse" disabled={loading || newBannerTitle.length <= 0} onClick={() => {
               const form = new FormData();
               form.set("title", newBannerTitle);
-              fetcher.submit(form, { action: "add", method: "POST" });
+              fetcher.submit(form, { method: "POST" });
               setLoading(true);
             }}>
               <span className="icon">check</span>

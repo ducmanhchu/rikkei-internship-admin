@@ -62,7 +62,7 @@ export function Genres() {
             <button type="button" className="multipart no-collapse" disabled={loading || newGenreName.length <= 0} onClick={() => {
               const form = new FormData();
               form.set("genreName", newGenreName);
-              fetcher.submit(form, { action: "add", method: "POST" });
+              fetcher.submit(form, { method: "POST" });
               setLoading(true);
             }}>
               <span className="icon">check</span>
@@ -102,7 +102,7 @@ export function Genres() {
             if (index == -1) setSelectedIds([...selectedIds, genre.id]);
             else setSelectedIds([...selectedIds.slice(0, index), ...selectedIds.slice(index + 1)]);
           }} /></td>
-          <td className="center">{genre.id}</td>
+          <td className="center"><span>{genre.id}</span></td>
           <td>
             <GenreEditor
               currentGenre={genre}

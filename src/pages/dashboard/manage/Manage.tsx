@@ -9,7 +9,8 @@ export function Manage() {
     <div style={{
       padding: "8px",
       display: "grid",
-      gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))"
+      gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+      gap: "8px"
     }}>
       <Card onClick={() => navigate("banners")}>
         <span className="icon" style={{
@@ -26,6 +27,14 @@ export function Manage() {
           padding: "16px 0 0"
         }}>genres</span>
         <h1>Genres</h1>
+      </Card>
+      <Card onClick={() => navigate("subscriptionPlans")}>
+        <span className="icon" style={{
+          display: "block",
+          fontSize: "48px",
+          padding: "16px 0 0"
+        }}>paid</span>
+        <h1>Subscription plans</h1>
       </Card>
     </div>
   </>;

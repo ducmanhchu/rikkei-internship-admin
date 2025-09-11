@@ -30,9 +30,25 @@ export interface Genre {
 
 export interface Banner {
   readonly title: string;
-  readonly imageUrl: string;
+  readonly imageUrl: string | null;
 }
 
 export interface BannerCreateOrUpdateInfo {
   readonly title: string;
+}
+
+export interface SubscriptionPlan {
+  readonly planName: string;
+  readonly price: number;
+  readonly durationDay: number;
+  readonly description: string;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+export interface SubscriptionPlanCreateInfo {
+  readonly planName: string;
+  readonly price: number;
+  readonly durationDay: number;
+  readonly description: string;
 }
