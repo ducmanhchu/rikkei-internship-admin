@@ -64,7 +64,7 @@ export function User() {
                 fetcher.submit(form, { action: "profileImage", method: "POST", encType: "multipart/form-data" });
                 setLoading(true);
               }}
-              support="Supporting text" />
+              support="Only .png, .jpg, .bmp and .gif formats are supported" />
           </div>
           <div className="second">
             <FancyInputBox
