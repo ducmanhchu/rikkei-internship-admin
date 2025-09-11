@@ -117,6 +117,10 @@ export async function getUsers() {
   return unwrapOk(await apiFetch<Wrapped<Id<User>[]>>({ path: "users", method: "GET" })).data;
 }
 
+export async function getLoggedInUser() {
+  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: "users/me", method: "GET" })).data;
+}
+
 export async function getUserById(id: number) {
   return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: `users/${id}`, method: "GET" })).data;
 }
