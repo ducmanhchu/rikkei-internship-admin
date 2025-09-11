@@ -80,7 +80,7 @@ export async function deleteGenre(id: number) {
 }
 
 export async function getBanners(params: URLSearchParams) {
-  return unwrapOk(await apiFetch<Paged<Banner>>({ path: "banner", method: "GET", params }));
+  return unwrapOk(await apiFetch<Wrapped<Paged<Banner>>>({ path: "banner", method: "GET", params })).data;
 }
 
 export async function addBanner(info: BannerCreateOrUpdateInfo) {
@@ -115,6 +115,10 @@ export async function deleteSubscriptionPlan(id: number) {
 
 export async function getUsers() {
   return unwrapOk(await apiFetch<Wrapped<Id<User>[]>>({ path: "users", method: "GET" })).data;
+}
+
+export async function getLoggedInUser() {
+  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: "users/me", method: "GET" })).data;
 }
 
 export async function getUserById(id: number) {

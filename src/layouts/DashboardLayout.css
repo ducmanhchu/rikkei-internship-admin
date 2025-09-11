@@ -20,6 +20,13 @@
 
         >.account-button {
             anchor-name: --account-button;
+            overflow: hidden;
+
+            >.icon>img {
+                height: 100%;
+                aspect-ratio: 1 / 1;
+                margin-right: 6px;
+            }
         }
 
         >#account-popover {
@@ -27,6 +34,37 @@
             top: calc(anchor(bottom) + 4px);
             left: calc(anchor(right) - 300px);
             width: 300px;
+
+            >.account-menu {
+                display: flex;
+                flex-direction: row;
+                gap: 8px;
+
+                >.profile-image {
+                    width: 60px;
+                    height: 60px;
+                    object-fit: contain;
+                    object-position: center;
+                }
+
+                >.user-details {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    flex-grow: 1;
+                    width: 0;
+
+                    >.full-name {
+                        font-weight: bold;
+                    }
+
+                    >.actions {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                    }
+                }
+            }
         }
     }
 

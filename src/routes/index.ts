@@ -1,38 +1,22 @@
 import { createBrowserRouter, RouteObject } from "react-router-dom";
 import { Dashboard } from "../pages/dashboard/Dashboard.js";
 import { Home } from "../pages/dashboard/Home.jsx";
-import { Moderation } from "../pages/dashboard/Moderation.jsx";
-import { Reports } from "../pages/dashboard/Reports.jsx";
-import { Settings } from "../pages/dashboard/Settings.jsx";
-import { Statistics } from "../pages/dashboard/Statistics.jsx";
 import { Manage } from "../pages/dashboard/manage/Manage.js";
 import { bannerRoute } from "./manage/banner.js";
 import { genresRoute } from "./manage/genres.js";
-import { getAuthTokenOrRedirect } from "../services/auth.js";
 import { loginRoute } from "./auth/login.js";
 import { logoutRoute } from "./auth/logout.js";
 import { subscriptionsRoute } from "./manage/subscriptionPlans.js";
 import { usersRoute } from "./manage/users.js";
+import { getLoggedInUser } from "../services/admin.js";
 
 export const routes = [
   {
     path: "/",
     Component: Dashboard,
-    async loader() {
-      getAuthTokenOrRedirect();
-      // TODO: Check token validity?
-      return null;
-    },
+    loader: () => getLoggedInUser(),
     children: [
       { index: true, Component: Home },
-      {
-        path: "moderation",
-        Component: Moderation,
-        children: [
-          { path: "reports", Component: Reports },
-        ],
-      },
-      { path: "stats", Component: Statistics },
       {
         path: "manage",
         children: [
@@ -43,7 +27,6 @@ export const routes = [
           subscriptionsRoute,
         ],
       },
-      { path: "settings", Component: Settings },
     ],
   },
   loginRoute,

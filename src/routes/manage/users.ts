@@ -9,6 +9,7 @@ import {
 import { User } from "../../pages/dashboard/manage/users/User.js";
 import { handleRequest } from "../../utils/handleRequest.js";
 import { UserStatus } from "../../services/types.js";
+import { PageErrorBoundary } from "../../pages/dashboard/PageErrorBoundary.js";
 
 export const usersRoute = {
   path: "users",
@@ -16,6 +17,7 @@ export const usersRoute = {
     {
       index: true,
       Component: Users,
+      ErrorBoundary: PageErrorBoundary,
       loader: () => getUsers(),
     },
     {
