@@ -2,10 +2,12 @@ import { RouteObject } from "react-router-dom";
 import { addBanner, deleteBanner, getBanners, updateBanner, uploadBannerImage } from "../../services/admin.js";
 import { Banners } from "../../pages/dashboard/manage/Banners.js";
 import { handleRequest } from "../../utils/handleRequest.js";
+import { PageErrorBoundary } from "../../pages/dashboard/PageErrorBoundary.js";
 
 export const bannerRoute = {
   path: "banners",
   Component: Banners,
+  ErrorBoundary: PageErrorBoundary,
   loader: ({ request }) => getBanners(new URL(request.url).searchParams),
   action: handleRequest({
     POST: async ({ request }) => {

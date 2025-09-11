@@ -2,10 +2,12 @@ import { RouteObject } from "react-router-dom";
 import { Genres } from "../../pages/dashboard/manage/Genres.js";
 import { addGenre, deleteGenre, getGenres, updateGenre } from "../../services/admin.js";
 import { handleRequest } from "../../utils/handleRequest.js";
+import { PageErrorBoundary } from "../../pages/dashboard/PageErrorBoundary.js";
 
 export const genresRoute = {
   path: "genres",
   Component: Genres,
+  ErrorBoundary: PageErrorBoundary,
   loader: ({ request }) => getGenres(new URL(request.url).searchParams),
   action: handleRequest({
     POST: async ({ request }) => {

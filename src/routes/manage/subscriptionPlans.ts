@@ -6,10 +6,12 @@ import {
   getSubscriptionPlans,
 } from "../../services/admin.js";
 import { handleRequest } from "../../utils/handleRequest.js";
+import { PageErrorBoundary } from "../../pages/dashboard/PageErrorBoundary.js";
 
 export const subscriptionsRoute = {
   path: "subscriptionPlans",
   Component: SubscriptionPlans,
+  ErrorBoundary: PageErrorBoundary,
   loader: () => getSubscriptionPlans(),
   action: handleRequest({
     POST: async ({ request }) => {
