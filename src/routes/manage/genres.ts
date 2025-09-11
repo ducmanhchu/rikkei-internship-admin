@@ -3,7 +3,7 @@ import { Genres } from "../../pages/dashboard/manage/Genres.js";
 import { addGenre, deleteGenre, getGenres, updateGenre } from "../../services/admin.js";
 import { handleRequest } from "../../utils/handleRequest.js";
 
-export const genresRoute: RouteObject = {
+export const genresRoute = {
   path: "genres",
   Component: Genres,
   loader: ({ request }) => getGenres(new URL(request.url).searchParams),
@@ -41,4 +41,4 @@ export const genresRoute: RouteObject = {
       }),
     },
   ],
-};
+} satisfies RouteObject;

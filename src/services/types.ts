@@ -24,6 +24,28 @@ export interface Paged<E> {
   readonly totalPages: number;
 }
 
+export interface User {
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly email: string;
+  readonly profileImage: string | null;
+  readonly bio: string | null;
+  readonly status: UserStatus;
+  readonly roles: Id<UserRole>[];
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+export enum UserStatus {
+  Verify = "VERIFY",
+  Active = "ACTIVE",
+  Blocked = "BLOCKED",
+}
+
+export interface UserRole {
+  readonly roleName: string;
+}
+
 export interface Genre {
   readonly genreName: string;
 }
