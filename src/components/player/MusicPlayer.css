@@ -1,0 +1,112 @@
+.music-player {
+    display: flex;
+    flex-direction: row;
+    padding: 8px;
+    gap: 8px;
+    max-width: 1200px;
+
+    >.now-playing,
+    >.actions {
+        width: 250px;
+    }
+
+    >.now-playing {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+
+        >.cover-art {
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        >.metadata {
+            display: flex;
+            flex-direction: column;
+            width: 0;
+            flex-grow: 1;
+
+            >.title {
+                font-weight: bold;
+            }
+
+            >.album {
+                color: #7f7f7f;
+            }
+        }
+    }
+
+    >.media-control {
+        flex-grow: 1;
+        width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        >.seekbar {
+            height: 8px;
+            padding: 0;
+            background-color: transparent;
+            border: 0;
+            position: relative;
+            border-radius: 100px;
+            overflow: hidden;
+
+            &::before {
+                content: '';
+                position: absolute;
+                width: calc(var(--value) * 100%);
+                height: 100%;
+                top: 0;
+                left: 0;
+                background-color: #7f7f7f;
+                border-radius: 100px;
+            }
+
+            &::-webkit-slider-runnable-track {
+                -webkit-appearance: none;
+                appearance: none;
+                height: 100%;
+                background-color: #e0e0e0;
+            }
+
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                background-color: transparent;
+                width: 1px;
+            }
+        }
+
+        >.button-group {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 8px;
+
+            >.left,
+            >.right {
+                flex-grow: 1;
+                width: 0;
+            }
+
+            >.left {
+                text-align: start;
+            }
+
+            >.right {
+                text-align: end;
+            }
+        }
+    }
+
+    >.actions {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+        justify-content: end;
+    }
+}

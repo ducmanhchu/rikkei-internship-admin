@@ -16,6 +16,10 @@ export function FormLayoutSection({ title, children }: React.PropsWithChildren<{
   </div>;
 }
 
+export function ListLayout({ children }: React.PropsWithChildren) {
+  return <div className="list-layout">{children}</div>;
+}
+
 export function FormSectionSplitLayout({ minor, major }: { minor: React.ReactNode, major: React.ReactNode }) {
   return <div className="split-layout">
     <div className="minor">{minor}</div>

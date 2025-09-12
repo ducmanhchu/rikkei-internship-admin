@@ -23,6 +23,15 @@
         }
 
         >.content {
+            >.list-layout {
+                display: flex;
+                flex-direction: column;
+                max-width: 1200px;
+                gap: 8px;
+                padding: 8px;
+                margin-inline: auto;
+            }
+
             >.split-layout {
                 display: flex;
                 flex-direction: row;

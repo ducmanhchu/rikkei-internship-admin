@@ -26,6 +26,8 @@ export function Manage() {
       <ManageCard path="users" icon="group" label="Users" />
       <ManageCard path="banners" icon="ad" label="Banners" />
       <ManageCard path="genres" icon="genres" label="Genres" />
+      <ManageCard path="albums" icon="album" label="Albums" />
+      <ManageCard path="songs" icon="music_note" label="Songs" />
       <ManageCard path="subscriptionPlans" icon="paid" label="Subscription plans" />
     </div>
   </>;

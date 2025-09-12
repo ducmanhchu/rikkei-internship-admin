@@ -1,6 +1,6 @@
 import { redirect } from "react-router-dom";
 import { getAuthTokenOrRedirect } from "./auth.js";
-import { Album, Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Pager, Sorter, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, Wrapped } from "./types.js";
+import { Album, Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Pager, Song, Sorter, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, Wrapped } from "./types.js";
 
 const base = new URL("http://localhost:8080/api/v1/");
 
@@ -154,4 +154,24 @@ export async function getAlbums({
 
 export async function takeDownAlbum(id: number) {
   unwrapOk(await apiFetch({ path: `albums/report/${id}`, method: "DELETE" }));
+}
+
+export async function getSongs({
+  keyword,
+  pager: { page, size } = {},
+  sorter: { sortBy, sortOrder } = {}
+}: {
+  keyword?: string,
+  pager?: Pager,
+  sorter?: Sorter<"title" | "duration" | "views">
+}) {
+  return unwrapOk(await apiFetch<Wrapped<Paged<Id<Song>>>>({
+    path: "song",
+    method: "GET",
+    params: { keyword, page, size } // TODO: sort (figure how what Pageable in Spring do)
+  })).data;
+}
+
+export async function takeDownSong(id: number) {
+  unwrapOk(await apiFetch({ path: `song/${id}/report`, method: "DELETE" }));
 }
