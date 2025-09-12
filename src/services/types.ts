@@ -10,6 +10,16 @@ export interface Wrapped<T> {
   readonly data: T;
 }
 
+export interface Pager {
+  readonly page?: number;
+  readonly size?: number;
+}
+
+export interface Sorter<S> {
+  readonly sortBy?: S;
+  readonly sortOrder?: SortOrder;
+}
+
 export interface Paged<E> {
   readonly content: readonly E[];
   readonly empty: boolean;
@@ -73,4 +83,19 @@ export interface SubscriptionPlanCreateInfo {
   readonly price: number;
   readonly durationDay: number;
   readonly description: string;
+}
+
+export interface Album {
+  readonly title: string;
+  readonly releaseDate: string;
+  readonly coverImage: string;
+  readonly type: AlbumType;
+  readonly songs: null;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+export enum AlbumType {
+  Free = "FREE",
+  Premium = "Premium",
 }

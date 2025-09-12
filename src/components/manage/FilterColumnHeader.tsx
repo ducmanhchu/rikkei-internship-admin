@@ -1,6 +1,7 @@
 import "./FilterColumnHeader.css";
 import React from "react";
 import { SortOrder } from "../../services/types.js";
+import { useSearchParams } from "react-router-dom";
 
 export function FilterColumnHeader({ children, filter, onChangeFilter, clickable = true, disabled = false }: React.PropsWithChildren<{
   filter: SortOrder | null,
@@ -27,4 +28,22 @@ export function FilterColumnHeader({ children, filter, onChangeFilter, clickable
         : <span className="label">{children}</span>
     }
   </div>;
+}
+
+export function AutoFilterColumnHeader({ children, column, defaultOrder = SortOrder.Ascending }: React.PropsWithChildren<{
+  column: string,
+  defaultOrder?: SortOrder,
+}>) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const filter = searchParams.get("sortBy") == column ? (searchParams.get("sortDir") ?? defaultOrder) as SortOrder : null;
+
+  return <FilterColumnHeader filter={filter} onChangeFilter={() => setSearchParams(p => {
+    if (filter == null) {
+      p.set("sortBy", column);
+      p.set("sortDir", defaultOrder);
+    } else {
+      p.set("sortDir", filter == SortOrder.Ascending ? SortOrder.Descending : SortOrder.Ascending);
+    }
+    return p;
+  })}>{children}</FilterColumnHeader>
 }

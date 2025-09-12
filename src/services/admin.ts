@@ -1,6 +1,6 @@
 import { redirect } from "react-router-dom";
 import { getAuthTokenOrRedirect } from "./auth.js";
-import { Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, Wrapped } from "./types.js";
+import { Album, Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Pager, Sorter, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, Wrapped } from "./types.js";
 
 const base = new URL("http://localhost:8080/api/v1/");
 
@@ -16,14 +16,14 @@ async function apiFetch<T>({
   path: string;
   baseUrl?: URL,
   method?: string;
-  params?: URLSearchParams | Record<string, string>;
+  params?: URLSearchParams | Record<string, string | number | undefined>;
   headers?: Record<string, string>,
   body?: any,
   rawBody?: BodyInit | null
 }): Promise<ApiFetchResponse<T>> {
   const url = new URL(path, baseUrl);
   if (params instanceof URLSearchParams) params.forEach((val, key) => url.searchParams.append(key, val));
-  else for (const key in params) url.searchParams.append(key, params[key]);
+  else for (const key in params) if (params[key] != null) url.searchParams.append(key, String(params[key]));
 
   const response = await fetch(url, {
     method,
@@ -43,7 +43,7 @@ async function apiFetch<T>({
 
   const text = await response.text();
   let data;
-  
+
   try {
     data = JSON.parse(text);
   } catch (e) {
@@ -134,4 +134,24 @@ export async function uploadProfileImage(id: number, data: File) {
 
 export async function setUserStatus(id: number, status: UserStatus) {
   unwrapOk(await apiFetch({ path: `users/status/${id}`, method: "PUT", params: { userStatus: status } }));
+}
+
+export async function getAlbums({
+  keyword: search,
+  pager: { page, size } = {},
+  sorter: { sortBy, sortOrder } = {}
+}: {
+  keyword?: string,
+  pager?: Pager,
+  sorter?: Sorter<"title" | "releaseDate" | "createdAt" | "updatedAt">
+}) {
+  return unwrapOk(await apiFetch<Wrapped<Paged<Id<Album>>>>({
+    path: "albums",
+    method: "GET",
+    params: { search, page, size, sortBy, sortOrder }
+  })).data;
+}
+
+export async function takeDownAlbum(id: number) {
+  unwrapOk(await apiFetch({ path: `albums/report/${id}`, method: "DELETE" }));
 }
