@@ -172,7 +172,7 @@ export async function takeDownAlbum(id: number) {
 export async function getSongs({
   keyword,
   pager: { page, size } = {},
-  sorter: { sortBy, sortOrder } = {}
+  sorter = {}
 }: {
   keyword?: string,
   pager?: Pager,
@@ -181,7 +181,7 @@ export async function getSongs({
   return unwrapOk(await apiFetch<Wrapped<Paged<Id<Song>>>>({
     path: "song",
     method: "GET",
-    params: { keyword, page, size } // TODO: sort (figure how what Pageable in Spring do)
+    params: { keyword, page, size, sort: sorterToPageableParam("id", sorter) }
   })).data;
 }
 
