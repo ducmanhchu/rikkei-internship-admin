@@ -6,11 +6,14 @@ import { AppSidebar } from "../components/sidebar/AppSidebar.js";
 import { useNavigate } from "react-router-dom";
 import { User } from "../services/types.js";
 import { MusicPlayer } from "../components/player/MusicPlayer.js";
+import { useAppSelector } from "../redux/store.js";
+import { playerSlice } from "../redux/player.js";
 
 export function DashboardLayout({ children, user }: React.PropsWithChildren<{
   user: User
 }>) {
   const navigate = useNavigate();
+  const currentSong = useAppSelector(playerSlice.selectors.current);
   const compactSidebar = useWindowSize()[0] < 600;
   const [sidebar, setSidebar] = useState(!compactSidebar);
 
@@ -55,6 +58,6 @@ export function DashboardLayout({ children, user }: React.PropsWithChildren<{
           }
           : undefined}>{children}</div>
     </div>
-    <footer><MusicPlayer /></footer>
+    <footer className={currentSong != null ? "visible" : "hidden"}><MusicPlayer /></footer>
   </div>;
 }

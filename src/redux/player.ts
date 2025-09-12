@@ -19,6 +19,10 @@ export const playerSlice = createSlice({
     setCurrent: (state, action: PayloadAction<Song | null>) => {
       state.current = action.payload;
     },
+    clear: (state) => {
+      state.current = null;
+      state.playing = false;
+    }
   },
   selectors: {
     playing: (state) => state.playing,

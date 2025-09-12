@@ -87,7 +87,7 @@ export function MusicPlayer() {
             </button>
             : null
         }
-        <button type="button" className="icon">close</button>
+        <button type="button" className="icon" onClick={() => dispatch(playerSlice.actions.clear())}>close</button>
       </div>
     </div>
   </>;
