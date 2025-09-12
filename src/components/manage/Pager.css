@@ -1,0 +1,15 @@
+.page-button {
+    anchor-name: --page-button;
+}
+
+#page-popover {
+    position-anchor: --page-button;
+    left: anchor(left);
+    top: anchor(bottom);
+}
+
+.page-popover-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}

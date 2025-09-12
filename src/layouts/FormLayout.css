@@ -1,0 +1,61 @@
+.form-layout {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+
+    >.section {
+        >header {
+            height: 44px;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+            padding: 8px;
+            box-sizing: border-box;
+            align-items: center;
+
+            >.title {
+                font-weight: bold;
+                padding: 0 6px;
+            }
+        }
+
+        >.content {
+            >.split-layout {
+                display: flex;
+                flex-direction: row;
+                max-width: 1200px;
+                margin-inline: auto;
+                gap: 8px;
+                padding: 8px;
+
+                >.minor,
+                >.major {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                }
+
+                >.minor {
+                    width: max(20%, 200px);
+                }
+
+                >.major {
+                    width: 0;
+                    flex-grow: 1;
+                }
+
+                @media screen and (max-width: 600px) {
+                    flex-direction: column;
+
+                    >.minor,
+                    >.major {
+                        width: unset;
+                    }
+                }
+            }
+        }
+    }
+}

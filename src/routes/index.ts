@@ -9,9 +9,11 @@ import { logoutRoute } from "./auth/logout.js";
 import { subscriptionsRoute } from "./manage/subscriptionPlans.js";
 import { usersRoute } from "./manage/users.js";
 import { getLoggedInUser } from "../services/admin.js";
+import { albumsRoute } from "./manage/albums.js";
 
 export const routes = [
   {
+    id: "dashboard",
     path: "/",
     Component: Dashboard,
     loader: () => getLoggedInUser(),
@@ -24,6 +26,7 @@ export const routes = [
           usersRoute,
           bannerRoute,
           genresRoute,
+          albumsRoute,
           subscriptionsRoute,
         ],
       },
