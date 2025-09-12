@@ -47,6 +47,7 @@ export interface User extends Timestamped {
   readonly bio: string | null;
   readonly status: UserStatus;
   readonly roles: Id<UserRole>[];
+  readonly albums: Id<Album>[];
 }
 
 export enum UserStatus {
