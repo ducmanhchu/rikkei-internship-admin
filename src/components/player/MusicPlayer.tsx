@@ -4,8 +4,11 @@ import { Duration } from "../misc/Duration.js";
 import { useAppDispatch, useAppSelector } from "../../redux/store.js";
 import { playerSlice } from "../../redux/player.js";
 import { useAnimationLoop } from "../../hooks/useAnimationLoop.js";
+import { useNavigate } from "react-router-dom";
+import { Id, Song } from "../../services/types.js";
 
 export function MusicPlayer() {
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const playing = useAppSelector(playerSlice.selectors.playing);
   const currentSong = useAppSelector(playerSlice.selectors.current);
@@ -66,19 +69,30 @@ export function MusicPlayer() {
           disabled={!ready} />
         <div className="button-group">
           <span className="left"><Duration value={progress * 1000} /></span>
-          <button type="button" className="icon" disabled={!ready}>skip_previous</button>
+          {/* <button type="button" className="icon" disabled={!ready}>skip_previous</button> */}
           <button type="button" className="icon" disabled={!ready} onClick={() => dispatch(playerSlice.actions.setPlaying(!playing))}>{playing ? "pause" : "play_arrow"}</button>
-          <button type="button" className="icon" disabled={!ready}>skip_next</button>
+          {/* <button type="button" className="icon" disabled={!ready}>skip_next</button> */}
           <span className="right"><Duration value={duration * 1000} /></span>
         </div>
       </div>
       <div className="actions">
-        <button type="button" className="multipart">
-          <span className="icon">open_in_new</span>
-          <span className="label">Public page</span>
-        </button>
+        {
+          songHasId(currentSong)
+            ? <button type="button" className="multipart" onClick={() => {
+              if (!songHasId(currentSong)) return;
+              navigate(`/manage/songs/${currentSong.id}`, { state: currentSong });
+            }}>
+              <span className="icon">info</span>
+              <span className="label">Song info</span>
+            </button>
+            : null
+        }
         <button type="button" className="icon">close</button>
       </div>
     </div>
   </>;
+}
+
+function songHasId(song: Song | null): song is Id<Song> {
+  return song != null && "id" in song;
 }

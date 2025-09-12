@@ -42,6 +42,12 @@ export const sidebarItems: SidebarItemInfo[] = [
         children: [],
       },
       {
+        pathname: "/manage/songs",
+        name: "Songs",
+        icon: "music_note",
+        children: [],
+      },
+      {
         pathname: "/manage/subscriptionPlans",
         name: "Subscriptions",
         icon: "paid",

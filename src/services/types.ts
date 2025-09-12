@@ -99,7 +99,7 @@ export interface Album extends Timestamped {
   readonly releaseDate: string;
   readonly coverImage: string;
   readonly type: AlbumType;
-  readonly songs: null;
+  readonly songs: Id<Song>[] | null;
 }
 
 export enum AlbumType {

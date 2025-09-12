@@ -10,6 +10,7 @@ import { subscriptionsRoute } from "./manage/subscriptionPlans.js";
 import { usersRoute } from "./manage/users.js";
 import { getLoggedInUser } from "../services/admin.js";
 import { albumsRoute } from "./manage/albums.js";
+import { songsRoute } from "./manage/songs.js";
 
 export const routes = [
   {
@@ -27,6 +28,7 @@ export const routes = [
           bannerRoute,
           genresRoute,
           albumsRoute,
+          songsRoute,
           subscriptionsRoute,
         ],
       },

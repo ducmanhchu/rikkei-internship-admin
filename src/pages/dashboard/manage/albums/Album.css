@@ -1,0 +1,9 @@
+table.album-songs {
+    >tbody>tr>td {
+        >.button-group {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+        }
+    }
+}

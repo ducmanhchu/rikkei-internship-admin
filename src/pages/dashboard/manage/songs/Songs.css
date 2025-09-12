@@ -1,0 +1,8 @@
+table.songs {
+    >colgroup {
+        >.title { min-width: 250px; }
+        >.genres { width: 200px; }
+        >.views { width: 100px; }
+        >.actions { width: 100px; }
+    }
+}
