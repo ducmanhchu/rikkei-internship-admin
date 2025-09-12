@@ -11,3 +11,8 @@ export function pagerFromSearchParams(params: URLSearchParams): Pager {
   const size = params.has("size") ? Number(params.get("size")) : undefined;
   return { page, size };
 }
+
+export function sorterToPageableParam<S>(defaultColumn: string, { sortBy, sortOrder }: Sorter<S>): string | undefined {
+  if (sortBy != null || sortOrder != null) return `${sortBy ?? defaultColumn},${sortOrder ?? SortOrder.Ascending}`;
+  return undefined;
+}

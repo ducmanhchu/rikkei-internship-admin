@@ -1,6 +1,7 @@
 import { redirect } from "react-router-dom";
 import { getAuthTokenOrRedirect } from "./auth.js";
 import { Album, Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Pager, Song, Sorter, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, Wrapped } from "./types.js";
+import { sorterToPageableParam } from "./searchParams.js";
 
 const base = new URL("http://localhost:8080/api/v1/");
 
@@ -79,8 +80,20 @@ export async function deleteGenre(id: number) {
   unwrapOk(await apiFetch({ path: `admin/genre/${id}`, method: "DELETE" }));
 }
 
-export async function getBanners(params: URLSearchParams) {
-  return unwrapOk(await apiFetch<Wrapped<Paged<Banner>>>({ path: "banner", method: "GET", params })).data;
+export async function getBanners({
+  keyword: title,
+  pager: { page, size } = {},
+  sorter = {}
+}: {
+  keyword?: string,
+  pager?: Pager,
+  sorter?: Sorter<"id" | "title">
+}) {
+  return unwrapOk(await apiFetch<Wrapped<Paged<Banner>>>({
+    path: "banner",
+    method: "GET",
+    params: { title, page, size, sort: sorterToPageableParam("id", sorter) }
+  })).data;
 }
 
 export async function addBanner(info: BannerCreateOrUpdateInfo) {
