@@ -71,6 +71,7 @@
     >.body {
         flex-direction: row;
         flex-grow: 1;
+        height: 0;
 
         >.sidebar {
             width: min(300px, 80dvw);
@@ -126,6 +127,14 @@
                 position: relative;
                 overflow: auto;
             }
+        }
+    }
+
+    >footer {
+        background-color: #f7f7f7;
+
+        >.music-player {
+            margin-inline: auto;
         }
     }
 }

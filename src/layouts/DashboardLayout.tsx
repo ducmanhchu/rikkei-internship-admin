@@ -5,6 +5,7 @@ import { useWindowSize } from "../hooks/useWindowSize.js";
 import { AppSidebar } from "../components/sidebar/AppSidebar.js";
 import { useNavigate } from "react-router-dom";
 import { User } from "../services/types.js";
+import { MusicPlayer } from "../components/player/MusicPlayer.js";
 
 export function DashboardLayout({ children, user }: React.PropsWithChildren<{
   user: User
@@ -54,5 +55,6 @@ export function DashboardLayout({ children, user }: React.PropsWithChildren<{
           }
           : undefined}>{children}</div>
     </div>
+    <footer><MusicPlayer /></footer>
   </div>;
 }

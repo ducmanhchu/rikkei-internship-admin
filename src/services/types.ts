@@ -10,6 +10,11 @@ export interface Wrapped<T> {
   readonly data: T;
 }
 
+export interface Timestamped {
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
 export interface Paged<E> {
   readonly content: readonly E[];
   readonly empty: boolean;
@@ -24,7 +29,7 @@ export interface Paged<E> {
   readonly totalPages: number;
 }
 
-export interface User {
+export interface User extends Timestamped {
   readonly firstName: string;
   readonly lastName: string;
   readonly email: string;
@@ -32,8 +37,6 @@ export interface User {
   readonly bio: string | null;
   readonly status: UserStatus;
   readonly roles: Id<UserRole>[];
-  readonly createdAt: string;
-  readonly updatedAt: string;
 }
 
 export enum UserStatus {
@@ -59,13 +62,11 @@ export interface BannerCreateOrUpdateInfo {
   readonly title: string;
 }
 
-export interface SubscriptionPlan {
+export interface SubscriptionPlan extends Timestamped {
   readonly planName: string;
   readonly price: number;
   readonly durationDay: number;
   readonly description: string;
-  readonly createdAt: string;
-  readonly updatedAt: string;
 }
 
 export interface SubscriptionPlanCreateInfo {
@@ -73,4 +74,12 @@ export interface SubscriptionPlanCreateInfo {
   readonly price: number;
   readonly durationDay: number;
   readonly description: string;
+}
+
+export interface Song extends Timestamped {
+  readonly title: string;
+  readonly duration: unknown;
+  readonly fileUrl: string;
+  readonly views: number;
+  readonly genres: Id<Genre>[];
 }
