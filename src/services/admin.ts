@@ -64,8 +64,20 @@ function unwrapOk<T>(response: ApiFetchResponse<T>): T {
   return response.data;
 }
 
-export async function getGenres(params: URLSearchParams): Promise<Paged<Id<Genre>>> {
-  return unwrapOk(await apiFetch<Wrapped<Paged<Id<Genre>>>>({ path: "admin/genre", method: "GET", params })).data;
+export async function getGenres({
+  keyword,
+  pager: { page, size } = {},
+  sorter = {}
+}: {
+  keyword?: string,
+  pager?: Pager,
+  sorter?: Sorter<"id" | "genreName">
+}): Promise<Paged<Id<Genre>>> {
+  return unwrapOk(await apiFetch<Wrapped<Paged<Id<Genre>>>>({
+    path: "admin/genre",
+    method: "GET",
+    params: { keyword, page, size, sort: sorterToPageableParam("id", sorter) }
+  })).data;
 }
 
 export async function addGenre(data: Genre) {
