@@ -15,7 +15,7 @@ export const albumsRoute = {
         const { searchParams } = new URL(url);
 
         return getAlbums({
-          keyword: undefined,
+          keyword: searchParams.get("q") as string ?? undefined,
           pager: pagerFromSearchParams(searchParams),
           sorter: sorterFromSearchParams(searchParams)
         });

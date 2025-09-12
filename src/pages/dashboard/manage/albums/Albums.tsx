@@ -7,6 +7,7 @@ import { AutoFilterColumnHeader, FilterColumnHeader } from "../../../../componen
 import { Moment } from "../../../../components/misc/Moment.js";
 import { useEffect, useState } from "react";
 import { toggleElement } from "../../../../utils/arrays.js";
+import { Search } from "../../../../components/manage/Search.js";
 
 export function Albums() {
   const fetcher = useFetcher();
@@ -31,6 +32,7 @@ export function Albums() {
           <span>{selectedIds.length} albums selected</span>
         </>
         : <>
+          <Search />
           <Pager />
         </>
     }
