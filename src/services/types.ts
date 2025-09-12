@@ -15,6 +15,16 @@ export interface Timestamped {
   readonly updatedAt: string;
 }
 
+export interface Pager {
+  readonly page?: number;
+  readonly size?: number;
+}
+
+export interface Sorter<S> {
+  readonly sortBy?: S;
+  readonly sortOrder?: SortOrder;
+}
+
 export interface Paged<E> {
   readonly content: readonly E[];
   readonly empty: boolean;
@@ -82,4 +92,17 @@ export interface Song extends Timestamped {
   readonly fileUrl: string;
   readonly views: number;
   readonly genres: Id<Genre>[];
+}
+
+export interface Album extends Timestamped {
+  readonly title: string;
+  readonly releaseDate: string;
+  readonly coverImage: string;
+  readonly type: AlbumType;
+  readonly songs: null;
+}
+
+export enum AlbumType {
+  Free = "FREE",
+  Premium = "Premium",
 }

@@ -1,0 +1,13 @@
+table.albums {
+    >colgroup {
+        .title { min-width: 300px; }
+        .album-image { width: 48px; }
+    }
+
+    >tbody>tr>td {
+        >img.album-image {
+            width: 48px;
+            aspect-ratio: 1 / 1;
+        }
+    }
+}

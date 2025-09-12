@@ -21,7 +21,7 @@ export const sidebarItems: SidebarItemInfo[] = [
         pathname: "/manage/users",
         name: "Users",
         icon: "group",
-        children: []
+        children: [],
       },
       {
         pathname: "/manage/banners",
@@ -33,6 +33,12 @@ export const sidebarItems: SidebarItemInfo[] = [
         pathname: "/manage/genres",
         name: "Genres",
         icon: "genres",
+        children: [],
+      },
+      {
+        pathname: "/manage/albums",
+        name: "Albums",
+        icon: "album",
         children: [],
       },
       {

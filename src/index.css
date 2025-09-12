@@ -266,3 +266,13 @@ table {
         }
     }
 }
+
+.flex-row {
+    display: flex;
+    gap: 8px;
+
+    >* {
+        width: 0;
+        flex-grow: 1;
+    }
+}

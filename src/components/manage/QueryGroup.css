@@ -14,9 +14,9 @@ button.sort-button {
 }
 
 button.page-button {
-    anchor-name: --page-anchor;
+    anchor-name: --page-button;
 }
 
 #page-popover {
-    position-anchor: --page-anchor;
+    position-anchor: --page-button;
 }
