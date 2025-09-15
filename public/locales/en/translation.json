@@ -10,5 +10,29 @@
             "BLOCKED": "Blocked",
             "VERIFY": "Verifying"
         }
+    },
+    "route": {
+        "$": "Dashboard",
+        "manage": {
+            "$": "Manage",
+            "users": {
+                "$": "Users"
+            },
+            "banners": {
+                "$": "Banners"
+            },
+            "genres": {
+                "$": "Genres"
+            },
+            "albums": {
+                "$": "Albums"
+            },
+            "songs": {
+                "$": "Songs"
+            },
+            "subscriptionPlans": {
+                "$": "Subscription plans"
+            }
+        }
     }
 }

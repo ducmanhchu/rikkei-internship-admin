@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { Card } from "../../../components/card/Card.js";
+import { useTranslation } from "react-i18next";
 
-function ManageCard({ path, icon, label }: { path: string, icon: string, label: string }) {
+function ManageCard({ path, icon }: { path: string, icon: string }) {
   // TODO: convert from inline style to stylesheet
+  const [t] = useTranslation();
   const navigate = useNavigate();
 
   return <Card onClick={() => navigate(path)}>
@@ -11,7 +13,7 @@ function ManageCard({ path, icon, label }: { path: string, icon: string, label: 
       fontSize: "48px",
       padding: "16px 0 0"
     }}>{icon}</span>
-    <h1>{label}</h1>
+    <h1>{t(`route.manage.${path}.$`)}</h1>
   </Card>;
 }
 
@@ -23,12 +25,12 @@ export function Manage() {
       gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
       gap: "8px"
     }}>
-      <ManageCard path="users" icon="group" label="Users" />
-      <ManageCard path="banners" icon="ad" label="Banners" />
-      <ManageCard path="genres" icon="genres" label="Genres" />
-      <ManageCard path="albums" icon="album" label="Albums" />
-      <ManageCard path="songs" icon="music_note" label="Songs" />
-      <ManageCard path="subscriptionPlans" icon="paid" label="Subscription plans" />
+      <ManageCard path="users" icon="group" />
+      <ManageCard path="banners" icon="ad" />
+      <ManageCard path="genres" icon="genres" />
+      <ManageCard path="albums" icon="album" />
+      <ManageCard path="songs" icon="music_note" />
+      <ManageCard path="subscriptionPlans" icon="paid" />
     </div>
   </>;
 }
