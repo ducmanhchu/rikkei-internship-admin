@@ -78,11 +78,11 @@ export function SubscriptionPlans() {
           </div>
         </div>
       </>}>
-    <table className="sticky-header">
+    <table className="sticky-header subscription-plans">
       <colgroup>
         <col className="select" />
         <col className="id" />
-        <col />
+        <col className="name" />
         <col className="price" />
         <col className="duration" />
         <col className="datetime" />
