@@ -18,7 +18,7 @@ export function Song() {
   const dispatch = useAppDispatch();
   const mediaPlaying = useAppSelector(playerSlice.selectors.playing);
   const currentSong = useAppSelector(playerSlice.selectors.current);
-  const songPlaying = currentSong?.fileUrl == data.fileUrl && mediaPlaying;
+  const songPlaying = currentSong?.songUrl == data.songUrl && mediaPlaying;
 
   return <ManageLayout
     leading={
@@ -33,7 +33,7 @@ export function Song() {
     actions={
       <>
         <button type="button" className="icon" onClick={() => {
-          if (currentSong?.fileUrl != data.fileUrl) {
+          if (currentSong?.songUrl != data.songUrl) {
             dispatch(playerSlice.actions.setCurrent(data));
             dispatch(playerSlice.actions.setPlaying(true));
           } else {

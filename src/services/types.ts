@@ -97,7 +97,7 @@ export interface SubscriptionPlanCreateInfo {
 export interface Song extends Timestamped {
   readonly title: string;
   readonly duration: unknown;
-  readonly fileUrl: string;
+  readonly songUrl: string;
   readonly views: number;
   readonly genres: Id<Genre>[];
 }

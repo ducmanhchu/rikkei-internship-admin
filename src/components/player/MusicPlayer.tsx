@@ -32,7 +32,7 @@ export function MusicPlayer() {
   return <>
     <audio
       ref={audioRef}
-      src={currentSong?.fileUrl}
+      src={currentSong?.songUrl}
       onLoadStart={() => {
         setReady(false);
         setProgress(0);

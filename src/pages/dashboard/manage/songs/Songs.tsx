@@ -96,16 +96,16 @@ export function Songs() {
           <td className="right"><span>{song.views}</span></td>
           <td>
             <div className="button-group">
-              <button type="button" className="icon" onClick={e => {
+              <button type="button" className="icon" disabled={song.songUrl == null} onClick={e => {
                 e.stopPropagation();
 
-                if (currentSong?.fileUrl != song.fileUrl) {
+                if (currentSong?.songUrl != song.songUrl) {
                   dispatch(playerSlice.actions.setCurrent(song));
                   dispatch(playerSlice.actions.setPlaying(true));
                 } else {
                   dispatch(playerSlice.actions.setPlaying(!mediaPlaying));
                 }
-              }}>{currentSong?.fileUrl == song.fileUrl && mediaPlaying ? "pause" : "play_arrow"}</button>
+              }}>{currentSong?.songUrl == song.songUrl && mediaPlaying ? "pause" : "play_arrow"}</button>
             </div>
           </td>
         </tr>)}

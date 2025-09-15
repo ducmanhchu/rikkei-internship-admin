@@ -90,7 +90,7 @@ export function Album() {
             </tr>
           </thead>
           <tbody>
-            {(songs ?? []).map((song, index) => <tr key={song.id} className={currentSong?.fileUrl == song.fileUrl && mediaPlaying ? "playing" : "not-playing"}>
+            {(songs ?? []).map((song, index) => <tr key={song.id} className={currentSong?.songUrl == song.songUrl && mediaPlaying ? "playing" : "not-playing"}>
               <td className="center"><span>{index + 1}</span></td>
               <td><span>{song.title}</span></td>
               <td>
@@ -102,13 +102,13 @@ export function Album() {
               <td>
                 <div className="button-group">
                   <button type="button" className="icon" disabled={loading} onClick={() => {
-                    if (currentSong?.fileUrl != song.fileUrl) {
+                    if (currentSong?.songUrl != song.songUrl) {
                       dispatch(playerSlice.actions.setCurrent(song));
                       dispatch(playerSlice.actions.setPlaying(true));
                     } else {
                       dispatch(playerSlice.actions.setPlaying(!mediaPlaying));
                     }
-                  }}>{currentSong?.fileUrl == song.fileUrl && mediaPlaying ? "pause" : "play_arrow"}</button>
+                  }}>{currentSong?.songUrl == song.songUrl && mediaPlaying ? "pause" : "play_arrow"}</button>
                   <button type="button" className="multipart" disabled={loading} onClick={() => navigate(`/manage/songs/${song.id}`, { state: song })}>
                     <span className="icon">info</span>
                     <span className="label">Info</span>
