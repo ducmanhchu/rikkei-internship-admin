@@ -90,7 +90,7 @@ export function Album() {
             </tr>
           </thead>
           <tbody>
-            {(songs ?? []).map((song, index) => <tr key={song.id} className={currentSong?.songUrl == song.songUrl && mediaPlaying ? "playing" : "not-playing"}>
+            {(songs ?? []).sort((a, b) => a.id - b.id).map((song, index) => <tr key={song.id} className={currentSong?.songUrl == song.songUrl && mediaPlaying ? "playing" : "not-playing"}>
               <td className="center"><span>{index + 1}</span></td>
               <td><span>{song.title}</span></td>
               <td>
@@ -101,7 +101,7 @@ export function Album() {
               <td className="right"><span>{song.views}</span></td>
               <td>
                 <div className="button-group">
-                  <button type="button" className="icon" disabled={loading} onClick={() => {
+                  <button type="button" className="icon" disabled={loading || song.songUrl == null} onClick={() => {
                     if (currentSong?.songUrl != song.songUrl) {
                       dispatch(playerSlice.actions.setCurrent(song));
                       dispatch(playerSlice.actions.setPlaying(true));
