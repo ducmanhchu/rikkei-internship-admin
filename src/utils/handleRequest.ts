@@ -1,6 +1,6 @@
 import { ActionFunction } from "react-router-dom";
 
-export type HttpMethod = "GET" | "POST" | "DELETE";
+export type HttpMethod = "GET" | "POST" | "DELETE" | "PUT";
 
 export function handleRequest(methods: { [x in HttpMethod]?: ActionFunction }): ActionFunction {
   return (args) => {

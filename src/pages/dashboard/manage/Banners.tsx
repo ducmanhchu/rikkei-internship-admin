@@ -2,20 +2,20 @@ import "./AddPopover.css";
 import { useFetcher, useLoaderData } from "react-router-dom";
 import { ManageLayout } from "../../../layouts/ManageLayout.js";
 import { useEffect, useState } from "react";
-import { QueryGroup } from "../../../components/manage/QueryGroup.js";
 import { Banner, Id, Paged } from "../../../services/types.js";
 import { BannerEditor } from "../../../components/manage/BannerEditor.js";
-import { FilterColumnHeader } from "../../../components/manage/FilterColumnHeader.js";
-import { useQuery } from "../../../hooks/useQuery.js";
+import { AutoFilterColumnHeader, FilterColumnHeader } from "../../../components/manage/FilterColumnHeader.js";
 import { FancyInputBox } from "../../../components/input/FancyInputBox.js";
+import { Search } from "../../../components/manage/Search.js";
+import { Pager } from "../../../components/manage/Pager.js";
+import { toggleElement } from "../../../utils/arrays.js";
 
 export function Banners() {
   const fetcher = useFetcher();
   const data = useLoaderData() as Paged<Id<Banner>>;
   const [loading, setLoading] = useState(false);
   const [newBannerTitle, setNewBannerTitle] = useState("");
-  const [selectedIds, setSelectedIds] = useState<number[]>([]);
-  const { keyword, page, sortColumn, sortOrder, set: setQuery } = useQuery({ keywordKey: "title" });
+  const [selectedIds, setSelectedIds] = useState<readonly number[]>([]);
 
   useEffect(() => {
     setLoading(false);
@@ -24,15 +24,19 @@ export function Banners() {
   }, [data]);
 
   return <ManageLayout
-    leading={selectedIds.length > 0
-      ? <>
-        <button type="button" className="multipart" onClick={() => setSelectedIds([])}>
-          <span className="icon">close</span>
-          <span className="label">Clear</span>
-        </button>
-        <span>{selectedIds.length} banners selected</span>
-      </>
-      : <QueryGroup keyword={keyword} page={page} pageCount={data.totalPages} disabled={loading} setQuery={setQuery} />
+    leading={
+      selectedIds.length > 0
+        ? <>
+          <button type="button" className="multipart" onClick={() => setSelectedIds([])}>
+            <span className="icon">close</span>
+            <span className="label">Clear</span>
+          </button>
+          <span>{selectedIds.length} banners selected</span>
+        </>
+        : <>
+          <Search />
+          <Pager />
+        </>
     }
     actions={selectedIds.length > 0
       ? <button type="button" className="multipart scheme-red" onClick={() => {
@@ -80,29 +84,15 @@ export function Banners() {
       </colgroup>
       <thead>
         <tr>
-          <th>
-            <FilterColumnHeader filter={null} onChangeFilter={() => { }} clickable={false} />
-          </th>
-          <th>
-            <FilterColumnHeader
-              filter={sortColumn == "id" ? sortOrder : null}
-              onChangeFilter={(sortOrder) => setQuery({ sortColumn: "id", sortOrder })}>#</FilterColumnHeader>
-          </th>
-          <th>
-            <FilterColumnHeader
-              filter={sortColumn == "title" ? sortOrder : null}
-              onChangeFilter={(sortOrder) => setQuery({ sortColumn: "title", sortOrder })}>Banner title</FilterColumnHeader>
-          </th>
+          <th><FilterColumnHeader filter={null} onChangeFilter={() => { }} clickable={false} /></th>
+          <th><AutoFilterColumnHeader column="id">#</AutoFilterColumnHeader></th>
+          <th><AutoFilterColumnHeader column="title">Banner title</AutoFilterColumnHeader></th>
         </tr>
       </thead>
       <tbody>
         {data.content.map((banner) => <tr key={banner.id}>
           <td className="center">
-            <input type="checkbox" name="Select" checked={selectedIds.includes(banner.id)} onChange={() => {
-              const index = selectedIds.indexOf(banner.id);
-              if (index == -1) setSelectedIds([...selectedIds, banner.id]);
-              else setSelectedIds([...selectedIds.slice(0, index), ...selectedIds.slice(index + 1)]);
-            }} />
+            <input type="checkbox" name="Select" checked={selectedIds.includes(banner.id)} onChange={() => setSelectedIds(toggleElement(banner.id, selectedIds))} />
           </td>
           <td className="center">
             <span>{banner.id}</span>

@@ -2,20 +2,20 @@ import "./AddPopover.css";
 import { useEffect, useState } from "react";
 import { ManageLayout } from "../../../layouts/ManageLayout.js";
 import { useFetcher, useLoaderData } from "react-router-dom";
-import { QueryGroup } from "../../../components/manage/QueryGroup.js";
 import { Genre, Id, Paged } from "../../../services/types.js";
-import { useQuery } from "../../../hooks/useQuery.js";
-import { FilterColumnHeader } from "../../../components/manage/FilterColumnHeader.js";
+import { AutoFilterColumnHeader, FilterColumnHeader } from "../../../components/manage/FilterColumnHeader.js";
 import { GenreEditor } from "../../../components/manage/GenreEditor.js";
 import { FancyInputBox } from "../../../components/input/FancyInputBox.js";
+import { toggleElement } from "../../../utils/arrays.js";
+import { Search } from "../../../components/manage/Search.js";
+import { Pager } from "../../../components/manage/Pager.js";
 
 export function Genres() {
   const fetcher = useFetcher();
   const data = useLoaderData() as Paged<Id<Genre>>;
   const [loading, setLoading] = useState(false);
   const [newGenreName, setNewGenreName] = useState("");
-  const [selectedIds, setSelectedIds] = useState<number[]>([]);
-  const { keyword, page, sortColumn, sortOrder, set: setQuery } = useQuery();
+  const [selectedIds, setSelectedIds] = useState<readonly number[]>([]);
 
   useEffect(() => {
     setLoading(false);
@@ -24,15 +24,19 @@ export function Genres() {
   }, [data]);
 
   return <ManageLayout
-    leading={selectedIds.length > 0
-      ? <>
-        <button type="button" className="multipart" onClick={() => setSelectedIds([])}>
-          <span className="icon">close</span>
-          <span className="label">Clear</span>
-        </button>
-        <span>{selectedIds.length} banners selected</span>
-      </>
-      : <QueryGroup pageCount={data.totalPages} keyword={keyword} page={page} setQuery={setQuery} disabled={loading} />
+    leading={
+      selectedIds.length > 0
+        ? <>
+          <button type="button" className="multipart" onClick={() => setSelectedIds([])}>
+            <span className="icon">close</span>
+            <span className="label">Clear</span>
+          </button>
+          <span>{selectedIds.length} banners selected</span>
+        </>
+        : <>
+          <Search />
+          <Pager />
+        </>
     }
     actions={selectedIds.length > 0
       ? <button type="button" className="multipart scheme-red" onClick={() => {
@@ -80,28 +84,14 @@ export function Genres() {
       </colgroup>
       <thead>
         <tr>
-          <th>
-            <FilterColumnHeader filter={null} onChangeFilter={() => { }} clickable={false} />
-          </th>
-          <th>
-            <FilterColumnHeader
-              filter={sortColumn == "id" ? sortOrder : null}
-              onChangeFilter={(sortOrder) => setQuery({ sortColumn: "id", sortOrder })}>#</FilterColumnHeader>
-          </th>
-          <th>
-            <FilterColumnHeader
-              filter={sortColumn == "genreName" ? sortOrder : null}
-              onChangeFilter={(sortOrder) => setQuery({ sortColumn: "genreName", sortOrder })}>Genre name</FilterColumnHeader>
-          </th>
+          <th><FilterColumnHeader filter={null} onChangeFilter={() => { }} clickable={false} /></th>
+          <th><AutoFilterColumnHeader column="id">#</AutoFilterColumnHeader></th>
+          <th><AutoFilterColumnHeader column="genreName">Genre name</AutoFilterColumnHeader></th>
         </tr>
       </thead>
       <tbody>
         {data.content.map((genre) => <tr key={genre.id}>
-          <td className="center"><input type="checkbox" name="Select" checked={selectedIds.includes(genre.id)} onChange={() => {
-            const index = selectedIds.indexOf(genre.id);
-            if (index == -1) setSelectedIds([...selectedIds, genre.id]);
-            else setSelectedIds([...selectedIds.slice(0, index), ...selectedIds.slice(index + 1)]);
-          }} /></td>
+          <td className="center"><input type="checkbox" name="Select" checked={selectedIds.includes(genre.id)} onChange={() => setSelectedIds(toggleElement(genre.id, selectedIds))} /></td>
           <td className="center"><span>{genre.id}</span></td>
           <td>
             <GenreEditor

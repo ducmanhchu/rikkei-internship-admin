@@ -1,5 +1,5 @@
 import "./User.css";
-import { useFetcher, useLoaderData, useNavigate } from "react-router-dom";
+import { Location, useFetcher, useLocation, useNavigate, useRouteLoaderData } from "react-router-dom";
 import { Id, User, UserStatus } from "../../../../services/types.js";
 import { FancyImageInput } from "../../../../components/input/FancyImageInput.js";
 import { ManageLayout } from "../../../../layouts/ManageLayout.js";
@@ -15,20 +15,29 @@ import { Moment } from "../../../../components/misc/Moment.js";
 export function User() {
   const navigate = useNavigate();
   const fetcher = useFetcher();
-  const data = useLoaderData() as Id<User>;
+  const location = useLocation() as Location<Id<User>>;
+  const currentUser = useRouteLoaderData("dashboard") as Id<User>;
+  const [user, setUser] = useState(location.state);
   const [loading, setLoading] = useState(false);
-  const changed = false;
-  const valid = true;
-  console.log(data);
+  const modifiable = currentUser.id == location.state.id && currentUser.roles.find(role => ["ROLE_USER", "ROLE_ARTIST"].includes(role.roleName)) != null;
+
+  const [firstName, setFirstName] = useState(location.state.firstName);
+  const [lastName, setLastName] = useState(location.state.lastName);
+  const [bio, setBio] = useState(location.state.bio ?? "");
+  const changed = firstName != user.firstName || lastName != user.lastName || bio != (user.bio ?? "");
+  const valid = firstName.length > 0 && lastName.length > 0;
 
   function revertChanges() {
-    // TODO:
+    setFirstName(user.firstName);
+    setLastName(user.lastName);
+    setBio(user.bio ?? "");
   }
 
   useEffect(() => {
     setLoading(false);
+    setUser(location.state);
     revertChanges();
-  }, [data]);
+  }, [location.state]);
 
   return <ManageLayout
     leading={
@@ -41,16 +50,27 @@ export function User() {
       </>
     }
     actions={
-      <>
-        <button type="button" className="multipart" disabled={loading || !changed} onClick={revertChanges}>
-          <span className="icon">undo</span>
-          <span className="label">Revert changes</span>
-        </button>
-        <button type="button" className="multipart" disabled={loading || !changed || !valid}>
-          <span className="icon">save</span>
-          <span className="label">Save changes</span>
-        </button>
-      </>
+      modifiable
+        ? <>
+          <button type="button" className="multipart" disabled={loading || !changed} onClick={revertChanges}>
+            <span className="icon">undo</span>
+            <span className="label">Revert changes</span>
+          </button>
+          <button type="button" className="multipart" disabled={loading || !changed || !valid} onClick={() => {
+            const form = new FormData();
+            form.set("firstName", firstName);
+            form.set("lastName", lastName);
+            form.set("bio", bio);
+            if (user.profileImage) form.set("profileImage", user.profileImage);
+            fetcher.submit(form, { action: "../profile", method: "PUT" });
+            setUser({ ...user, firstName, lastName, bio });
+          }}>
+            <span className="icon">save</span>
+            <span className="label">Save changes</span>
+          </button>
+        </>
+        : <>
+        </>
     }>
     <FormLayout>
       <FormLayoutSection title="User info">
@@ -60,7 +80,7 @@ export function User() {
               <FancyImageInput
                 className="profileImage"
                 name="Profile image"
-                src={data.profileImage ?? undefined}
+                src={location.state.profileImage ?? undefined}
                 disabled={loading}
                 onUpload={file => {
                   const form = new FormData();
@@ -77,15 +97,15 @@ export function User() {
                 name="Email"
                 support="User's email address cannot be changed"
                 disabled
-                value={data.email} />
+                value={user.email} />
               <div className="flex-row">
-                <FancyInputBox name="First name" value={data.firstName} disabled />
-                <FancyInputBox name="Last name" value={data.lastName} disabled />
+                <FancyInputBox name="First name" value={firstName} onInput={e => setFirstName(e.currentTarget.value)} disabled={!modifiable} />
+                <FancyInputBox name="Last name" value={lastName} onInput={e => setLastName(e.currentTarget.value)} disabled={!modifiable} />
               </div>
-              <FancyInputBox name="Bio" value={data.bio ?? ""} disabled />
+              <FancyInputBox name="Bio" value={bio} onInput={e => setBio(e.currentTarget.value)} disabled={!modifiable} />
               <div className="flex-row">
                 <FancyInputScaffold name="Account status">
-                  <select name="Account status" value={data.status} onChange={e => {
+                  <select name="Account status" value={user.status} onChange={e => {
                     const status = e.currentTarget.value as UserStatus;
                     const form = new FormData();
                     form.set("status", status);
@@ -98,7 +118,7 @@ export function User() {
                 </FancyInputScaffold>
                 <FancyInputScaffold name="Roles">
                   <ChipGroup>
-                    {data.roles.map(role => <Chip key={role.id}><span>{role.roleName}</span></Chip>)}
+                    {user.roles.map(role => <Chip key={role.id}><span>{role.roleName}</span></Chip>)}
                     {/* <Chip onClick={() => { }}><span className="icon">add</span></Chip> */}
                   </ChipGroup>
                 </FancyInputScaffold>
@@ -106,7 +126,7 @@ export function User() {
             </>
           } />
       </FormLayoutSection>
-      {data.roles.find(role => role.roleName == "ROLE_ARTIST")
+      {user.roles.find(role => role.roleName == "ROLE_ARTIST")
         ? <>
           <FormLayoutSection title="Artist's albums">
             <table className="artist-albums">
@@ -128,7 +148,7 @@ export function User() {
                 </tr>
               </thead>
               <tbody>
-                {data.albums.map(album => <tr key={album.id} onClick={() => navigate(`/manage/albums/${album.id}`, { state: album })}>
+                {user.albums.map(album => <tr key={album.id} onClick={() => navigate(`/manage/albums/${album.id}`, { state: album })}>
                   <td className="center"><span>{album.id}</span></td>
                   <td><img className="cover-image" src={album.coverImage} /></td>
                   <td><span>{album.title}</span></td>

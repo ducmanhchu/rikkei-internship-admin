@@ -3,12 +3,21 @@ import { addBanner, deleteBanner, getBanners, updateBanner, uploadBannerImage } 
 import { Banners } from "../../pages/dashboard/manage/Banners.js";
 import { handleRequest } from "../../utils/handleRequest.js";
 import { PageErrorBoundary } from "../../pages/dashboard/PageErrorBoundary.js";
+import { pagerFromSearchParams, sorterFromSearchParams } from "../../services/searchParams.js";
 
 export const bannerRoute = {
   path: "banners",
   Component: Banners,
   ErrorBoundary: PageErrorBoundary,
-  loader: ({ request }) => getBanners(new URL(request.url).searchParams),
+  loader: ({ request: { url } }) => {
+    const { searchParams } = new URL(url);
+
+    return getBanners({
+      keyword: searchParams.get("q") ?? undefined,
+      pager: pagerFromSearchParams(searchParams),
+      sorter: sorterFromSearchParams(searchParams)
+    });
+  },
   action: handleRequest({
     POST: async ({ request }) => {
       const form = await request.formData();

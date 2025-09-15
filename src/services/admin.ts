@@ -1,6 +1,7 @@
 import { redirect } from "react-router-dom";
 import { getAuthTokenOrRedirect } from "./auth.js";
-import { Album, Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Pager, Song, Sorter, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, Wrapped } from "./types.js";
+import { Album, Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Pager, Song, Sorter, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, UserUpdateInfo, Wrapped } from "./types.js";
+import { sorterToPageableParam } from "./searchParams.js";
 
 const base = new URL("http://localhost:8080/api/v1/");
 
@@ -63,8 +64,20 @@ function unwrapOk<T>(response: ApiFetchResponse<T>): T {
   return response.data;
 }
 
-export async function getGenres(params: URLSearchParams): Promise<Paged<Id<Genre>>> {
-  return unwrapOk(await apiFetch<Wrapped<Paged<Id<Genre>>>>({ path: "admin/genre", method: "GET", params })).data;
+export async function getGenres({
+  keyword,
+  pager: { page, size } = {},
+  sorter = {}
+}: {
+  keyword?: string,
+  pager?: Pager,
+  sorter?: Sorter<"id" | "genreName">
+}): Promise<Paged<Id<Genre>>> {
+  return unwrapOk(await apiFetch<Wrapped<Paged<Id<Genre>>>>({
+    path: "admin/genre",
+    method: "GET",
+    params: { keyword, page, size, sort: sorterToPageableParam("id", sorter) }
+  })).data;
 }
 
 export async function addGenre(data: Genre) {
@@ -79,8 +92,20 @@ export async function deleteGenre(id: number) {
   unwrapOk(await apiFetch({ path: `admin/genre/${id}`, method: "DELETE" }));
 }
 
-export async function getBanners(params: URLSearchParams) {
-  return unwrapOk(await apiFetch<Wrapped<Paged<Banner>>>({ path: "banner", method: "GET", params })).data;
+export async function getBanners({
+  keyword: title,
+  pager: { page, size } = {},
+  sorter = {}
+}: {
+  keyword?: string,
+  pager?: Pager,
+  sorter?: Sorter<"id" | "title">
+}) {
+  return unwrapOk(await apiFetch<Wrapped<Paged<Banner>>>({
+    path: "banner",
+    method: "GET",
+    params: { title, page, size, sort: sorterToPageableParam("id", sorter) }
+  })).data;
 }
 
 export async function addBanner(info: BannerCreateOrUpdateInfo) {
@@ -102,34 +127,36 @@ export async function deleteBanner(id: number) {
 }
 
 export async function getSubscriptionPlans() {
-  return unwrapOk(await apiFetch<Wrapped<Id<SubscriptionPlan>[]>>({ path: "admin/subscription-plans", method: "GET" })).data;
+  return unwrapOk(await apiFetch<Wrapped<Id<SubscriptionPlan>[]>>({ path: "subscription-plans", method: "GET" })).data;
 }
 
 export async function addSubscriptionPlan(info: SubscriptionPlanCreateInfo) {
-  unwrapOk(await apiFetch({ path: "admin/subscription-plans", method: "POST", body: info }));
+  unwrapOk(await apiFetch({ path: "subscription-plans", method: "POST", body: info }));
 }
 
 export async function deleteSubscriptionPlan(id: number) {
-  unwrapOk(await apiFetch({ path: `admin/subscription-plans/${id}`, method: "DELETE" }));
+  unwrapOk(await apiFetch({ path: `subscription-plans/${id}`, method: "DELETE" }));
 }
 
 export async function getUsers() {
-  return unwrapOk(await apiFetch<Wrapped<Id<User>[]>>({ path: "users", method: "GET" })).data;
+  return unwrapOk(await apiFetch<Wrapped<Id<User>[]>>({ path: "users/all", method: "GET" })).data;
 }
 
 export async function getLoggedInUser() {
-  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: "users/me", method: "GET" })).data;
-}
-
-export async function getUserById(id: number) {
-  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: `users/${id}`, method: "GET" })).data;
+  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: "users", method: "GET" })).data;
 }
 
 export async function uploadProfileImage(id: number, data: File) {
   const form = new FormData();
   form.set("file", data);
   // TODO: API route is weird
+  // It should be obtaining user's own ID instead of asking client to pass its UID
+  // otherwise one can just alter the image of someone else
   unwrapOk(await apiFetch({ path: `users/upload-image/${id}`, method: "POST", rawBody: form }));
+}
+
+export async function updateLoggedInUser(info: UserUpdateInfo) {
+  unwrapOk(await apiFetch({ path: "users/profile", method: "PUT", body: info }));
 }
 
 export async function setUserStatus(id: number, status: UserStatus) {
@@ -159,7 +186,7 @@ export async function takeDownAlbum(id: number) {
 export async function getSongs({
   keyword,
   pager: { page, size } = {},
-  sorter: { sortBy, sortOrder } = {}
+  sorter = {}
 }: {
   keyword?: string,
   pager?: Pager,
@@ -168,7 +195,7 @@ export async function getSongs({
   return unwrapOk(await apiFetch<Wrapped<Paged<Id<Song>>>>({
     path: "song",
     method: "GET",
-    params: { keyword, page, size } // TODO: sort (figure how what Pageable in Spring do)
+    params: { keyword, page, size, sort: sorterToPageableParam("id", sorter) }
   })).data;
 }
 
