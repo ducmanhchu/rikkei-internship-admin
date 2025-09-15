@@ -6,8 +6,10 @@ import { FilterColumnHeader } from "../../../../components/manage/FilterColumnHe
 import { Chip } from "../../../../components/misc/Chip.js";
 import { ChipGroup } from "../../../../components/misc/ChipGroup.js";
 import { Moment } from "../../../../components/misc/Moment.js";
+import { useTranslation } from "react-i18next";
 
 export function Users() {
+  const [t] = useTranslation();
   const fetcher = useFetcher();
   const navigate = useNavigate();
   const data = useLoaderData() as Id<User>[];
@@ -55,7 +57,7 @@ export function Users() {
           <td><span>{user.firstName} {user.lastName}</span></td>
           <td>
             <ChipGroup>
-              <Chip className="status-button" popoverTarget="status-popover" onClick={e => e.stopPropagation()}><span className="icon">arrow_drop_down</span><span>{user.status}</span></Chip>
+              <Chip className="status-button" popoverTarget="status-popover" onClick={e => e.stopPropagation()}><span className="icon">arrow_drop_down</span><span>{t(`user.status.${user.status}`)}</span></Chip>
               <div id="status-popover" popover="auto">
                 <div className="status-items">
                   {[UserStatus.Active, UserStatus.Verify, UserStatus.Blocked].map(item => <Chip key={item} onClick={e => {
@@ -63,12 +65,12 @@ export function Users() {
                     const form = new FormData();
                     form.set("status", item);
                     fetcher.submit(form, { action: `${user.id}/status`, method: "POST" });
-                  }}>{item}</Chip>)}
+                  }}>{t(`user.status.${item}`)}</Chip>)}
                 </div>
               </div>
             </ChipGroup>
           </td>
-          <td><ChipGroup>{user.roles.map(role => <Chip key={role.id}>{role.roleName}</Chip>)}</ChipGroup></td>
+          <td><ChipGroup>{user.roles.map(role => <Chip key={role.id}>{t(`user.role.${role.roleName}`)}</Chip>)}</ChipGroup></td>
           <td><span><Moment utc={Date.parse(user.createdAt)} /></span></td>
           <td><span><Moment utc={Date.parse(user.updatedAt)} /></span></td>
         </tr>)}
