@@ -20,3 +20,9 @@
         }
     }
 }
+
+table.subscription-plans {
+    >colgroup {
+        >.name { min-width: 200px; }
+    }
+}

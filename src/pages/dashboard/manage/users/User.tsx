@@ -11,8 +11,10 @@ import { useEffect, useState } from "react";
 import { FormLayout, FormLayoutSection, FormSectionSplitLayout } from "../../../../layouts/FormLayout.js";
 import { FilterColumnHeader } from "../../../../components/manage/FilterColumnHeader.js";
 import { Moment } from "../../../../components/misc/Moment.js";
+import { useTranslation } from "react-i18next";
 
 export function User() {
+  const [t] = useTranslation();
   const navigate = useNavigate();
   const fetcher = useFetcher();
   const location = useLocation() as Location<Id<User>>;
@@ -111,14 +113,12 @@ export function User() {
                     form.set("status", status);
                     fetcher.submit(form, { action: "status", method: "POST" });
                   }}>
-                    <option value={UserStatus.Active}>Active</option>
-                    <option value={UserStatus.Verify}>Verify</option>
-                    <option value={UserStatus.Blocked}>Blocked</option>
+                    {[UserStatus.Active, UserStatus.Verify, UserStatus.Blocked].map(status => <option key={status} value={status}>{t(`user.status.${status}`)}</option>)}
                   </select>
                 </FancyInputScaffold>
                 <FancyInputScaffold name="Roles">
                   <ChipGroup>
-                    {user.roles.map(role => <Chip key={role.id}><span>{role.roleName}</span></Chip>)}
+                    {user.roles.map(role => <Chip key={role.id}><span>{t(`user.role.${role.roleName}`)}</span></Chip>)}
                     {/* <Chip onClick={() => { }}><span className="icon">add</span></Chip> */}
                   </ChipGroup>
                 </FancyInputScaffold>

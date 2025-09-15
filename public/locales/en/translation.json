@@ -1,0 +1,38 @@
+{
+    "user": {
+        "role": {
+            "ROLE_USER": "User",
+            "ROLE_ARTIST": "Artist",
+            "ROLE_ADMIN": "Admin"
+        },
+        "status": {
+            "ACTIVE": "Active",
+            "BLOCKED": "Blocked",
+            "VERIFY": "Verifying"
+        }
+    },
+    "route": {
+        "$": "Dashboard",
+        "manage": {
+            "$": "Manage",
+            "users": {
+                "$": "Users"
+            },
+            "banners": {
+                "$": "Banners"
+            },
+            "genres": {
+                "$": "Genres"
+            },
+            "albums": {
+                "$": "Albums"
+            },
+            "songs": {
+                "$": "Songs"
+            },
+            "subscriptionPlans": {
+                "$": "Subscription plans"
+            }
+        }
+    }
+}
