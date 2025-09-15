@@ -77,6 +77,7 @@ export function Albums() {
               type="checkbox"
               name="Select"
               checked={selectedIds.includes(album.id)}
+              onClick={e => e.stopPropagation()}
               onChange={() => setSelectedIds(toggleElement(album.id, selectedIds))} />
           </td>
           <td className="center"><span>{album.id}</span></td>
