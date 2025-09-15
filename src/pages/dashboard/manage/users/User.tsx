@@ -1,6 +1,6 @@
 import "./User.css";
-import { useFetcher, useLoaderData, useNavigate } from "react-router-dom";
-import { Id, User, UserStatus } from "../../../../services/types.js";
+import { Location, useFetcher, useLocation, useNavigate } from "react-router-dom";
+import { User, UserStatus } from "../../../../services/types.js";
 import { FancyImageInput } from "../../../../components/input/FancyImageInput.js";
 import { ManageLayout } from "../../../../layouts/ManageLayout.js";
 import { FancyInputBox } from "../../../../components/input/FancyInputBox.js";
@@ -15,11 +15,10 @@ import { Moment } from "../../../../components/misc/Moment.js";
 export function User() {
   const navigate = useNavigate();
   const fetcher = useFetcher();
-  const data = useLoaderData() as Id<User>;
+  const location = useLocation() as Location<User>;
   const [loading, setLoading] = useState(false);
   const changed = false;
   const valid = true;
-  console.log(data);
 
   function revertChanges() {
     // TODO:
@@ -28,7 +27,7 @@ export function User() {
   useEffect(() => {
     setLoading(false);
     revertChanges();
-  }, [data]);
+  }, [location.state]);
 
   return <ManageLayout
     leading={
@@ -60,7 +59,7 @@ export function User() {
               <FancyImageInput
                 className="profileImage"
                 name="Profile image"
-                src={data.profileImage ?? undefined}
+                src={location.state.profileImage ?? undefined}
                 disabled={loading}
                 onUpload={file => {
                   const form = new FormData();
@@ -77,15 +76,15 @@ export function User() {
                 name="Email"
                 support="User's email address cannot be changed"
                 disabled
-                value={data.email} />
+                value={location.state.email} />
               <div className="flex-row">
-                <FancyInputBox name="First name" value={data.firstName} disabled />
-                <FancyInputBox name="Last name" value={data.lastName} disabled />
+                <FancyInputBox name="First name" value={location.state.firstName} disabled />
+                <FancyInputBox name="Last name" value={location.state.lastName} disabled />
               </div>
-              <FancyInputBox name="Bio" value={data.bio ?? ""} disabled />
+              <FancyInputBox name="Bio" value={location.state.bio ?? ""} disabled />
               <div className="flex-row">
                 <FancyInputScaffold name="Account status">
-                  <select name="Account status" value={data.status} onChange={e => {
+                  <select name="Account status" value={location.state.status} onChange={e => {
                     const status = e.currentTarget.value as UserStatus;
                     const form = new FormData();
                     form.set("status", status);
@@ -98,7 +97,7 @@ export function User() {
                 </FancyInputScaffold>
                 <FancyInputScaffold name="Roles">
                   <ChipGroup>
-                    {data.roles.map(role => <Chip key={role.id}><span>{role.roleName}</span></Chip>)}
+                    {location.state.roles.map(role => <Chip key={role.id}><span>{role.roleName}</span></Chip>)}
                     {/* <Chip onClick={() => { }}><span className="icon">add</span></Chip> */}
                   </ChipGroup>
                 </FancyInputScaffold>
@@ -106,7 +105,7 @@ export function User() {
             </>
           } />
       </FormLayoutSection>
-      {data.roles.find(role => role.roleName == "ROLE_ARTIST")
+      {location.state.roles.find(role => role.roleName == "ROLE_ARTIST")
         ? <>
           <FormLayoutSection title="Artist's albums">
             <table className="artist-albums">
@@ -128,7 +127,7 @@ export function User() {
                 </tr>
               </thead>
               <tbody>
-                {data.albums.map(album => <tr key={album.id} onClick={() => navigate(`/manage/albums/${album.id}`, { state: album })}>
+                {location.state.albums.map(album => <tr key={album.id} onClick={() => navigate(`/manage/albums/${album.id}`, { state: album })}>
                   <td className="center"><span>{album.id}</span></td>
                   <td><img className="cover-image" src={album.coverImage} /></td>
                   <td><span>{album.title}</span></td>

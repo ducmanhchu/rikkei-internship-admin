@@ -1,7 +1,6 @@
 import { RouteObject } from "react-router-dom";
 import { Users } from "../../pages/dashboard/manage/users/Users.js";
 import {
-  getUserById,
   getUsers,
   setUserStatus,
   uploadProfileImage,
@@ -23,7 +22,6 @@ export const usersRoute = {
     {
       path: ":id",
       Component: User,
-      loader: ({ params: { id } }) => getUserById(+id!!),
       children: [
         {
           path: "profileImage",

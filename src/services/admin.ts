@@ -127,27 +127,23 @@ export async function deleteBanner(id: number) {
 }
 
 export async function getSubscriptionPlans() {
-  return unwrapOk(await apiFetch<Wrapped<Id<SubscriptionPlan>[]>>({ path: "admin/subscription-plans", method: "GET" })).data;
+  return unwrapOk(await apiFetch<Wrapped<Id<SubscriptionPlan>[]>>({ path: "subscription-plans", method: "GET" })).data;
 }
 
 export async function addSubscriptionPlan(info: SubscriptionPlanCreateInfo) {
-  unwrapOk(await apiFetch({ path: "admin/subscription-plans", method: "POST", body: info }));
+  unwrapOk(await apiFetch({ path: "subscription-plans", method: "POST", body: info }));
 }
 
 export async function deleteSubscriptionPlan(id: number) {
-  unwrapOk(await apiFetch({ path: `admin/subscription-plans/${id}`, method: "DELETE" }));
+  unwrapOk(await apiFetch({ path: `subscription-plans/${id}`, method: "DELETE" }));
 }
 
 export async function getUsers() {
-  return unwrapOk(await apiFetch<Wrapped<Id<User>[]>>({ path: "users", method: "GET" })).data;
+  return unwrapOk(await apiFetch<Wrapped<Id<User>[]>>({ path: "users/all", method: "GET" })).data;
 }
 
 export async function getLoggedInUser() {
-  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: "users/me", method: "GET" })).data;
-}
-
-export async function getUserById(id: number) {
-  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: `users/${id}`, method: "GET" })).data;
+  return unwrapOk(await apiFetch<Wrapped<Id<User>>>({ path: "users", method: "GET" })).data;
 }
 
 export async function uploadProfileImage(id: number, data: File) {

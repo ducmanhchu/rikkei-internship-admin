@@ -12,6 +12,10 @@ export function Users() {
   const navigate = useNavigate();
   const data = useLoaderData() as Id<User>[];
 
+  function navigateToUser(user: Id<User>) {
+    navigate(`${user.id}`, { state: user });
+  }
+
   return <ManageLayout
     leading={<></>}
     actions={<></>}
@@ -40,11 +44,11 @@ export function Users() {
         </tr>
       </thead>
       <tbody>
-        {data.map(user => <tr key={user.id} onClick={() => navigate(`${user.id}`)}>
+        {data.map(user => <tr key={user.id} onClick={() => navigateToUser(user)}>
           <td><button type="button" className="profileImage" onClick={e => {
             e.preventDefault();
             e.stopPropagation();
-            navigate(`${user.id}`);
+            navigateToUser(user);
           }}><img src={user.profileImage ?? undefined} /></button></td>
           <td className="center"><span>{user.id}</span></td>
           <td><span>{user.email}</span></td>
