@@ -3,6 +3,7 @@ import { Users } from "../../pages/dashboard/manage/users/Users.js";
 import {
   getUsers,
   setUserStatus,
+  updateLoggedInUser,
   uploadProfileImage,
 } from "../../services/admin.js";
 import { User } from "../../pages/dashboard/manage/users/User.js";
@@ -18,6 +19,21 @@ export const usersRoute = {
       Component: Users,
       ErrorBoundary: PageErrorBoundary,
       loader: () => getUsers(),
+    },
+    {
+      path: "profile",
+      action: handleRequest({
+        PUT: async ({ request }) => {
+          const form = await request.formData();
+          await updateLoggedInUser({
+            firstName: form.get("firstName") as string ?? "",
+            lastName: form.get("lastName") as string ?? "",
+            profileImage: form.get("profileImage") as string ?? "", // TODO: this should be removed
+            bio: form.get("bio") as string ?? ""
+          });
+          return null;
+        }
+      }),
     },
     {
       path: ":id",

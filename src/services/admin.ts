@@ -1,6 +1,6 @@
 import { redirect } from "react-router-dom";
 import { getAuthTokenOrRedirect } from "./auth.js";
-import { Album, Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Pager, Song, Sorter, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, Wrapped } from "./types.js";
+import { Album, Banner, BannerCreateOrUpdateInfo, Genre, Id, Paged, Pager, Song, Sorter, SubscriptionPlan, SubscriptionPlanCreateInfo, User, UserStatus, UserUpdateInfo, Wrapped } from "./types.js";
 import { sorterToPageableParam } from "./searchParams.js";
 
 const base = new URL("http://localhost:8080/api/v1/");
@@ -150,7 +150,13 @@ export async function uploadProfileImage(id: number, data: File) {
   const form = new FormData();
   form.set("file", data);
   // TODO: API route is weird
+  // It should be obtaining user's own ID instead of asking client to pass its UID
+  // otherwise one can just alter the image of someone else
   unwrapOk(await apiFetch({ path: `users/upload-image/${id}`, method: "POST", rawBody: form }));
+}
+
+export async function updateLoggedInUser(info: UserUpdateInfo) {
+  unwrapOk(await apiFetch({ path: "users/profile", method: "PUT", body: info }));
 }
 
 export async function setUserStatus(id: number, status: UserStatus) {

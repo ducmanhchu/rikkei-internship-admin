@@ -50,6 +50,13 @@ export interface User extends Timestamped {
   readonly albums: Id<Album>[];
 }
 
+export interface UserUpdateInfo {
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly profileImage: string;
+  readonly bio: string;
+}
+
 export enum UserStatus {
   Verify = "VERIFY",
   Active = "ACTIVE",
