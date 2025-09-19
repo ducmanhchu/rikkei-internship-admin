@@ -1,0 +1,27 @@
+.color-scheme {
+    display: contents;
+    color: var(--scheme-color);
+}
+
+.oklch {
+    --scheme-color: oklch(from var(--scheme-oklch-base) calc(l * 0.4) calc(c * 0.32) h);
+    --scheme-color-light: oklch(from var(--scheme-oklch-base) calc(l * 1.1) calc(c * 0.18) h);
+
+    --scheme-background-level-0: oklch(from var(--scheme-oklch-base) calc(l * 1.8) calc(c * 0.1) h);
+    --scheme-background-level-1: oklch(from var(--scheme-background-level-0) calc(l * 0.98) calc(c * 1.10) h);
+    --scheme-background-level-2: oklch(from var(--scheme-background-level-0) calc(l * 0.96) calc(c * 1.12) h);
+    --scheme-background-level-3: oklch(from var(--scheme-background-level-0) calc(l * 0.92) calc(c * 1.16) h);
+    --scheme-background: var(--scheme-background-level-0);
+
+    --scheme-border-level-0: oklch(from var(--scheme-oklch-base) calc(l * 1.4) calc(c * 0.2) h);
+    --scheme-border-level-1: oklch(from var(--scheme-border-level-0) calc(l * 0.96) calc(c * 1.12) h);
+    --scheme-border-level-2: oklch(from var(--scheme-border-level-0) calc(l * 0.96) calc(c * 1.12) h);
+    --scheme-border: var(--scheme-border-level-0);
+
+    --scheme-control-color: var(--scheme-color);
+    --scheme-control-color-hover: oklch(from var(--scheme-oklch-base) calc(l * 0.3) calc(c * 0.41) h);
+    --scheme-control-color-active: oklch(from var(--scheme-oklch-base) calc(l * 0.3) calc(c * 0.50) h);
+    --scheme-control-background: oklch(from var(--scheme-background) calc(l * 0.93) calc(c * 1.10) h);
+    --scheme-control-background-hover: oklch(from var(--scheme-control-background) calc(l * 0.96) calc(c * 1.08) h);
+    --scheme-control-background-active: oklch(from var(--scheme-control-background) calc(l * 0.92) calc(c * 1.12) h);
+}

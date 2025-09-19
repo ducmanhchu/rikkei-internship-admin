@@ -1,0 +1,66 @@
+.banner-editor {
+    height: 180px;
+    background-color: var(--scheme-background-level-1);
+    position: relative;
+
+    >.banner-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    >.scrim {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(30deg, #0000007f, #00000000 100%);
+    }
+
+    >.left,
+    >.right,
+    >.bottom {
+        position: absolute;
+        display: flex;
+        margin: 8px;
+    }
+
+    >.left,
+    >.right {
+        flex-direction: row;
+        gap: 8px;
+        top: 0;
+    }
+
+    >.left {
+        left: 0;
+    }
+
+    >.right {
+        right: 0;
+    }
+
+    >.bottom {
+        bottom: 0;
+        flex-direction: column;
+        width: calc(100% - 16px);
+    }
+}
+
+.banner-popover {
+    --width: min(400px, 90vw);
+    left: calc(anchor(right) - var(--width));
+    top: anchor(bottom);
+    width: var(--width);
+
+    >form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+}

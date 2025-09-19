@@ -1,0 +1,23 @@
+.popover {
+    box-shadow: 0 2px 4px rgba(from var(--scheme-color) r g b / 0.2);
+    border-radius: 6px;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 0;
+    background-color: var(--scheme-background);
+    --scheme-background: var(--scheme-background-level-0);
+    opacity: 0;
+    transition: 0.1s linear opacity, 0.1s display allow-discrete;
+    margin: 0;
+    overflow: hidden;
+
+    &:popover-open {
+        opacity: 1;
+    }
+
+    @starting-style {
+        &:popover-open {
+            opacity: 0;
+        }
+    }
+}

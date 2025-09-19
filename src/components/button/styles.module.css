@@ -1,0 +1,77 @@
+.button {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    height: 28px;
+    border: 0;
+    border-radius: 4px;
+    transition: 0.1s linear background-color;
+    color: var(--scheme-control-color);
+    background-color: var(--scheme-control-background);
+
+    &:hover {
+        color: var(--scheme-control-color-hover, var(--scheme-control-color));
+        background-color: var(--scheme-control-background-hover, var(--scheme-control-background));
+        transition: 0.02s linear background-color;
+    }
+
+    &:active {
+        color: var(--scheme-control-color-active, var(--scheme-control-color));
+        background-color: var(--scheme-control-background-active, var(--scheme-control-background));
+    }
+
+    &:disabled {
+        color: var(--scheme-control-disabled, var(--scheme-control-color));
+        background-color: var(--scheme-control-background-disabled, var(--scheme-control-background));
+    }
+}
+
+.text {
+    padding: 0 12px;
+}
+
+.icon {
+    padding: 0;
+    width: 28px;
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+}
+
+.multipart {
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    align-items: center;
+
+    >.image {
+        width: 28px;
+        height: 28px;
+
+        >* {
+            width: 100%;
+            height: 100%;
+        }
+
+        >img {
+            object-fit: contain;
+            object-position: center;
+        }
+    }
+
+    >.label {
+        padding: 0 12px;
+        flex-grow: 1;
+
+        &:not(:first-child) {
+            padding: 0 12px 0 8px;
+        }
+    }
+
+    @media screen and (max-width: 600px) {
+        &.collapse>.label {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,59 @@
+export interface Album {
+}
+
+export interface AlbumQueryResult {
+    readonly coverImage: string;
+    readonly title: string;
+    readonly artistName: string;
+    readonly views: number;
+    readonly releaseDate: string;
+}
+
+export interface AlbumCreateOptions {
+    readonly title: string;
+    readonly releaseDate: string;
+    readonly coverImage: string;
+    readonly type: AlbumType;
+}
+
+export enum AlbumType {
+    Free = "FREE",
+    Premium = "PREMIUM"
+}
+
+export interface SongQueryResult {
+    readonly title: string;
+    readonly duration: number;
+    readonly albumTitle: string;
+    readonly albumImage: string;
+    readonly artistName: string;
+    readonly artistImage: string | null;
+    readonly artistBio: string;
+    readonly songUrl: string;
+    readonly views: number;
+    readonly genres: readonly Genre[];
+}
+
+export interface Song {
+    readonly title: string | null;
+    readonly duration: number;
+    readonly views: number;
+    readonly artistName: string;
+    readonly artistImage: string | null;
+    readonly artistBio: string | null;
+    readonly albumTitle: string;
+    readonly AlbumImage: string | null; // TODO:
+    readonly coverArtUrl: string | null;
+    readonly songUrl: string;
+}
+
+export interface SongCreateOptions {
+    readonly title: string;
+    readonly duration: number;
+    readonly songUrl: string;
+}
+
+export interface Genre {
+    readonly genreName: string;
+    readonly genreUrl: string;
+}
