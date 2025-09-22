@@ -69,6 +69,7 @@ export const routes: RouteObject[] = [
                         <SidebarItem to={"/"} label="Dashboard" icon="home" />
                         <SidebarItem to={"/stats"} label="Stats" icon="analytics">
                             <SidebarItem to={"/stats/users"} label="Users" icon="group" />
+                            <SidebarItem to={"/stats/genres"} label="Genres" icon="genres" />
                         </SidebarItem>
                         <SidebarItem to={"/manage"} label="Manage" icon="database">
                             <SidebarItem to={"/manage/banners"} label="Banners" icon="ad" />

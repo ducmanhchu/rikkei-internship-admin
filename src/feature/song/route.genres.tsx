@@ -1,7 +1,7 @@
 import { ClearQueryButton, PageSwitcher, Searchbox, SortableColumnHeader } from "@app/component/query";
 import { HeaderLayout } from "@app/layout/header";
-import { Form, RouteObject, useFetcher, useLoaderData } from "react-router-dom";
-import { createGenre, deleteGenre, getGenres } from "./rest.js";
+import { Form, RouteObject, useFetcher, useLoaderData, useNavigate } from "react-router-dom";
+import { createGenre, deleteGenre, getGenres, getGenresSongStats, getGenresViewStats } from "./rest.js";
 import { queryDataFromSearchParams } from "@app/utils/query";
 import { handleRequest } from "@app/utils/handleRequest";
 import { MultipartButton } from "@app/component/button";
@@ -9,11 +9,12 @@ import { Popover } from "@app/component/popover";
 import styles from "./styles.module.css";
 import classNames from "classnames/bind";
 import { Input } from "@app/component/input";
-import { useState, useEffect } from "react";
-import { Genre } from "./types.js";
+import { useState, useEffect, useMemo } from "react";
+import { Genre, GenreStatResult } from "./types.js";
 import { client } from "@app/feature";
 import { Cell, Row, Table } from "@app/component/table";
 import { toggleElement } from "@app/utils/arrays";
+import { GraphContainer, GraphDataEntry, GraphLegends, PieGraph } from "@app/component/graph";
 
 const cx = classNames.bind(styles);
 
@@ -129,3 +130,40 @@ export const genresRoutes: RouteObject[] = [
         }
     }
 ];
+
+export const genreStatRoute: RouteObject = {
+    path: "/stats/genres",
+    loader: async () => {
+        const [songs, views] = await Promise.all([getGenresSongStats(), getGenresViewStats()]);
+        return { songs, views };
+    },
+    Component: () => {
+        const navigate = useNavigate();
+        const { songs, views } = useLoaderData() as { [x in "songs" | "views"]: GenreStatResult[] };
+        const songsGraph = useMemo(() => songs.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry), [songs]);
+        const viewsGraph = useMemo(() => views.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry), [views]);
+
+        return <HeaderLayout
+            start={<>
+                <MultipartButton icon="arrow_back" label="Back" onClick={() => navigate(-1)} />
+                <span>Genre stats</span>
+            </>}>
+            <div style={{
+                padding: "8px",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
+                gridAutoRows: "400px",
+                gap: "8px"
+            }}>
+                <GraphContainer
+                    title="Portion by songs"
+                    graph={<PieGraph data={songsGraph} />}
+                    legends={<GraphLegends series={songsGraph} />} />
+                <GraphContainer
+                    title="Portion by views"
+                    graph={<PieGraph data={viewsGraph} />}
+                    legends={<GraphLegends series={viewsGraph} />} />
+            </div>
+        </HeaderLayout>;
+    }
+};

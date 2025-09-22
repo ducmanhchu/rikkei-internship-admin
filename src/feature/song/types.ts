@@ -57,3 +57,8 @@ export interface Genre {
     readonly genreName: string;
     readonly genreUrl: string;
 }
+
+export interface GenreStatResult {
+    readonly name: string;
+    readonly value: number;
+}
