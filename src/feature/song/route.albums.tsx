@@ -5,7 +5,7 @@ import { AlbumQueryResult } from "./types.js";
 import { client } from "@app/feature";
 import { HeaderLayout } from "@app/layout/header";
 import { ClearQueryButton, PageSwitcher, Searchbox, SortableColumnHeader } from "@app/component/query";
-import { Cell, Row, Table } from "@app/component/table";
+import { Cell, ColumnHeader, Row, Table } from "@app/component/table";
 import classNames from "classnames/bind";
 import styles from "./styles.module.css";
 import { useEffect, useState } from "react";
@@ -70,12 +70,14 @@ export const albumsRoutes: RouteObject[] = [
                     columnHeaders={<>
                         <SortableColumnHeader name="id" span={2}>#</SortableColumnHeader>
                         <SortableColumnHeader name="title">Album title</SortableColumnHeader>
+                        <ColumnHeader label="Artist name" />
                         <SortableColumnHeader name="releaseDate">Release Date</SortableColumnHeader>
                     </>}
                     columnSpec={<>
                         <col width={80} />
                         <col width={32} />
                         <col />
+                        <col width={200} />
                         <col width={180} />
                     </>}>
                     {data.content.map(album => <Row key={album.id}>
@@ -87,6 +89,7 @@ export const albumsRoutes: RouteObject[] = [
                             </div>
                         </Cell>
                         <Cell><span>{album.title}</span></Cell>
+                        <Cell><span>{album.artistName}</span></Cell>
                         <Cell><span><Moment utc={Date.parse(album.releaseDate)} /></span></Cell>
                     </Row>)}
                 </Table>
