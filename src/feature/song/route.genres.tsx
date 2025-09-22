@@ -1,0 +1,131 @@
+import { ClearQueryButton, PageSwitcher, Searchbox, SortableColumnHeader } from "@app/component/query";
+import { HeaderLayout } from "@app/layout/header";
+import { Form, RouteObject, useFetcher, useLoaderData } from "react-router-dom";
+import { createGenre, deleteGenre, getGenres } from "./rest.js";
+import { queryDataFromSearchParams } from "@app/utils/query";
+import { handleRequest } from "@app/utils/handleRequest";
+import { MultipartButton } from "@app/component/button";
+import { Popover } from "@app/component/popover";
+import styles from "./styles.module.css";
+import classNames from "classnames/bind";
+import { Input } from "@app/component/input";
+import { useState, useEffect } from "react";
+import { Genre } from "./types.js";
+import { client } from "@app/feature";
+import { Cell, Row, Table } from "@app/component/table";
+import { toggleElement } from "@app/utils/arrays";
+
+const cx = classNames.bind(styles);
+
+export const genresRoutes: RouteObject[] = [
+    {
+        path: "/manage/genres",
+        loader: ({ request }) => getGenres(queryDataFromSearchParams(new URL(request.url).searchParams)),
+        action: handleRequest({
+            POST: async ({ request }) => {
+                const data = await request.formData();
+                const name = data.get("name") as string;
+                if (name == null) throw new Response(JSON.stringify({ data: "name is empty" }), { status: 400 });
+                return await createGenre(name);
+            }
+        }),
+        children: [
+            {
+                path: ":id/delete",
+                action: handleRequest({
+                    DELETE: async ({ params: { id } }) => {
+                        return await deleteGenre(+id!);
+                    }
+                })
+            },
+            {
+                path: "bulk",
+                action: handleRequest({
+                    DELETE: async ({ request }) => {
+                        const { ids } = await request.json() as { ids: number[] };
+                        await Promise.all(ids.map(id => deleteGenre(id)));
+                        return null;
+                    }
+                })
+            }
+        ],
+        Component: () => {
+            const fetcher = useFetcher();
+            const data = useLoaderData() as client.Paged<client.Id<Genre>>;
+            const [loading, setLoading] = useState(false);
+            const [newName, setNewName] = useState("");
+            const [selected, setSelected] = useState<readonly number[]>([]);
+            const newValid = newName.length > 0;
+
+            useEffect(() => {
+                setNewName("");
+                setLoading(false);
+                setSelected([]);
+            }, [data]);
+
+            return <HeaderLayout
+                start={selected.length == 0
+                    ? <>
+                        <Searchbox />
+                        <PageSwitcher />
+                        <ClearQueryButton />
+                    </>
+                    : <>
+                        <MultipartButton icon="clear" label="Clear" disabled={loading} onClick={() => setSelected([])} />
+                        <span>{selected.length} genres selected</span>
+                    </>
+                }
+                end={selected.length == 0
+                    ? <>
+                        <MultipartButton
+                            icon="add"
+                            label="Add new genre"
+                            popoverTarget="genre-popover"
+                            style={{ anchorName: "--genre-button" }} />
+                        <Popover id="genre-popover" classes={[cx("genre-popover")]} style={{ positionAnchor: "--genre-button" }}>
+                            <Form className={cx("content")} method="POST" navigate={false} onSubmit={() => setLoading(true)}>
+                                <Input
+                                    name="name"
+                                    label="Genre name"
+                                    value={newName}
+                                    onInput={e => setNewName(e.currentTarget.value)}
+                                    disabled={loading} />
+                                <MultipartButton
+                                    autoCollapse={false}
+                                    type="submit"
+                                    icon="check"
+                                    label="Confirm"
+                                    disabled={loading || !newValid} />
+                            </Form>
+                        </Popover>
+                    </>
+                    : <>
+                        <MultipartButton icon="delete" label="Delete" disabled={loading} onClick={() => {
+                            fetcher.submit({ ids: selected }, { encType: "application/json", action: "bulk", method: "DELETE" });
+                            setLoading(true);
+                        }} />
+                    </>
+                }>
+                <Table
+                    fullWidth
+                    columnHeaders={<>
+                        <SortableColumnHeader name="id" span={2}>#</SortableColumnHeader>
+                        <SortableColumnHeader name="genreName">Genre name</SortableColumnHeader>
+                    </>}
+                    columnSpec={<>
+                        <col width={80} />
+                        <col width={28} />
+                        <col />
+                    </>}>
+                    {data.content.map(genre => <Row key={genre.id}>
+                        <Cell center><span>{genre.id}</span></Cell>
+                        <Cell>
+                            <Input type="checkbox" checked={selected.includes(genre.id)} onChange={() => setSelected(toggleElement(genre.id, selected))} />
+                        </Cell>
+                        <Cell><span>{genre.genreName}</span></Cell>
+                    </Row>)}
+                </Table>
+            </HeaderLayout>;
+        }
+    }
+];

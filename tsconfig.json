@@ -5,7 +5,18 @@
         "noEmit": true, // Handled by vite
         "allowJs": true,
         "jsx": "react-jsx",
-        "strict": true
+        "strict": true,
+        "paths": {
+            "@app/feature": ["./src/feature/mod.ts"],
+            "@app/feature/*": ["./src/feature/*.ts"],
+            "@app/redux": ["./src/redux.ts"],
+            "@app/router": ["./src/router.ts"],
+            "@app/router/*": ["./src/feature/*/route.ts", "./src/feature/*/route.tsx"],
+            "@app/hook/*": ["./src/hooks/*"],
+            "@app/utils/*": ["./src/utils/*.ts"],
+            "@app/component/*": ["./src/components/*/mod.tsx"],
+            "@app/layout/*": ["./src/layouts/*/mod.tsx"]
+        }
     },
     "exclude": [
         "node_modules"
