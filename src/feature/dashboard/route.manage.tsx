@@ -1,7 +1,7 @@
-import { routes as bannerRoutes } from "@app/router/banner";
-import { routes as userRoutes } from "@app/router/user";
-import { routes as songRoutes } from "@app/router/song";
-import { routes as subscriptionRoutes } from "@app/router/subscription";
+import { manageBannerRoute } from "@app/router/banner";
+import { manageUsersRoute } from "@app/router/user";
+import { manageSongsRoutes } from "@app/router/song";
+import { manageSubscriptionRoute } from "@app/router/subscription";
 import { RouteObject, Link } from "react-router-dom";
 import styles from "./styles.module.css";
 import classNames from "classnames/bind";
@@ -47,10 +47,10 @@ export const manageRoutes: RouteObject[] = [
                 </>,
                 index: true,
             },
-            ...bannerRoutes,
-            ...subscriptionRoutes,
-            ...userRoutes,
-            ...songRoutes,
+            manageBannerRoute,
+            manageSubscriptionRoute,
+            manageUsersRoute,
+            ...manageSongsRoutes,
         ]
     }
 ];

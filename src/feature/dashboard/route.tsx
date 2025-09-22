@@ -10,6 +10,7 @@ import { GlobalMusicPlayer } from "../music-player/components.js";
 import { useAppSelector } from "@app/redux";
 import { Sidebar, SidebarItem } from "@app/component/sidebar";
 import { manageRoutes } from "./route.manage.js";
+import { statsRoutes } from "./route.stats.js";
 
 const cx = classNames.bind(styles);
 
@@ -58,7 +59,9 @@ export const routes: RouteObject[] = [
                 sidebar={
                     <Sidebar collapsed={!sidebar}>
                         <SidebarItem to={"/"} label="Dashboard" icon="home" />
-                        <SidebarItem to={"/analytics"} label="Analytics" icon="analytics" />
+                        <SidebarItem to={"/stats"} label="Stats" icon="analytics">
+                            <SidebarItem to={"/stats/users"} label="Users" icon="group" />
+                        </SidebarItem>
                         <SidebarItem to={"/manage"} label="Manage" icon="database">
                             <SidebarItem to={"/manage/banners"} label="Banners" icon="ad" />
                             <SidebarItem to={"/manage/subscription-plans"} label="Subscription plans" icon="subscriptions" />
@@ -85,6 +88,7 @@ export const routes: RouteObject[] = [
                 path: "analytics",
                 element: <>analytics</>
             },
+            ...statsRoutes,
             ...manageRoutes
         ]
     }

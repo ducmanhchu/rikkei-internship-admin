@@ -3,7 +3,7 @@ import { genresRoutes } from "./route.genres.js";
 import { albumsRoutes } from "./route.albums.js";
 import { songsRoute } from "./route.songs.js";
 
-export const routes = [
+export const manageSongsRoutes = [
     ...genresRoutes,
     ...albumsRoutes,
     ...songsRoute
