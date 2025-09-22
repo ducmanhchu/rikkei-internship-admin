@@ -3,7 +3,7 @@ import { Popover } from "@app/component/popover";
 import { client, musicPlayer, user } from "@app/feature";
 import { DashboardLayout } from "@app/layout/dashboard";
 import { useState } from "react";
-import { Outlet, RouteObject, useLoaderData, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, redirect, RouteObject, useLoaderData, useLocation, useNavigate } from "react-router-dom";
 import styles from "./styles.module.css";
 import classNames from "classnames/bind";
 import { GlobalMusicPlayer } from "../music-player/components.js";
@@ -18,7 +18,15 @@ export const routes: RouteObject[] = [
     {
         id: "dashboard",
         path: "/",
-        loader: () => user.rest.getLoggedInUser(),
+        loader: async () => {
+            try {
+                const info = await user.rest.getLoggedInUser();
+                return info;
+            } catch (e) {
+                if (Error.isError(e)) throw e;
+                if (e != null && typeof e == "object" && "code" in e && e.code == 401) throw redirect("/login");
+            }
+        },
         Component: () => {
             const navigate = useNavigate();
             const location = useLocation();
