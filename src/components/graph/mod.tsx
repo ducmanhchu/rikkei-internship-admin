@@ -40,9 +40,10 @@ export function generateSeriesColor(index: number) {
 }
 
 export function PieGraph({ data, total }: { data: GraphDataEntry[], total?: number }) {
-    const sum = useMemo(() => total ?? data.map(v => v.value).reduce((a, b) => a + b), [data, total]);
+    const sum = useMemo(() => total ?? data.map(v => v.value).reduce((a, b) => a + b, 0), [data, total]);
     let accum = 0;
 
+    if (data.length == 0) return <div>No data</div>;
     return <svg viewBox="0 0 100 100">
         {
             data.map(({ label, value, color }, i) => {
