@@ -227,7 +227,7 @@ export const subscriptionStatRoute: RouteObject = {
                 gap: "8px"
             }}>
                 <GraphContainer
-                    title="Portion by songs"
+                    title="Portion by status"
                     graph={<PieGraph data={statusGraph} />}
                     legends={<GraphLegends series={statusGraph} />} />
                 {/* TODO: Bar graph */}
