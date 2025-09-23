@@ -7,14 +7,15 @@ import { Popover } from "@app/component/popover";
 import { Input } from "@app/component/input";
 import styles from "./styles.module.css";
 import classNames from "classnames/bind";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { client } from "@app/feature";
-import { SubscriptionPlan, SubscriptionStatResult } from "./types.js";
+import { SubscriptionPlan } from "./types.js";
 import { handleRequest } from "@app/utils/handleRequest";
 import { ClearQueryButton, Searchbox, SortableColumnHeader } from "@app/component/query";
 import { toggleElement } from "@app/utils/arrays";
 import { queryDataFromSearchParams } from "@app/utils/query";
 import { GraphContainer, GraphDataEntry, GraphLegends, PieGraph } from "@app/component/graph";
+import { PeriodicLoad } from "@app/component/lazy";
 
 const cx = classNames.bind(styles);
 
@@ -205,36 +206,37 @@ export const manageSubscriptionRoute: RouteObject = {
 
 export const subscriptionStatRoute: RouteObject = {
     path: "/stats/subscriptions",
-    loader: async () => {
-        const [status, month] = await Promise.all([getStatsByStatus(), getStatsByMonth()]);
-        return { status, month };
-    },
     Component: () => {
         const navigate = useNavigate();
-        const { status, month } = useLoaderData() as { [x in "status" | "month"]: SubscriptionStatResult[] };
-        const statusGraph = useMemo(() => status.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry), [status]);
 
-        return <HeaderLayout
-            start={<>
-                <MultipartButton icon="arrow_back" label="Back" onClick={() => navigate(-1)} />
-                <span>Subscription stats</span>
-            </>}>
-            <div style={{
-                padding: "8px",
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
-                gridAutoRows: "400px",
-                gap: "8px"
-            }}>
-                <GraphContainer
-                    title="Portion by status"
-                    graph={<PieGraph data={statusGraph} />}
-                    legends={<GraphLegends series={statusGraph} />} />
-                {/* TODO: Bar graph */}
-                <GraphContainer
-                    title="Subscriptions by month"
-                    graph={<></>} />
-            </div>
-        </HeaderLayout>;
+        return <PeriodicLoad
+            factory={() => Promise.all([getStatsByStatus(), getStatsByMonth()])}
+            loaded={([status, month]) => {
+                const statusGraph = status.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry);
+
+                return <HeaderLayout
+                    start={<>
+                        <MultipartButton icon="arrow_back" label="Back" onClick={() => navigate(-1)} />
+                        <span>Subscription stats</span>
+                    </>}>
+                    <div style={{
+                        padding: "8px",
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
+                        gridAutoRows: "400px",
+                        gap: "8px"
+                    }}>
+                        <GraphContainer
+                            title="Portion by status"
+                            graph={<PieGraph data={statusGraph} />}
+                            legends={<GraphLegends series={statusGraph} />} />
+                        {/* TODO: Bar graph */}
+                        <GraphContainer
+                            title="Subscriptions by month"
+                            graph={<></>} />
+                    </div>
+                </HeaderLayout>;
+            }}
+        />;
     }
 };

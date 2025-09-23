@@ -3,16 +3,18 @@ import { RouteObject, useFetcher, useLoaderData, useNavigate } from "react-route
 import { changeUserStatus, getAllUsers, getAllUserStatusStats } from "./rest.js";
 import { queryDataFromSearchParams } from "@app/utils/query";
 import { client } from "@app/feature";
-import { UserQueryResult, UserStatusStatsResult } from "./types.js";
+import { UserQueryResult } from "./types.js";
 import { Cell, Row, Table } from "@app/component/table";
 import { ClearQueryButton, PageSwitcher, Searchbox, SortableColumnHeader } from "@app/component/query";
 import styles from "./styles.module.css";
 import classNames from "classnames/bind";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { toggleElement } from "@app/utils/arrays";
 import { MultipartButton } from "@app/component/button";
 import { handleRequest } from "@app/utils/handleRequest";
 import { GraphContainer, GraphDataEntry, GraphLegends, PieGraph } from "@app/component/graph";
+import { PeriodicLoad } from "@app/component/lazy";
+import { Moment } from "@app/component/value";
 
 const cx = classNames.bind(styles);
 
@@ -110,34 +112,41 @@ export const manageUsersRoute: RouteObject = {
 
 export const userStatsRoute: RouteObject = {
     path: "/stats/users",
-    loader: () => getAllUserStatusStats(),
     Component: () => {
         const navigate = useNavigate();
-        const data = useLoaderData() as UserStatusStatsResult;
-        const graphData = useMemo(() => [
-            { label: "Active", value: data.ACTIVE, color: "#90ef93ff" },
-            { label: "Verify", value: data.VERIFY, color: "#ffc664ff" },
-            { label: "Blocked", value: data.BLOCKED, color: "#e87373ff" },
-        ] satisfies GraphDataEntry[], [data]);
 
-        return <HeaderLayout
-            start={<>
-                <MultipartButton icon="arrow_back" label="Back" onClick={() => navigate(-1)} />
-                <span>User stats</span>
-            </>}
-        >
-            <div style={{
-                padding: "8px",
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
-                gridAutoRows: "400px",
-                gap: "8px"
-            }}>
-                <GraphContainer
-                    title="Administrative status"
-                    legends={<GraphLegends series={graphData} />}
-                    graph={<PieGraph data={graphData} />} />
-            </div>
-        </HeaderLayout>;
+        return <PeriodicLoad
+            factory={getAllUserStatusStats}
+            loaded={(data, lastUpdated) => {
+                const graphData = [
+                    { label: "Active", value: data.ACTIVE },
+                    { label: "Verify", value: data.VERIFY },
+                    { label: "Blocked", value: data.BLOCKED },
+                ] satisfies GraphDataEntry[];
+
+                return <HeaderLayout
+                    start={<>
+                        <MultipartButton icon="arrow_back" label="Back" onClick={() => navigate(-1)} />
+                        <span>User stats</span>
+                    </>}
+                    end={
+                        <span>Last updated <Moment utc={lastUpdated} /></span>
+                    }
+                >
+                    <div style={{
+                        padding: "8px",
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
+                        gridAutoRows: "400px",
+                        gap: "8px"
+                    }}>
+                        <GraphContainer
+                            title="Administrative status"
+                            legends={<GraphLegends series={graphData} />}
+                            graph={<PieGraph data={graphData} />} />
+                    </div>
+                </HeaderLayout>;
+            }}
+        />;
     }
 };

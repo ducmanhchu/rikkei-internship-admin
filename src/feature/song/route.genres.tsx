@@ -9,12 +9,13 @@ import { Popover } from "@app/component/popover";
 import styles from "./styles.module.css";
 import classNames from "classnames/bind";
 import { Input } from "@app/component/input";
-import { useState, useEffect, useMemo } from "react";
-import { Genre, GenreStatResult } from "./types.js";
+import { useState, useEffect } from "react";
+import { Genre } from "./types.js";
 import { client } from "@app/feature";
 import { Cell, Row, Table } from "@app/component/table";
 import { toggleElement } from "@app/utils/arrays";
 import { GraphContainer, GraphDataEntry, GraphLegends, PieGraph } from "@app/component/graph";
+import { PeriodicLoad } from "@app/component/lazy";
 
 const cx = classNames.bind(styles);
 
@@ -133,37 +134,38 @@ export const genresRoutes: RouteObject[] = [
 
 export const genreStatRoute: RouteObject = {
     path: "/stats/genres",
-    loader: async () => {
-        const [songs, views] = await Promise.all([getGenresSongStats(), getGenresViewStats()]);
-        return { songs, views };
-    },
     Component: () => {
         const navigate = useNavigate();
-        const { songs, views } = useLoaderData() as { [x in "songs" | "views"]: GenreStatResult[] };
-        const songsGraph = useMemo(() => songs.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry), [songs]);
-        const viewsGraph = useMemo(() => views.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry), [views]);
 
-        return <HeaderLayout
-            start={<>
-                <MultipartButton icon="arrow_back" label="Back" onClick={() => navigate(-1)} />
-                <span>Genre stats</span>
-            </>}>
-            <div style={{
-                padding: "8px",
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
-                gridAutoRows: "400px",
-                gap: "8px"
-            }}>
-                <GraphContainer
-                    title="Portion by songs"
-                    graph={<PieGraph data={songsGraph} />}
-                    legends={<GraphLegends series={songsGraph} />} />
-                <GraphContainer
-                    title="Portion by views"
-                    graph={<PieGraph data={viewsGraph} />}
-                    legends={<GraphLegends series={viewsGraph} />} />
-            </div>
-        </HeaderLayout>;
+        return <PeriodicLoad
+            factory={() => Promise.all([getGenresSongStats(), getGenresViewStats()])}
+            loaded={([songs, views]) => {
+                const songsGraph = songs.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry);
+                const viewsGraph = views.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry);
+
+                return <HeaderLayout
+                    start={<>
+                        <MultipartButton icon="arrow_back" label="Back" onClick={() => navigate(-1)} />
+                        <span>Genre stats</span>
+                    </>}>
+                    <div style={{
+                        padding: "8px",
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
+                        gridAutoRows: "400px",
+                        gap: "8px"
+                    }}>
+                        <GraphContainer
+                            title="Portion by songs"
+                            graph={<PieGraph data={songsGraph} />}
+                            legends={<GraphLegends series={songsGraph} />} />
+                        <GraphContainer
+                            title="Portion by views"
+                            graph={<PieGraph data={viewsGraph} />}
+                            legends={<GraphLegends series={viewsGraph} />} />
+                    </div>
+                </HeaderLayout>;
+            }}
+        />;
     }
 };
