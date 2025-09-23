@@ -5,13 +5,14 @@ import classNames from "classnames/bind";
 const cx = classNames.bind(styles);
 const fmt = new Intl.NumberFormat(undefined, { notation: "compact" });
 
-export function GraphContainer({ title, legends, graph, className }: {
+export function GraphContainer({ title, legends, graph, className, onClick }: {
     title?: React.ReactNode,
     legends?: React.ReactNode,
     graph: React.ReactNode,
-    className?: string
+    className?: string,
+    onClick?: () => unknown
 }) {
-    return <div className={cx("graph-container", className)}>
+    return <div className={cx("graph-container", className, { clickable: onClick != null })} onClick={onClick}>
         {title != null ? <div className={cx("title")}>{title}</div> : null}
         <div className={cx("content")}>
             <div className={cx("graph")}>{graph}</div>

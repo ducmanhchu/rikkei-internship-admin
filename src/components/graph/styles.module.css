@@ -45,6 +45,19 @@
             }
         }
     }
+
+    &.clickable {
+        transition: 0.1s linear background-color;
+
+        &:hover {
+            background-color: var(--scheme-background-level-1);
+        }
+
+        &:active {
+            background-color: var(--scheme-background-level-2);
+            box-shadow: 0 0 1px #0000001f;
+        }
+    }
 }
 
 .chart-element {
