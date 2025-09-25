@@ -1,4 +1,8 @@
 export interface Album {
+    readonly title: string;
+    readonly releaseDate: string;
+    readonly coverImage: string;
+    readonly songs: readonly Song[];
 }
 
 export interface AlbumQueryResult {

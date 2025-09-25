@@ -1,7 +1,7 @@
 import { RouteObject, useFetcher, useLoaderData } from "react-router-dom";
 import { getAlbums, takeDownAlbum } from "./rest.js";
 import { queryDataFromSearchParams } from "@app/utils/query";
-import { AlbumQueryResult } from "./types.js";
+import { Album } from "./types.js";
 import { client } from "@app/feature";
 import { HeaderLayout } from "@app/layout/header";
 import { ClearQueryButton, PageSwitcher, Searchbox, SortableColumnHeader } from "@app/component/query";
@@ -34,7 +34,7 @@ export const albumsRoutes: RouteObject[] = [
         ],
         Component: () => {
             const fetcher = useFetcher();
-            const data = useLoaderData() as client.Paged<client.Id<AlbumQueryResult>>;
+            const data = useLoaderData() as client.Paged<client.Id<Album>>;
             const [selected, setSelected] = useState<readonly number[]>([]);
             const [loading, setLoading] = useState(false);
 
@@ -70,15 +70,17 @@ export const albumsRoutes: RouteObject[] = [
                     columnHeaders={<>
                         <SortableColumnHeader name="id" span={2}>#</SortableColumnHeader>
                         <SortableColumnHeader name="title">Album title</SortableColumnHeader>
-                        <ColumnHeader label="Artist name" />
                         <SortableColumnHeader name="releaseDate">Release Date</SortableColumnHeader>
+                        <ColumnHeader label="Tracks" />
+                        <ColumnHeader label="Views" />
                     </>}
                     columnSpec={<>
                         <col width={80} />
                         <col width={32} />
-                        <col />
+                        <col style={{ minWidth: 200 }} />
                         <col width={200} />
-                        <col width={180} />
+                        <col width={80} />
+                        <col width={80} />
                     </>}>
                     {data.content.map(album => <Row key={album.id}>
                         <Cell center><span>{album.id}</span></Cell>
@@ -89,8 +91,9 @@ export const albumsRoutes: RouteObject[] = [
                             </div>
                         </Cell>
                         <Cell><span>{album.title}</span></Cell>
-                        <Cell><span>{album.artistName}</span></Cell>
                         <Cell><span><Moment utc={Date.parse(album.releaseDate)} /></span></Cell>
+                        <Cell><span>{album.songs.length}</span></Cell>
+                        <Cell><span>{album.songs.map(s => s.views).reduce((a, b) => a + b, 0)}</span></Cell>
                     </Row>)}
                 </Table>
             </HeaderLayout>;
