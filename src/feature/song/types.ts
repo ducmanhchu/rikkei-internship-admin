@@ -1,4 +1,8 @@
 export interface Album {
+    readonly title: string;
+    readonly releaseDate: string;
+    readonly coverImage: string;
+    readonly songs: readonly Song[];
 }
 
 export interface AlbumQueryResult {
@@ -56,4 +60,9 @@ export interface SongCreateOptions {
 export interface Genre {
     readonly genreName: string;
     readonly genreUrl: string;
+}
+
+export interface GenreStatResult {
+    readonly name: string;
+    readonly value: number;
 }

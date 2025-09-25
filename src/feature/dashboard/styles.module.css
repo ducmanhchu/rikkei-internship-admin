@@ -38,7 +38,7 @@
     padding: 0 16px;
 }
 
-.manage {
+.card-grid {
     display: grid;
     gap: 8px;
     padding: 8px;

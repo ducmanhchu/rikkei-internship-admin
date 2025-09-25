@@ -1,5 +1,5 @@
 import { useInterval } from "@app/hook/useInterval.js";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export function Duration({ value }: { value: number }) {
     const seconds = Math.floor(value / 1000);
@@ -19,6 +19,7 @@ export function Moment({ utc }: { utc: number }) {
     }
 
     const [display, setDisplay] = useState(getDisplay());
-    useInterval(() => setDisplay(getDisplay()), 1000);
+    useInterval(() => setDisplay(getDisplay()), 1000, { keys: [utc] });
+    useEffect(() => setDisplay(getDisplay()), [utc]);
     return display;
 }

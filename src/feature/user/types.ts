@@ -16,3 +16,7 @@ export interface UserQueryResult {
 }
 
 export type UserStatus = "ACTIVE" | "VERIFY" | "BLOCKED";
+
+export type UserStatusStatsResult = {
+    readonly [x in UserStatus]: number;
+}

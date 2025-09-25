@@ -1,6 +1,6 @@
 import { auth, client } from "@app/feature";
 import { QueryData } from "@app/utils/query";
-import { Album, AlbumCreateOptions, AlbumQueryResult, Genre, SongCreateOptions, SongQueryResult } from "./types.js";
+import { Album, AlbumCreateOptions, Genre, GenreStatResult, SongCreateOptions, SongQueryResult } from "./types.js";
 
 export async function getGenres({ keyword, page, sortBy, sortOrder }: QueryData) {
     return await client.apiFetch<client.Paged<client.Id<Genre>>>("genre", {
@@ -32,8 +32,26 @@ export async function deleteGenre(id: number) {
     });
 }
 
+export async function getGenresSongStats() {
+    return await client.apiFetch<GenreStatResult[]>("genre/stat/song", {
+        method: "GET",
+        headers: {
+            ...auth.getAccessTokenHeaderOrRedirect("/login")
+        }
+    });
+}
+
+export async function getGenresViewStats() {
+    return await client.apiFetch<GenreStatResult[]>("genre/stat/view", {
+        method: "GET",
+        headers: {
+            ...auth.getAccessTokenHeaderOrRedirect("/login")
+        }
+    });
+}
+
 export async function getAlbums({ keyword, page, sortBy, sortOrder }: QueryData) {
-    return await client.apiFetch<client.Paged<client.Id<AlbumQueryResult>>>("album/all", {
+    return await client.apiFetch<client.Paged<client.Id<Album>>>("album/all", {
         method: "GET",
         headers: {
             ...auth.getAccessTokenHeaderOrRedirect("/login")

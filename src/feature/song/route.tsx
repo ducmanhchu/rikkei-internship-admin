@@ -1,10 +1,14 @@
 import { RouteObject } from "react-router-dom";
-import { genresRoutes } from "./route.genres.js";
+import { genresRoutes, genreStatRoute } from "./route.genres.js";
 import { albumsRoutes } from "./route.albums.js";
 import { songsRoute } from "./route.songs.js";
 
-export const routes = [
+export const manageSongsRoutes: RouteObject[] = [
     ...genresRoutes,
     ...albumsRoutes,
     ...songsRoute
-] satisfies RouteObject[];
+];
+
+export const songStatsRoutes: RouteObject[] = [
+    genreStatRoute
+];

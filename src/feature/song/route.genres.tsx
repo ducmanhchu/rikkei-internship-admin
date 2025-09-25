@@ -1,7 +1,7 @@
 import { ClearQueryButton, PageSwitcher, Searchbox, SortableColumnHeader } from "@app/component/query";
 import { HeaderLayout } from "@app/layout/header";
-import { Form, RouteObject, useFetcher, useLoaderData } from "react-router-dom";
-import { createGenre, deleteGenre, getGenres } from "./rest.js";
+import { Form, RouteObject, useFetcher, useLoaderData, useNavigate } from "react-router-dom";
+import { createGenre, deleteGenre, getGenres, getGenresSongStats, getGenresViewStats } from "./rest.js";
 import { queryDataFromSearchParams } from "@app/utils/query";
 import { handleRequest } from "@app/utils/handleRequest";
 import { MultipartButton } from "@app/component/button";
@@ -14,6 +14,8 @@ import { Genre } from "./types.js";
 import { client } from "@app/feature";
 import { Cell, Row, Table } from "@app/component/table";
 import { toggleElement } from "@app/utils/arrays";
+import { GraphContainer, GraphDataEntry, GraphLegends, PieGraph } from "@app/component/graph";
+import { PeriodicLoad } from "@app/component/lazy";
 
 const cx = classNames.bind(styles);
 
@@ -129,3 +131,41 @@ export const genresRoutes: RouteObject[] = [
         }
     }
 ];
+
+export const genreStatRoute: RouteObject = {
+    path: "/stats/genres",
+    Component: () => {
+        const navigate = useNavigate();
+
+        return <PeriodicLoad
+            factory={() => Promise.all([getGenresSongStats(), getGenresViewStats()])}
+            loaded={([songs, views]) => {
+                const songsGraph = songs.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry);
+                const viewsGraph = views.map(({ name, value }) => ({ label: name, value }) satisfies GraphDataEntry);
+
+                return <HeaderLayout
+                    start={<>
+                        <MultipartButton icon="arrow_back" label="Back" onClick={() => navigate(-1)} />
+                        <span>Genre stats</span>
+                    </>}>
+                    <div style={{
+                        padding: "8px",
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
+                        gridAutoRows: "400px",
+                        gap: "8px"
+                    }}>
+                        <GraphContainer
+                            title="Portion by songs"
+                            graph={<PieGraph data={songsGraph} />}
+                            legends={<GraphLegends series={songsGraph} />} />
+                        <GraphContainer
+                            title="Portion by views"
+                            graph={<PieGraph data={viewsGraph} />}
+                            legends={<GraphLegends series={viewsGraph} />} />
+                    </div>
+                </HeaderLayout>;
+            }}
+        />;
+    }
+};

@@ -46,3 +46,8 @@ export enum PaymentStatus {
     Failed = "FAILED",
     Refunded = "REFUNDED"
 }
+
+export interface SubscriptionStatResult {
+    readonly name: string;
+    readonly value: number;
+}
