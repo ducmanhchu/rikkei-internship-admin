@@ -230,10 +230,6 @@ export const subscriptionStatRoute: RouteObject = {
                             title="Portion by status"
                             graph={<PieGraph data={statusGraph} />}
                             legends={<GraphLegends series={statusGraph} />} />
-                        {/* TODO: Bar graph */}
-                        <GraphContainer
-                            title="Subscriptions by month"
-                            graph={<></>} />
                     </div>
                 </HeaderLayout>;
             }}
