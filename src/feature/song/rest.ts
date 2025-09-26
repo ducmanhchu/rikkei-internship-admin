@@ -1,6 +1,6 @@
 import { auth, client } from "@app/feature";
 import { QueryData } from "@app/utils/query";
-import { Album, AlbumCreateOptions, GenreCreateOptions, GenreQueryResult, GenreStatResult, SongCreateOptions, SongQueryResult } from "./types.js";
+import { Album, AlbumCreateOptions, GenreCreateOptions, GenreQueryResult, GenreStatResult, GenreUpdateOptions, SongCreateOptions, SongQueryResult } from "./types.js";
 
 export async function getGenres({ keyword, page, sortBy, sortOrder }: QueryData) {
     return await client.apiFetch<client.Paged<client.Id<GenreQueryResult>>>("genre", {
@@ -19,6 +19,29 @@ export async function createGenre(options: GenreCreateOptions) {
     if (options.genreImage) body.set("file", options.genreImage);
 
     return await client.apiFetch<string>("genre/create", {
+        method: "POST",
+        headers: {
+            ...auth.getAccessTokenHeaderOrRedirect("/login")
+        },
+        body
+    });
+}
+
+export async function updateGenre(id: number, options: GenreUpdateOptions) {
+    await client.apiFetch<string>(`genre/${id}/update`, {
+        method: "PUT",
+        headers: {
+            ...auth.getAccessTokenHeaderOrRedirect("/login")
+        },
+        body: options
+    });
+}
+
+export async function uploadGenreImage(id: number, image: File) {
+    const body = new FormData();
+    body.set("file", image);
+
+    await client.apiFetch<string>(`genre/${id}/upload-genre`, {
         method: "POST",
         headers: {
             ...auth.getAccessTokenHeaderOrRedirect("/login")

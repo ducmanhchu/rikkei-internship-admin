@@ -67,6 +67,10 @@ export interface GenreCreateOptions {
     readonly genreImage?: File;
 }
 
+export interface GenreUpdateOptions {
+    readonly genreName: string;
+}
+
 export interface GenreQueryResult {
     readonly genreName: string;
     readonly genreUrl: string;
