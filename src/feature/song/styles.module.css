@@ -1,6 +1,6 @@
 .genre-popover {
-    width: 200px;
-    left: calc(anchor(right) - 200px);
+    width: 300px;
+    left: calc(anchor(right) - 300px);
     top: anchor(bottom);
 
     >.content {

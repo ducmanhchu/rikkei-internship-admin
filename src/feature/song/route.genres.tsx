@@ -10,9 +10,9 @@ import styles from "./styles.module.css";
 import classNames from "classnames/bind";
 import { Input } from "@app/component/input";
 import { useState, useEffect } from "react";
-import { Genre } from "./types.js";
+import { GenreQueryResult } from "./types.js";
 import { client } from "@app/feature";
-import { Cell, Row, Table } from "@app/component/table";
+import { Cell, ColumnHeader, Row, Table } from "@app/component/table";
 import { toggleElement } from "@app/utils/arrays";
 import { GraphContainer, GraphDataEntry, GraphLegends, PieGraph } from "@app/component/graph";
 import { PeriodicLoad } from "@app/component/lazy";
@@ -27,8 +27,9 @@ export const genresRoutes: RouteObject[] = [
             POST: async ({ request }) => {
                 const data = await request.formData();
                 const name = data.get("name") as string;
+                const image = data.get("image") as File;
                 if (name == null) throw new Response(JSON.stringify({ data: "name is empty" }), { status: 400 });
-                return await createGenre(name);
+                return await createGenre({ genreName: name, genreImage: image });
             }
         }),
         children: [
@@ -53,7 +54,7 @@ export const genresRoutes: RouteObject[] = [
         ],
         Component: () => {
             const fetcher = useFetcher();
-            const data = useLoaderData() as client.Paged<client.Id<Genre>>;
+            const data = useLoaderData() as client.Paged<client.Id<GenreQueryResult>>;
             const [loading, setLoading] = useState(false);
             const [newName, setNewName] = useState("");
             const [selected, setSelected] = useState<readonly number[]>([]);
@@ -84,13 +85,19 @@ export const genresRoutes: RouteObject[] = [
                             label="Add new genre"
                             popoverTarget="genre-popover"
                             style={{ anchorName: "--genre-button" }} />
+
                         <Popover id="genre-popover" classes={[cx("genre-popover")]} style={{ positionAnchor: "--genre-button" }}>
-                            <Form className={cx("content")} method="POST" navigate={false} onSubmit={() => setLoading(true)}>
+                            <Form className={cx("content")} method="POST" encType="multipart/form-data" navigate={false} onSubmit={() => setLoading(true)}>
                                 <Input
                                     name="name"
                                     label="Genre name"
                                     value={newName}
                                     onInput={e => setNewName(e.currentTarget.value)}
+                                    disabled={loading} />
+                                <Input
+                                    name="image"
+                                    label="Genre cover image"
+                                    type="file"
                                     disabled={loading} />
                                 <MultipartButton
                                     autoCollapse={false}
@@ -113,18 +120,24 @@ export const genresRoutes: RouteObject[] = [
                     columnHeaders={<>
                         <SortableColumnHeader name="id" span={2}>#</SortableColumnHeader>
                         <SortableColumnHeader name="genreName">Genre name</SortableColumnHeader>
+                        <ColumnHeader label="Views" />
                     </>}
                     columnSpec={<>
                         <col width={80} />
-                        <col width={28} />
+                        <col width={32} style={{ minWidth: 32 }} />
                         <col />
+                        <col width={120} style={{ minWidth: 120 }} />
                     </>}>
                     {data.content.map(genre => <Row key={genre.id}>
                         <Cell center><span>{genre.id}</span></Cell>
                         <Cell>
-                            <Input type="checkbox" checked={selected.includes(genre.id)} onChange={() => setSelected(toggleElement(genre.id, selected))} />
+                            <div className={cx("album-or-song-image")}>
+                                <img src={genre.genreUrl} alt={genre.genreName} />
+                                <input type="checkbox" checked={selected.includes(genre.id)} onChange={() => setSelected(toggleElement(genre.id, selected))} />
+                            </div>
                         </Cell>
                         <Cell><span>{genre.genreName}</span></Cell>
+                        <Cell><span>{genre.views ?? 0}</span></Cell>
                     </Row>)}
                 </Table>
             </HeaderLayout>;

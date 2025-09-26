@@ -1,9 +1,9 @@
 import { auth, client } from "@app/feature";
 import { QueryData } from "@app/utils/query";
-import { Album, AlbumCreateOptions, Genre, GenreStatResult, SongCreateOptions, SongQueryResult } from "./types.js";
+import { Album, AlbumCreateOptions, GenreCreateOptions, GenreQueryResult, GenreStatResult, SongCreateOptions, SongQueryResult } from "./types.js";
 
 export async function getGenres({ keyword, page, sortBy, sortOrder }: QueryData) {
-    return await client.apiFetch<client.Paged<client.Id<Genre>>>("genre", {
+    return await client.apiFetch<client.Paged<client.Id<GenreQueryResult>>>("genre", {
         method: "GET",
         search: {
             keyword,
@@ -13,13 +13,17 @@ export async function getGenres({ keyword, page, sortBy, sortOrder }: QueryData)
     });
 }
 
-export async function createGenre(genreName: string) {
+export async function createGenre(options: GenreCreateOptions) {
+    const body = new FormData();
+    body.set("form", new Blob([JSON.stringify({ genreName: options.genreName })], { type: "application/json" }), "form.json");
+    if (options.genreImage) body.set("file", options.genreImage);
+
     return await client.apiFetch<string>("genre/create", {
         method: "POST",
         headers: {
             ...auth.getAccessTokenHeaderOrRedirect("/login")
         },
-        body: { genreName }
+        body
     });
 }
 
