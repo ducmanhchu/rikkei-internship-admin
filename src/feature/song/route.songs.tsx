@@ -93,7 +93,7 @@ export const songsRoute: RouteObject[] = [
                         <Cell center><span>{song.id}</span></Cell>
                         <Cell>
                             <div className={cx("album-or-song-image")}>
-                                <img src={song.albumImage} alt={song.title} />
+                                <img src={song.songImgUrl} alt={song.title} />
                                 <input type="checkbox" checked={selected.includes(song.id)} onChange={() => setSelected(toggleElement(song.id, selected))} />
                             </div>
                         </Cell>
@@ -108,7 +108,7 @@ export const songsRoute: RouteObject[] = [
                                         title: song.title,
                                         album: song.albumTitle,
                                         artist: song.artistName,
-                                        coverArt: song.albumImage
+                                        coverArt: song.songImgUrl
                                     }));
                                     dispatch(musicPlayer.redux.slice.actions.setPlay(true));
                                 }

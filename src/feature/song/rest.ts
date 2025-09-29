@@ -1,6 +1,6 @@
 import { auth, client } from "@app/feature";
 import { QueryData } from "@app/utils/query";
-import { Album, AlbumCreateOptions, GenreCreateOptions, GenreQueryResult, GenreStatResult, GenreUpdateOptions, SongCreateOptions, SongQueryResult } from "./types.js";
+import { Album, AlbumCreateOptions, AlbumQueryResult, GenreCreateOptions, GenreQueryResult, GenreStatResult, GenreUpdateOptions, SongCreateOptions, SongQueryResult } from "./types.js";
 
 export async function getGenres({ keyword, page, sortBy, sortOrder }: QueryData) {
     return await client.apiFetch<client.Paged<client.Id<GenreQueryResult>>>("genre", {
@@ -78,7 +78,7 @@ export async function getGenresViewStats() {
 }
 
 export async function getAlbums({ keyword, page, sortBy, sortOrder }: QueryData) {
-    return await client.apiFetch<client.Paged<client.Id<Album>>>("album/all", {
+    return await client.apiFetch<client.Paged<client.Id<AlbumQueryResult>>>("album/all", {
         method: "GET",
         headers: {
             ...auth.getAccessTokenHeaderOrRedirect("/login")
@@ -88,6 +88,15 @@ export async function getAlbums({ keyword, page, sortBy, sortOrder }: QueryData)
             page: page != null ? `${page}` : null,
             sort: [sortBy, sortOrder].filter(v => v != null).join()
         }
+    });
+}
+
+export async function getAlbumById(id: number) {
+    return await client.apiFetch<client.Id<AlbumQueryResult>>(`album/${id}`, {
+        method: "GET",
+        headers: {
+            ...auth.getAccessTokenHeaderOrRedirect("/login")
+        },
     });
 }
 

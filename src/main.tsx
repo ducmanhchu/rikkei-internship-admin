@@ -12,7 +12,7 @@ import { auth } from '@app/feature'
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <Provider store={store}>
-      <auth.components.KeepAuth />
+      {/* <auth.components.KeepAuth /> */}
       <App />
     </Provider>
   </React.StrictMode>,
