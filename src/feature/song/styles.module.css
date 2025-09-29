@@ -64,3 +64,62 @@
         }
     }
 }
+
+.album-header {
+    min-height: min(50vh, 300px);
+    box-sizing: border-box;
+    position: sticky;
+    left: 0;
+
+    >.background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+
+        >img,
+        &::after {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        >img {
+            object-position: left;
+            object-fit: cover;
+        }
+
+        &::after {
+            content: '';
+            background-image: linear-gradient(30deg, var(--scheme-background-level-3) 0%, transparent 100%);
+        }
+    }
+
+    >.content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 12px 12px;
+        box-sizing: border-box;
+
+        >h1,
+        >h2 {
+            margin: 0;
+        }
+
+        >h1 {
+            font-size: 3rem;
+        }
+
+        >h2 {
+            font-size: 1rem;
+        }
+    }
+}
