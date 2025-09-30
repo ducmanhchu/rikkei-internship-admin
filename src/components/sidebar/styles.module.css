@@ -1,0 +1,54 @@
+.sidebar {
+    .item {
+        >.content {
+            display: flex;
+            flex-direction: row;
+            text-decoration: none;
+            color: var(--scheme-color);
+            align-items: center;
+            overflow: hidden;
+            height: 44px;
+            opacity: 1;
+            transition: 0.1s cubic-bezier(0.47, 0.08, 0, 0.94) height, 0.1s linear opacity;
+
+            >.icon {
+                padding: 8px;
+                width: 28px;
+                min-width: 28px;
+                max-width: 28px;
+                font-family: 'Material Symbols Outlined';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 24px;
+                text-align: center;
+            }
+
+            >.label {
+                width: 0;
+                flex-grow: 1;
+            }
+        }
+
+        &.selected {
+            background-color: var(--scheme-background-level-0);
+        }
+
+        >.children {
+            padding-inline-start: 44px;
+            background-color: var(--scheme-background-level-1);
+        }
+    }
+
+    &.collapsed {
+        >.item>.children .item {
+            >.content {
+                height: 0;
+                opacity: 0;
+            }
+        }
+
+        .item:has(>.children .item.selected) {
+            background-color: var(--scheme-background-level-0);
+        }
+    }
+}

@@ -1,0 +1,17 @@
+.searchbox {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.page-popover {
+    left: calc(anchor(center) - 200px / 2);
+    top: anchor(bottom);
+    width: 200px;
+
+    >.content {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+}

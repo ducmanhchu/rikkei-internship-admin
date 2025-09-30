@@ -1,0 +1,95 @@
+.table {
+    table-layout: fixed;
+    border-spacing: 1px;
+    border-collapse: collapse;
+    padding: 0;
+
+    &.full-width {
+        width: 100%;
+    }
+
+    td,
+    th {
+        padding: 0;
+
+        >* {
+            width: 100%;
+        }
+    }
+
+    tr {
+        background-color: transparent;
+        height: unset;
+        transition: 0.1s linear background-color;
+
+        &:hover {
+            background-color: var(--scheme-control-background);
+            transition: 0.02s linear background-color;
+        }
+    }
+
+    td {
+        vertical-align: middle;
+
+        >span {
+            display: inline-block;
+            padding: 0 16px;
+            box-sizing: border-box;
+            min-height: 32px;
+            align-content: center;
+        }
+
+        &.center {
+            text-align: center;
+        }
+
+        &.inlineEnd {
+            text-align: end;
+        }
+    }
+}
+
+.column-header {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    height: 44px;
+    border: 0;
+    transition: 0.1s linear background-color;
+    color: var(--scheme-control-color);
+    background-color: transparent;
+    border-radius: 0;
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 8px;
+
+    &:hover {
+        color: var(--scheme-control-color-hover, var(--scheme-control-color));
+        background-color: var(--scheme-control-background-hover, var(--scheme-control-background));
+        transition: 0.02s linear background-color;
+    }
+
+    &:active {
+        color: var(--scheme-control-color-active, var(--scheme-control-color));
+        background-color: var(--scheme-control-background-active, var(--scheme-control-background));
+    }
+
+    >.icon {
+        font-family: 'Material Symbols Outlined';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 24px;
+    }
+
+    >.label {
+        font-weight: bold;
+        padding: 0 8px;
+
+        &:first {
+            padding: 0 12px;
+        }
+    }
+}
