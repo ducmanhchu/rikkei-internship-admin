@@ -27,6 +27,7 @@ export enum AlbumType {
 
 export interface SongQueryResult {
     readonly title: string;
+    readonly album: AlbumQueryResult;
     readonly duration: number;
     readonly albumTitle: string;
     readonly artistName: string;
