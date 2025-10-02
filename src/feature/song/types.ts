@@ -1,5 +1,3 @@
-import { client } from "@app/feature";
-
 export interface Album {
     readonly title: string;
     readonly releaseDate: string;
@@ -13,7 +11,6 @@ export interface AlbumQueryResult {
     readonly artistName: string;
     readonly views: number | null;
     readonly releaseDate: string | null;
-    readonly songs: readonly client.Id<SongQueryResult>[];
 }
 
 export interface AlbumCreateOptions {
