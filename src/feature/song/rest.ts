@@ -100,6 +100,15 @@ export async function getAlbumById(id: number) {
     });
 }
 
+export async function getSongsInAlbum(id: number) {
+    return await client.apiFetch<readonly client.Id<SongQueryResult>[]>(`song/album/${id}`, {
+        method: "GET",
+        headers: {
+            ...auth.getAccessTokenHeaderOrRedirect("/login")
+        }
+    });
+}
+
 export async function createAlbum(options: AlbumCreateOptions) {
     return await client.apiFetch<Album>("album/create", {
         method: "POST",

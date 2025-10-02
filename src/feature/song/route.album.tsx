@@ -1,9 +1,9 @@
 import { IconButton, MultipartButton } from "@app/component/button";
 import { HeaderLayout } from "@app/layout/header";
 import { RouteObject, useFetcher, useLoaderData, useNavigate } from "react-router-dom";
-import { getAlbumById, takeDownAlbum } from "./rest.js";
+import { getAlbumById, getSongsInAlbum, takeDownAlbum } from "./rest.js";
 import { client, musicPlayer } from "@app/feature";
-import { AlbumQueryResult } from "./types.js";
+import { AlbumQueryResult, SongQueryResult } from "./types.js";
 import { Duration, Moment } from "@app/component/value";
 import styles from "./styles.module.css";
 import classNames from "classnames/bind";
@@ -16,7 +16,7 @@ const cx = classNames.bind(styles);
 export const albumRoutes: RouteObject[] = [
     {
         path: "/manage/albums/:id",
-        loader: ({ params: { id } }) => getAlbumById(+id!),
+        loader: async ({ params: { id } }) => [await getAlbumById(+id!), await getSongsInAlbum(+id!)],
         children: [
             {
                 path: "takedown",
@@ -34,7 +34,7 @@ export const albumRoutes: RouteObject[] = [
             const fetcher = useFetcher();
             const playing = useAppSelector(musicPlayer.redux.slice.selectors.playing);
             const currentSong = useAppSelector(musicPlayer.redux.slice.selectors.song);
-            const data = useLoaderData() as client.Id<AlbumQueryResult>;
+            const [data, songs] = useLoaderData() as [client.Id<AlbumQueryResult>, readonly client.Id<SongQueryResult>[]];
 
             return <HeaderLayout
                 start={<>
@@ -78,7 +78,7 @@ export const albumRoutes: RouteObject[] = [
                         <col width={120} style={{ minWidth: 120 }} />
                         <col width={120} style={{ minWidth: 120 }} />
                     </>}>
-                    {data.songs.map(song => <Row key={song.id}>
+                    {songs.map(song => <Row key={song.id}>
                         <Cell center><span>{song.id}</span></Cell>
                         <Cell><span>{song.title}</span></Cell>
                         <Cell>
