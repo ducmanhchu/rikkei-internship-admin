@@ -11,8 +11,8 @@ export interface AlbumQueryResult {
     readonly coverImage: string;
     readonly title: string;
     readonly artistName: string;
-    readonly views: number;
-    readonly releaseDate: string;
+    readonly views: number | null;
+    readonly releaseDate: string | null;
     readonly songs: readonly client.Id<SongQueryResult>[];
 }
 
