@@ -95,7 +95,7 @@ export const albumsRoutes: RouteObject[] = [
                             </div>
                         </Cell>
                         <Cell><span>{album.title}</span></Cell>
-                        <Cell><span><Moment utc={Date.parse(album.releaseDate)} /></span></Cell>
+                        <Cell>{album.releaseDate != null ? <span><Moment utc={Date.parse(album.releaseDate)} /></span> : null}</Cell>
                         <Cell><span>{album.views}</span></Cell>
                     </Row>)}
                 </Table>

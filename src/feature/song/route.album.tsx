@@ -53,7 +53,9 @@ export const albumRoutes: RouteObject[] = [
                     </div>
                     <div className={cx("content")}>
                         <h1>{data.title}</h1>
-                        <h2>{data.artistName} {"\u2022"} Released <Moment utc={Date.parse(data.releaseDate)} /></h2>
+                        {data.releaseDate != null
+                            ? <h2>{data.artistName} {"\u2022"} Released <Moment utc={Date.parse(data.releaseDate)} /></h2>
+                            : <h2>{data.artistName}</h2>}
                     </div>
                 </div>
 
