@@ -13,10 +13,14 @@ export async function getBanners({ keyword, page, sortBy, sortOrder }: QueryData
     });
 }
 
-export async function createBanner(options: BannerCreateUpdateOptions) {
+export async function createBanner(options: BannerCreateUpdateOptions, image?: File) {
+    const body = new FormData();
+    body.set("form", new Blob([JSON.stringify(options)], { type: "application/json" }));
+    if (image != null) body.set("file", image);
+
     return await client.apiFetch<client.Id<BannerQueryResult>>("banner/create", {
         method: "POST",
-        body: options
+        body: body
     });
 }
 
