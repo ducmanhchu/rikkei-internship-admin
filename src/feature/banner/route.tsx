@@ -27,10 +27,7 @@ export const manageBannerRoute: RouteObject = {
             const title = data.get("title") as string;
             const image = data.get("image") as File;
             if (title == null) throw new Response(JSON.stringify({ data: "title is empty" }), { status: 400 });
-
-            const createResult = await createBanner({ title });
-            if (image != null) await uploadBannerImage(createResult.id, image);
-            return null;
+            return await createBanner({ title }, image);
         }
     }),
     children: [
