@@ -1,3 +1,5 @@
+import type { User } from "../user/types.js";
+
 export interface Album {
     readonly title: string;
     readonly releaseDate: string;
@@ -28,12 +30,9 @@ export enum AlbumType {
 export interface SongQueryResult {
     readonly title: string;
     readonly duration: number;
-    readonly albumTitle: string;
-    readonly artistName: string;
-    readonly artistImage: string | null;
-    readonly artistBio: string;
+    readonly album: Album;
+    readonly artist: User;
     readonly songUrl: string;
-    readonly songImgUrl: string;
     readonly views: number;
     readonly genres: readonly Genre[];
 }
