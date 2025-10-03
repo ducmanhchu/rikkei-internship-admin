@@ -169,9 +169,9 @@ export const songsRoute: RouteObject[] = [
 													musicPlayer.redux.slice.actions.setSong({
 														url: song.songUrl,
 														title: song.title,
-														album: song.albumTitle,
-														artist: song.artistName,
-														coverArt: song.songImgUrl,
+														album: song.album.title,
+														artist: `${song.artist.firstName} ${song.artist.lastName}`,
+														coverArt: song.album.coverImage,
 													})
 												);
 												dispatch(musicPlayer.redux.slice.actions.setPlay(true));
@@ -184,10 +184,12 @@ export const songsRoute: RouteObject[] = [
 									</IconButton>
 								</Cell>
 								<Cell>
-									<span>{song.artistName}</span>
+									<span>
+										{song.artist.firstName} {song.artist.lastName}
+									</span>
 								</Cell>
 								<Cell>
-									<span>{song.albumTitle}</span>
+									<span>{song.album.title}</span>
 								</Cell>
 								<Cell>
 									<span>
