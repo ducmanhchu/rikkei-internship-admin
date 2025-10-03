@@ -93,7 +93,7 @@ export const songsRoute: RouteObject[] = [
                         <Cell center><span>{song.id}</span></Cell>
                         <Cell>
                             <div className={cx("album-or-song-image")}>
-                                <img src={song.songImgUrl} alt={song.title} />
+                                <img src={song.album.coverImage} alt={song.title} />
                                 <input type="checkbox" checked={selected.includes(song.id)} onChange={() => setSelected(toggleElement(song.id, selected))} />
                             </div>
                         </Cell>
@@ -106,16 +106,16 @@ export const songsRoute: RouteObject[] = [
                                     dispatch(musicPlayer.redux.slice.actions.setSong({
                                         url: song.songUrl,
                                         title: song.title,
-                                        album: song.albumTitle,
-                                        artist: song.artistName,
-                                        coverArt: song.songImgUrl
+                                        album: song.album.title,
+                                        artist: `${song.artist.firstName} ${song.artist.lastName}`,
+                                        coverArt: song.album.coverImage
                                     }));
                                     dispatch(musicPlayer.redux.slice.actions.setPlay(true));
                                 }
                             }}>{song.songUrl == currentSong?.url && playing ? "pause" : "play_arrow"}</IconButton>
                         </Cell>
-                        <Cell><span>{song.artistName}</span></Cell>
-                        <Cell><span>{song.albumTitle}</span></Cell>
+                        <Cell><span>{song.artist.firstName} {song.artist.lastName}</span></Cell>
+                        <Cell><span>{song.album.title}</span></Cell>
                         <Cell><span><Duration value={song.duration * 1000} /></span></Cell>
                         <Cell><span>{song.views}</span></Cell>
                     </Row>)}
