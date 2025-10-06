@@ -1,54 +1,54 @@
 .profile-image {
-    width: 32px;
-    height: 32px;
-    position: relative;
-    background-color: var(--scheme-background-level-1);
+	width: 32px;
+	height: 32px;
+	position: relative;
+	background-color: var(--scheme-background-level-1);
 
-    >img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center;
-    }
+	> img {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
 
-    >input[type="checkbox"] {
-        -webkit-appearance: none;
-        appearance: none;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        translate: -50% -50%;
-        margin: 0;
-        width: 28px;
-        height: 28px;
-        background-color: var(--scheme-control-background);
-        border: 1px solid var(--scheme-border);
-        opacity: 0;
-        border-radius: 4px;
-        transition: 0.1s linear opacity, 0.1s linear background-color;
+	> input[type="checkbox"] {
+		-webkit-appearance: none;
+		appearance: none;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		translate: -50% -50%;
+		margin: 0;
+		width: 28px;
+		height: 28px;
+		background-color: var(--scheme-control-background);
+		border: 1px solid var(--scheme-border);
+		opacity: 0;
+		border-radius: 4px;
+		transition: 0.1s linear opacity, 0.1s linear background-color;
 
-        &:hover {
-            opacity: 0.5;
-        }
+		&:hover {
+			opacity: 0.5;
+		}
 
-        &:checked {
-            opacity: 1;
+		&:checked {
+			opacity: 1;
 
-            &::before {
-                content: 'check';
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                translate: -50% -50%;
-                text-align: center;
-                font-family: 'Material Symbols Outlined';
-                font-style: normal;
-                font-weight: 400;
-                font-size: 24px;
-            }
-        }
-    }
+			&::before {
+				content: "check";
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				translate: -50% -50%;
+				text-align: center;
+				font-family: "Material Symbols Outlined";
+				font-style: normal;
+				font-weight: 400;
+				font-size: 24px;
+			}
+		}
+	}
 }
