@@ -1,103 +1,106 @@
 .music-player {
-    padding: 8px;
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
+	padding: 8px;
+	display: flex;
+	flex-direction: row;
+	gap: 8px;
 
-    >.metadata {
-        display: flex;
-        flex-direction: row;
-        gap: 8px;
-        width: 200px;
+	> .metadata {
+		display: flex;
+		flex-direction: row;
+		gap: 14px;
+		width: 200px;
 
-        >.cover-image {
-            aspect-ratio: 1 / 1;
-            height: 100%;
-            overflow: hidden;
-            border-radius: 4px;
+		> .cover-image {
+			aspect-ratio: 1 / 1;
+			height: 100%;
+			overflow: hidden;
+			border-radius: 4px;
 
-            >img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-                object-position: center;
-            }
-        }
+			> img {
+				width: 46px;
+				height: 46px;
+				object-fit: contain;
+				object-position: center;
+			}
+		}
 
-        >.text {
-            display: flex;
-            flex-direction: column;
+		> .text {
+			display: flex;
+			flex-direction: column;
 
-            >.title {
-                font-weight: bold;
-            }
+			> .title {
+				font-weight: bold;
+			}
 
-            >.artist {
-                font-weight: normal;
-            }
+			> .artist {
+				font-weight: normal;
+			}
 
-            >.album {
-                font-weight: normal;
-                color: var(--scheme-color-light);
-            }
-        }
-    }
+			> .album {
+				font-weight: normal;
+				color: var(--scheme-color-light);
+			}
+		}
+	}
 
-    >.controls {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        width: 0;
-        flex-grow: 1;
+	> .controls {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		width: 0;
+		flex-grow: 1;
 
-        >.seekbar {
-            -webkit-appearance: none;
-            appearance: none;
-            height: 8px;
-            padding: 0;
-            background-color: transparent;
-            border: 0;
-            position: relative;
-            border-radius: 100px;
-            overflow: hidden;
-            margin: 0;
+		> .seekbar {
+			-webkit-appearance: none;
+			appearance: none;
+			height: 8px;
+			padding: 0;
+			background-color: transparent;
+			border: 0;
+			position: relative;
+			border-radius: 100px;
+			overflow: hidden;
+			margin: 0;
 
-            &::before {
-                content: '';
-                position: absolute;
-                width: calc(var(--value) * 100%);
-                height: 100%;
-                top: 0;
-                left: 0;
-                background-color: var(--scheme-control-background-active, var(--scheme-control-background));
-                border-radius: 100px;
-            }
+			&::before {
+				content: "";
+				position: absolute;
+				width: calc(var(--value) * 100%);
+				height: 100%;
+				top: 0;
+				left: 0;
+				background-color: var(
+					--scheme-control-background-active,
+					var(--scheme-control-background)
+				);
+				border-radius: 100px;
+			}
 
-            &::-webkit-slider-runnable-track {
-                -webkit-appearance: none;
-                appearance: none;
-                height: 100%;
-                background-color: var(--scheme-control-background);
-            }
+			&::-webkit-slider-runnable-track {
+				-webkit-appearance: none;
+				appearance: none;
+				height: 100%;
+				background-color: var(--scheme-control-background);
+			}
 
-            &::-webkit-slider-thumb {
-                -webkit-appearance: none;
-                appearance: none;
-                background-color: transparent;
-                width: 1px;
-            }
-        }
+			&::-webkit-slider-thumb {
+				-webkit-appearance: none;
+				appearance: none;
+				background-color: transparent;
+				width: 1px;
+			}
+		}
 
-        >.actions {
-            display: flex;
-            flex-direction: row;
-            gap: 8px;
-            justify-content: space-between;
+		> .actions {
+			display: flex;
+			flex-direction: row;
+			gap: 8px;
+			justify-content: space-between;
 
-            >.left,
-            >.right {
-                width: 5ch;
-            }
-        }
-    }
+			> .left,
+			> .right {
+				width: 5ch;
+			}
+		}
+	}
 }
